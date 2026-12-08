@@ -1,6 +1,20 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import imgBirdsHospital from '../assets/birds_hospital_web.jpg';
 import imgBirdsHospitalHeader from '../assets/birds_hospital_2_web.jpg';
+import { panchayatConfig } from '../lib/panchayat-config';
+import {
+  HeartPulseIcon,
+  AmbulanceIcon,
+  StethoscopeIcon,
+  FeatherIcon,
+  PhoneIcon,
+  WhatsAppIcon,
+  ChevronDownIcon,
+  LeafIcon,
+  DoveIcon,
+  AlertIcon,
+} from '../components/icons';
 
 const stats = [
   { number: '~16,000', label: 'Birds Treated Every Year' },
@@ -10,11 +24,145 @@ const stats = [
 ];
 
 const services = [
-  { icon: '🏥', title: 'Full Avian ICU', desc: 'Dedicated intensive care unit for critically injured birds — raptors, parrots, pigeons, and sparrows treated equally.' },
-  { icon: '🚑', title: 'Bird Ambulance', desc: 'A rescue ambulance service responding to calls across Delhi — the only one of its kind in the country.' },
-  { icon: '🔬', title: 'Surgery & Diagnostics', desc: 'X-ray, blood work, and surgical procedures performed by trained vets and Jain volunteers around the clock.' },
-  { icon: '🌿', title: 'Release Programme', desc: 'Healed birds are rehabilitated and released. The goal is always return to the wild — not permanent captivity.' },
+  {
+    Icon: HeartPulseIcon,
+    title: 'Avian ICU, Species-Separated',
+    desc: 'Dedicated intensive-care wards kept separate by species — raptors, parrots, pigeons, and sparrows each recover without the added stress of sharing space with one another.',
+  },
+  {
+    Icon: AmbulanceIcon,
+    title: 'Bird Ambulance',
+    desc: 'A rescue ambulance service responding to injured-bird calls across Delhi — the only one of its kind in the country.',
+  },
+  {
+    Icon: StethoscopeIcon,
+    title: 'Surgery & Diagnostics',
+    desc: 'X-ray, blood work, and surgical procedures performed by trained veterinarians and Jain volunteers around the clock.',
+  },
+  {
+    Icon: FeatherIcon,
+    title: 'Weekly Rooftop Release',
+    desc: 'Every Saturday, a section of the roof opens and healed birds fly free — never caged again, and never returned to an owner.',
+  },
 ];
+
+const firstAidSteps = [
+  {
+    title: 'Immediate Safety',
+    body: 'Gently place the bird in a ventilated cardboard box lined with a soft cloth, then keep it in a quiet, dark spot. Darkness calms an injured bird and reduces stress until it can be brought in.',
+  },
+  {
+    title: 'Kite-String (Manjha) Injuries',
+    body: "Do not try to pull tightly wrapped thread from the wings or neck yourself — it can tear tissue further. Bring the bird to us immediately with the string still in place and let our vets remove it safely.",
+  },
+  {
+    title: 'Summer Heatstroke / Dehydration',
+    body: 'Keep the bird in the shade and offer a shallow cap of clean water nearby so it can drink if it chooses. Never force water into its beak — this can cause choking.',
+  },
+  {
+    title: 'Transport to Chandni Chowk',
+    body: "Chandni Chowk's main road is closed to motor vehicles from 9:00 AM to 9:00 PM — plan to walk, or use a cycle/e-rickshaw. The nearest drop-off point is on Netaji Subhash Marg, opposite the Red Fort.",
+  },
+];
+
+const sevaCards = [
+  {
+    slug: 'grain-dana',
+    title: 'Sponsor 1 Day of Grain (Dana)',
+    desc: "Fund a full day's vegetarian feed — grains, seeds, fruits, and vegetables — for every bird currently in care.",
+  },
+  {
+    slug: 'icu-medicines',
+    title: 'Sponsor ICU Medicines',
+    desc: 'Help stock medicines and supplies for the avian ICU, where the most critically injured birds are treated.',
+  },
+  {
+    slug: 'ambulance-operations',
+    title: 'Support Bird Ambulance Operations',
+    desc: 'Fund fuel and upkeep for the rescue ambulance that responds to injured-bird calls across Delhi.',
+  },
+];
+
+function HelplineActions({ phone, whatsapp }) {
+  if (!phone && !whatsapp) {
+    return (
+      <span className="ebar-btn--pending">
+        Confirming updated helpline — bring injured birds directly to the Lal Mandir gate (Opp. Red Fort)
+      </span>
+    );
+  }
+  return (
+    <div className="ebar__actions">
+      {phone && (
+        <a className="ebar-btn ebar-btn--call" href={`tel:${phone}`}>
+          <PhoneIcon size={14} color="#fff" />
+          Call Now
+        </a>
+      )}
+      {whatsapp && (
+        <a
+          className="ebar-btn ebar-btn--whatsapp"
+          href={`https://wa.me/${whatsapp}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <WhatsAppIcon size={14} color="#fff" />
+          WhatsApp
+        </a>
+      )}
+    </div>
+  );
+}
+
+function EmergencyActionBar() {
+  return (
+    <div className="ebar ebar-sticky-mobile">
+      <div className="ebar__mode ebar__mode--emergency">
+        <span className="ebar__label ebar__label--emergency">Emergency Bird Drop-Off</span>
+        <span className="ebar__hours">Open 24/7</span>
+        <p className="ebar__sub">At the Lal Mandir premises, opposite Red Fort — bring an injured bird any hour, any day.</p>
+        <HelplineActions phone={panchayatConfig.birdsHospitalHelpline} whatsapp={panchayatConfig.birdsHospitalWhatsApp} />
+      </div>
+      <div className="ebar__mode">
+        <span className="ebar__label ebar__label--visitor">General Visitor / Ward Hours</span>
+        <span className="ebar__hours">Daytime visiting hours</span>
+        <p className="ebar__sub">
+          For non-urgent visits to see the wards — please confirm exact daytime hours with the Panchayat office before travelling.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function FirstAidAccordion() {
+  const [openIndex, setOpenIndex] = useState(0);
+  return (
+    <div>
+      {firstAidSteps.map((step, i) => {
+        const open = openIndex === i;
+        return (
+          <div key={step.title} className="faq-item">
+            <button
+              type="button"
+              className="faq-trigger"
+              onClick={() => setOpenIndex(open ? -1 : i)}
+              aria-expanded={open}
+            >
+              <span className="faq-trigger__num">{i + 1}</span>
+              <span className="faq-trigger__title">{step.title}</span>
+              <span className={`faq-trigger__chevron${open ? ' faq-trigger__chevron--open' : ''}`}>
+                <ChevronDownIcon size={18} />
+              </span>
+            </button>
+            <div className={`faq-panel${open ? ' faq-panel--open' : ''}`}>
+              <p className="faq-panel__inner">{step.body}</p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function BirdsHospitalPage() {
   return (
@@ -45,6 +193,13 @@ export default function BirdsHospitalPage() {
           <p style={{ maxWidth: '600px', fontSize: '1rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.7 }}>
             The world's oldest and only dedicated avian hospital — built on one principle: <em style={{ color: '#FFD27A' }}>"Live and let live."</em>
           </p>
+        </div>
+      </div>
+
+      {/* Emergency Rescue & Helpline Action Bar */}
+      <div style={{ backgroundColor: 'hsl(var(--charcoal))', paddingBottom: '2.5rem' }}>
+        <div className="container-heritage">
+          <EmergencyActionBar />
         </div>
       </div>
 
@@ -94,8 +249,92 @@ export default function BirdsHospitalPage() {
         </div>
       </section>
 
+      {/* Found an Injured Bird? — First-Aid & Intake Guide */}
+      <section style={{ padding: '5rem 0', backgroundColor: '#FAF5EF', borderTop: '1px solid rgba(184,134,11,0.12)' }}>
+        <div className="container-heritage">
+          <div style={{ maxWidth: '720px', margin: '0 auto' }}>
+            <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B8860B', display: 'block', marginBottom: '0.6rem' }}>
+                First-Aid & Intake Guide
+              </span>
+              <h2 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.25rem)', color: 'hsl(var(--charcoal))' }}>Found an Injured Bird?</h2>
+              <p style={{ fontSize: '0.92rem', color: '#666', marginTop: '0.75rem' }}>Tap each step below.</p>
+            </div>
+            <FirstAidAccordion />
+          </div>
+        </div>
+      </section>
+
+      {/* Ahimsa & Abhay Daan Principles */}
+      <section style={{ padding: '6rem 0', backgroundColor: '#fff' }}>
+        <div className="container-heritage">
+          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B8860B', display: 'block', marginBottom: '0.6rem' }}>
+              Guiding Principles
+            </span>
+            <h2 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.25rem)', color: 'hsl(var(--charcoal))' }}>Ahimsa & Abhay Daan</h2>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginBottom: '2rem' }}>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.75rem' }}>
+                <LeafIcon size={22} />
+                <h3 style={{ fontSize: '1.05rem', color: 'hsl(var(--charcoal))' }}>100% Vegetarian Nutrition</h3>
+              </div>
+              <p style={{ fontSize: '0.92rem', color: '#444', lineHeight: 1.75 }}>
+                In accordance with Jain Ahimsa — non-violence toward all living beings — every bird in our care receives strictly vegetarian nutrition: grains, seeds, fruits, and vegetables. The hospital does not, and will not, feed meat of any kind.
+              </p>
+            </div>
+
+            <div className="callout callout--raptor">
+              <span className="callout__icon"><AlertIcon /></span>
+              <div>
+                <p className="callout__title">Found a Bird of Prey? (Kites, Eagles, Owls)</p>
+                <p className="callout__text">
+                  Our kitchen is strictly vegetarian and cannot provide the carnivorous diet these species need to recover. Please don't lose critical time here —{' '}
+                  {panchayatConfig.raptorPartnerHelpline ? (
+                    <a href={`tel:${panchayatConfig.raptorPartnerHelpline}`}>call our wildlife rescue partner at {panchayatConfig.raptorPartnerHelpline}</a>
+                  ) : (
+                    'contact a specialized wildlife rescue organization in your area immediately'
+                  )}
+                  .
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="callout callout--abhaydaan" style={{ marginBottom: '2.5rem' }}>
+            <span className="callout__icon"><DoveIcon /></span>
+            <div>
+              <p className="callout__title">The Vow of Freedom — Abhay Daan</p>
+              <p className="callout__text">
+                Once a bird has healed, it is released free from the hospital's rooftop terrace — never returned to a cage, and never handed back to an owner. Granting a living being its freedom, Abhay Daan, is a core expression of Jain compassion.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h3 style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#B8860B', marginBottom: '1rem' }}>
+              Sanctuary Etiquette
+            </h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+              {[
+                'No leather items — belts, wallets, bags — inside the temple/hospital complex',
+                'Remove footwear where marked',
+                'No flash photography near ICU wards — sudden light distresses recovering birds',
+              ].map((rule) => (
+                <div key={rule} style={{ display: 'flex', gap: '0.65rem', alignItems: 'flex-start' }}>
+                  <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'hsl(var(--saffron))', marginTop: '0.5rem', flexShrink: 0 }} />
+                  <p style={{ fontSize: '0.9rem', color: '#444', lineHeight: 1.6 }}>{rule}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Services */}
-      <section style={{ padding: '5rem 0 7rem', backgroundColor: '#FAF5EF' }}>
+      <section style={{ padding: '5rem 0 6rem', backgroundColor: '#FAF5EF' }}>
         <div className="container-heritage">
           <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
             <span style={{ fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B8860B', display: 'block', marginBottom: '0.6rem' }}>
@@ -106,10 +345,36 @@ export default function BirdsHospitalPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.75rem' }}>
             {services.map((s) => (
               <div key={s.title} className="heritage-card" style={{ padding: '2.25rem 2rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                <div style={{ fontSize: '2rem' }}>{s.icon}</div>
+                <s.Icon size={30} />
                 <h3 style={{ fontSize: '1.1rem', color: 'hsl(var(--charcoal))' }}>{s.title}</h3>
                 <p style={{ fontSize: '0.88rem', color: '#555', lineHeight: 1.65 }}>{s.desc}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Support Jeev Daya Seva */}
+      <section style={{ padding: '5rem 0 7rem', backgroundColor: '#fff' }}>
+        <div className="container-heritage">
+          <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+            <span style={{ fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B8860B', display: 'block', marginBottom: '0.6rem' }}>
+              Jeev Daya — Compassion for Living Beings
+            </span>
+            <h2 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.25rem)', color: 'hsl(var(--charcoal))' }}>Support Jeev Daya Seva</h2>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.75rem' }}>
+            {sevaCards.map((c) => (
+              <Link
+                key={c.slug}
+                to={`/donate?cause=birds-hospital&seva=${c.slug}`}
+                className="heritage-card seva-card"
+                style={{ padding: '2.25rem 2rem' }}
+              >
+                <h3 style={{ fontSize: '1.05rem', color: 'hsl(var(--charcoal))', marginBottom: '0.6rem' }}>{c.title}</h3>
+                <p style={{ fontSize: '0.88rem', color: '#555', lineHeight: 1.65 }}>{c.desc}</p>
+                <div className="seva-card__cta">Contribute →</div>
+              </Link>
             ))}
           </div>
         </div>

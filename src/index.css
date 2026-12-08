@@ -1071,3 +1071,211 @@ h1, h2, h3, h4, .font-display {
   .mandir-audio-bar__label { display: none; }
   .mandir-audio-bar { padding: 0.4rem; }
 }
+
+/* ── Birds Hospital: Emergency Action Bar ──
+   Two operating-mode columns — 24/7 emergency drop-off vs daytime visitor
+   hours. Static in normal flow on desktop; on mobile it becomes a sticky
+   strip just below the navbar once scrolled past, so the call button stays
+   reachable while reading the rest of the page. Deliberately sticky to the
+   TOP rather than fixed to the bottom — the Namokar pill and chat FAB
+   already occupy the bottom-of-viewport band on every page, and a second
+   fixed bar down there would recreate the exact overlap problem fixed
+   elsewhere on the site. */
+.ebar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  background: hsl(var(--charcoal));
+  border-radius: 10px;
+  padding: 1.5rem 1.75rem;
+}
+.ebar__mode {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.ebar__mode--emergency {
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  padding-right: 1.5rem;
+}
+.ebar__label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.ebar__label--emergency { color: #ff8a65; }
+.ebar__label--visitor { color: hsl(var(--saffron)); }
+.ebar__hours {
+  font-size: 1rem;
+  font-weight: 700;
+  color: hsl(var(--ivory));
+}
+.ebar__sub {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.5;
+}
+.ebar__actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+  flex-wrap: wrap;
+}
+.ebar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-body);
+}
+.ebar-btn--call {
+  background: linear-gradient(135deg, hsl(var(--saffron-glow)), hsl(var(--saffron)));
+  color: #fff;
+}
+.ebar-btn--call:hover { filter: brightness(1.08); }
+.ebar-btn--whatsapp {
+  background: #25D366;
+  color: #fff;
+}
+.ebar-btn--whatsapp:hover { filter: brightness(1.08); }
+.ebar-btn--pending {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  padding: 0.55rem 0.8rem;
+  border-radius: 6px;
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 768px) {
+  .ebar { grid-template-columns: 1fr; padding: 1.25rem 1.5rem; }
+  .ebar__mode--emergency {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    padding-right: 0;
+    padding-bottom: 1.1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .ebar-sticky-mobile {
+    position: sticky;
+    top: 70px;
+    z-index: 40;
+  }
+}
+
+/* ── First-Aid accordion ── */
+.faq-item {
+  border: 1px solid rgba(184, 134, 11, 0.18);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+.faq-item + .faq-item { margin-top: 0.75rem; }
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.faq-trigger__num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(184, 134, 11, 0.1);
+  color: #B8860B;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.faq-trigger__title {
+  flex: 1;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: hsl(var(--charcoal));
+}
+.faq-trigger__chevron {
+  flex-shrink: 0;
+  color: #B8860B;
+  transition: transform 0.25s ease;
+  display: flex;
+}
+.faq-trigger__chevron--open { transform: rotate(180deg); }
+.faq-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+.faq-panel--open { max-height: 240px; }
+.faq-panel__inner {
+  padding: 0 1.25rem 1.1rem 3.5rem;
+  font-size: 0.88rem;
+  color: #555;
+  line-height: 1.65;
+}
+
+/* ── Ahimsa / Abhay Daan callouts ── */
+.callout {
+  display: flex;
+  gap: 0.85rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 8px;
+  align-items: flex-start;
+}
+.callout__icon { flex-shrink: 0; margin-top: 0.1rem; }
+.callout__title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+.callout__text {
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+.callout--raptor {
+  background: #FFF4E5;
+  border: 1px solid rgba(180, 83, 9, 0.3);
+}
+.callout--raptor .callout__title { color: #9A3412; }
+.callout--raptor .callout__text { color: #7C2D12; }
+.callout--raptor .callout__text a { color: #9A3412; font-weight: 600; }
+.callout--abhaydaan {
+  background: linear-gradient(135deg, rgba(184, 134, 11, 0.08), rgba(255, 127, 36, 0.06));
+  border: 1px solid rgba(184, 134, 11, 0.25);
+}
+.callout--abhaydaan .callout__title { color: #92400E; }
+.callout--abhaydaan .callout__text { color: #444; }
+
+/* ── Jeev Daya Seva cards ── */
+.seva-card {
+  display: block;
+  text-decoration: none;
+}
+.seva-card__cta {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: hsl(var(--saffron));
+  letter-spacing: 0.03em;
+}
