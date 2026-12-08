@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -25,12 +25,31 @@ const byslug = Object.fromEntries(temples.map((t) => [t.slug, t]));
 const trailTemples = TRAIL_ORDER.map((slug) => byslug[slug]).filter(Boolean);
 const beyondTemples = temples.filter((t) => !TRAIL_ORDER.includes(t.slug));
 
+// Stops 3–7 (Kucha Seth's Bada/Chhota Mandir, then Naya/Panchayati/Meru
+// Mandir in Dharampura) sit close enough together that at the trail's
+// default fit their pins are hard to tap individually — the quick-zoom
+// control below fits bounds tightly around just this cluster.
+const DHARAMPURA_CLUSTER = trailTemples.slice(2, 7);
+
+const mapsUrl = (lat, lng) => `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+
+// Delhi Metro stations nearest the trail, for orientation only (not part of
+// the walking route itself). Coordinates are approximate station-entrance
+// locations, not surveyed — fine at this map's zoom level.
+const METRO_STATIONS = [
+  { name: 'Lal Qila Metro', line: 'Violet Line', lat: 28.6563, lng: 77.2410 },
+  { name: 'Chandni Chowk Metro', line: 'Yellow Line', lat: 28.6506, lng: 77.2303 },
+  { name: 'Chawri Bazar Metro', line: 'Yellow Line', lat: 28.6469, lng: 77.2267 },
+  { name: 'Delhi Gate Metro', line: 'Violet Line', lat: 28.6389, lng: 77.2411 },
+];
+
 // ── Distance & walk-time between consecutive trail stops ──
-// Straight-line (haversine) distance, then scaled up by LANE_FACTOR: Old
-// Delhi's lanes are narrow and winding, not straight lines, so an as-the-
-// crow-flies figure understates real walking distance. 1.3x is a standard
-// rule-of-thumb correction for dense historic street grids like this one —
-// a real GPS-tracked walk would sharpen this, but it's honest as an estimate.
+// Straight-line (haversine) distance between waypoints, then scaled up by
+// LANE_FACTOR: Old Delhi's lanes are narrow and winding, not straight lines,
+// so an as-the-crow-flies figure understates real walking distance. 1.3x is
+// a standard rule-of-thumb correction for dense historic street grids like
+// this one — a real GPS-tracked walk would sharpen this further, but it's
+// honest as an estimate.
 const WALK_SPEED_KMH = 5;   // casual sightseeing pace, not a power-walk
 const LANE_FACTOR = 1.3;
 
@@ -44,15 +63,40 @@ function haversineKm(a, b) {
   return R * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
 }
 
+// Sums haversine distance across a chain of points — a leg with waypoints
+// becomes several short hops instead of one straight line, which is both a
+// closer distance estimate and the actual path the polyline is drawn along.
+function chainDistanceKm(points) {
+  let km = 0;
+  for (let i = 1; i < points.length; i++) km += haversineKm(points[i - 1], points[i]);
+  return km;
+}
+
 const formatDist = (km) => (km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`);
 const formatTime = (min) => `${Math.max(1, Math.round(min))} min`;
+
+// Optional street-level via-points per leg (keyed "fromSlug->toSlug"), used
+// instead of a straight pin-to-pin line where one is known. Both legs listed
+// here actually walk along Chandni Chowk's main market road before turning
+// off into the Kucha Seth lane — reusing the same coordinate as the Chandni
+// Chowk Metro pin above for that via-point. Approximate, not GPS-traced;
+// every other leg still falls back to a straight line until a real walked
+// route is recorded.
+const LEG_WAYPOINTS = {
+  'lal-mandir->kucha-seth-bada-mandir': [[28.6506, 77.2303]],
+  'lal-mandir->kucha-seth-chhota-mandir': [[28.6506, 77.2303]],
+};
 
 // One entry per hop between consecutive trail stops.
 const legs = trailTemples.slice(1).map((to, i) => {
   const from = trailTemples[i];
-  const km = haversineKm(from, to) * LANE_FACTOR;
+  const waypoints = LEG_WAYPOINTS[`${from.slug}->${to.slug}`] || null;
+  const chain = waypoints
+    ? [from, ...waypoints.map(([lat, lng]) => ({ lat, lng })), to]
+    : [from, to];
+  const km = chainDistanceKm(chain) * LANE_FACTOR;
   const minutes = (km / WALK_SPEED_KMH) * 60;
-  return { from, to, km, minutes };
+  return { from, to, km, minutes, waypoints };
 });
 const totalKm = legs.reduce((sum, l) => sum + l.km, 0);
 const totalMin = legs.reduce((sum, l) => sum + l.minutes, 0);
@@ -80,10 +124,34 @@ const pinIcon = (label, { accent = false } = {}) =>
     popupAnchor: [0, -28],
   });
 
+// Plain circular badge (not the teardrop temple-pin shape) so a Metro
+// station is never mistaken for a numbered trail stop.
+const metroIcon = () =>
+  L.divIcon({
+    className: '',
+    html: `<div class="trail-pin trail-pin--metro"><span>M</span></div>`,
+    iconSize: [22, 22],
+    iconAnchor: [11, 11],
+    popupAnchor: [0, -14],
+  });
+
+// Keeps every temple popup's title and close button fully on-screen,
+// including stop #2 (Lal Mandir) which otherwise sits close enough to the
+// map's top edge to clip under the basemap-toggle control.
+const POPUP_OPTIONS = {
+  autoPan: true,
+  autoPanPaddingTopLeft: [24, 90],
+  autoPanPaddingBottomRight: [24, 24],
+  keepInView: true,
+};
+
 export default function TempleTrailMap() {
   const mapElRef = useRef(null);
   const mapRef = useRef(null);
+  const markersRef = useRef({}); // stop number (1–9) -> L.Marker
+  const pendingFlyRef = useRef(null); // the one 'moveend' handler we own, if any
   const navigate = useNavigate();
+  const [selectedStop, setSelectedStop] = useState(null);
 
   useEffect(() => {
     if (mapRef.current || !mapElRef.current) return;
@@ -148,6 +216,37 @@ export default function TempleTrailMap() {
     });
     new BasemapToggle().addTo(map);
 
+    // Quick-zoom to the tightly clustered Kucha Seth / Dharampura stops —
+    // at the trail's default fit, stops 3–7 sit close enough together that
+    // tapping an individual pin is fiddly.
+    const dharampuraBounds = DHARAMPURA_CLUSTER.map((t) => [t.lat, t.lng]);
+    const DharampuraZoomControl = L.Control.extend({
+      options: { position: 'topleft' },
+      onAdd() {
+        const el = L.DomUtil.create('div', 'trail-quickzoom');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'trail-quickzoom__btn';
+        btn.textContent = 'Zoom to Kucha Seth & Dharampura (Stops 3–7)';
+        L.DomEvent.disableClickPropagation(el);
+        btn.addEventListener('click', () => {
+          // Closing any open popup matters more than it looks: every popup
+          // here has keepInView:true, so if one is left open while the map
+          // flies elsewhere, Leaflet keeps fighting to pan it back into
+          // view mid-flight — the view lands at the right zoom but dragged
+          // back toward the old popup instead of centered on the cluster.
+          // map.stop() additionally cancels any animation still in flight
+          // (e.g. a popup's own autoPan) before this one starts.
+          map.closePopup();
+          map.stop();
+          map.flyToBounds(dharampuraBounds, { padding: [40, 40], maxZoom: 18, duration: 0.8 });
+        });
+        el.appendChild(btn);
+        return el;
+      },
+    });
+    new DharampuraZoomControl().addTo(map);
+
     const bounds = [];
     const popupHtml = (t, nextLeg) => `
       <div class="trail-popup">
@@ -159,14 +258,48 @@ export default function TempleTrailMap() {
             Next: <strong>${nextLeg.to.name}</strong><br />
             ${formatDist(nextLeg.km)} · ${formatTime(nextLeg.minutes)} walk
           </p>` : ''}
-        <button class="trail-popup__link" data-slug="${t.slug}">View Temple →</button>
+        <div class="trail-popup__actions">
+          <button class="trail-popup__link" data-slug="${t.slug}">View Temple →</button>
+          <a class="trail-popup__maps-link" href="${t.visitorInfo.googleMapsUrl}" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+        </div>
       </div>`;
 
     // Walking-trail stops, numbered in visiting order, joined by a dashed line.
     trailTemples.forEach((t, i) => {
       const marker = L.marker([t.lat, t.lng], { icon: pinIcon(i + 1, { accent: true }) })
         .addTo(map)
-        .bindPopup(popupHtml(t, legs[i]));
+        .bindPopup(popupHtml(t, legs[i]), POPUP_OPTIONS);
+      marker.on('popupopen', (e) => {
+        const btn = e.popup.getElement().querySelector('.trail-popup__link');
+        if (btn) btn.onclick = () => navigate(`/temples/${t.slug}`);
+      });
+      markersRef.current[i + 1] = marker;
+      bounds.push([t.lat, t.lng]);
+    });
+
+    // One polyline per leg (rather than a single line across all 9 stops) so
+    // a leg with known waypoints can bend through them while the rest still
+    // fall back to a straight pin-to-pin line.
+    legs.forEach((leg) => {
+      const path = [
+        [leg.from.lat, leg.from.lng],
+        ...(leg.waypoints || []),
+        [leg.to.lat, leg.to.lng],
+      ];
+      L.polyline(path, {
+        color: '#d97706',
+        weight: 3,
+        opacity: 0.85,
+        dashArray: '2 10',
+        lineCap: 'round',
+      }).addTo(map);
+    });
+
+    // Temples beyond the walled city — same trust, not on the walking line.
+    beyondTemples.forEach((t) => {
+      const marker = L.marker([t.lat, t.lng], { icon: pinIcon('✦') })
+        .addTo(map)
+        .bindPopup(popupHtml(t, null), POPUP_OPTIONS);
       marker.on('popupopen', (e) => {
         const btn = e.popup.getElement().querySelector('.trail-popup__link');
         if (btn) btn.onclick = () => navigate(`/temples/${t.slug}`);
@@ -174,24 +307,21 @@ export default function TempleTrailMap() {
       bounds.push([t.lat, t.lng]);
     });
 
-    L.polyline(trailTemples.map((t) => [t.lat, t.lng]), {
-      color: '#d97706',
-      weight: 3,
-      opacity: 0.85,
-      dashArray: '2 10',
-      lineCap: 'round',
-    }).addTo(map);
-
-    // Temples beyond the walled city — same trust, not on the walking line.
-    beyondTemples.forEach((t) => {
-      const marker = L.marker([t.lat, t.lng], { icon: pinIcon('✦') })
+    // Metro stations — orientation reference only, not part of the route.
+    METRO_STATIONS.forEach((m) => {
+      L.marker([m.lat, m.lng], { icon: metroIcon() })
         .addTo(map)
-        .bindPopup(popupHtml(t, null));
-      marker.on('popupopen', (e) => {
-        const btn = e.popup.getElement().querySelector('.trail-popup__link');
-        if (btn) btn.onclick = () => navigate(`/temples/${t.slug}`);
-      });
-      bounds.push([t.lat, t.lng]);
+        .bindPopup(
+          `<div class="trail-popup">
+            <span class="trail-popup__est">${m.line}</span>
+            <h4>${m.name}</h4>
+            <div class="trail-popup__actions">
+              <a class="trail-popup__maps-link" href="${mapsUrl(m.lat, m.lng)}" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+            </div>
+          </div>`,
+          POPUP_OPTIONS
+        );
+      bounds.push([m.lat, m.lng]);
     });
 
     // Leaflet can compute a bogus zoom if fitBounds runs before the container
@@ -210,38 +340,93 @@ export default function TempleTrailMap() {
     return () => {
       map.remove();
       mapRef.current = null;
+      markersRef.current = {};
+      pendingFlyRef.current = null;
     };
   }, [navigate]);
 
+  // Clicking a stop card in the horizontal strip: highlight it, fly the map
+  // to it, then open its popup once the pan settles (not immediately — the
+  // popup would otherwise open at the old viewport position and get
+  // auto-panned a second time as the fly-to catches up).
+  //
+  // Removes only the one 'moveend' handler this component itself attached
+  // for a previous in-flight fly-to (tracked in pendingFlyRef) — never a
+  // bare `map.off('moveend')`, which would also strip Leaflet's own internal
+  // moveend listeners (tile layers update their visible tiles on this event)
+  // and leave the map's tiles stuck after the first click.
+  const handleStopClick = (stopNumber, temple) => {
+    const map = mapRef.current;
+    const marker = markersRef.current[stopNumber];
+    if (!map || !marker) return;
+    setSelectedStop(stopNumber);
+    map.closePopup();
+    if (pendingFlyRef.current) {
+      map.off('moveend', pendingFlyRef.current);
+      pendingFlyRef.current = null;
+    }
+    const onMoveEnd = () => {
+      marker.openPopup();
+      map.off('moveend', onMoveEnd);
+      if (pendingFlyRef.current === onMoveEnd) pendingFlyRef.current = null;
+    };
+    pendingFlyRef.current = onMoveEnd;
+    // Cancel any animation still running (e.g. a previous popup's autoPan,
+    // or an in-flight fly-to from clicking another stop) before starting a
+    // fresh one — otherwise the two can fight over the final position and
+    // the view lands zoomed correctly but off-center.
+    map.stop();
+    map.flyTo([temple.lat, temple.lng], 17, { duration: 0.8 });
+    map.on('moveend', onMoveEnd);
+  };
+
   return (
     <div className="trail-map-wrap">
-      <div ref={mapElRef} className="trail-map" role="img" aria-label="Map of all 12 Panchayat temples — the 9-temple walking trail through Old Delhi, plus 3 temples elsewhere in Delhi. Toggle between map and satellite view in the top-right corner." />
+      <div ref={mapElRef} className="trail-map" role="img" aria-label="Map of all 12 Panchayat temples — the 9-temple walking trail through Old Delhi, plus 3 temples elsewhere in Delhi, and the 4 nearest Delhi Metro stations. Toggle between map and satellite view in the top-right corner." />
 
       {/* Itinerary strip — real distance & walk-time for every hop, plus a
           running total. Scrolls horizontally on narrow screens rather than
           wrapping, so the left-to-right route order always stays readable. */}
       <div className="trail-itinerary">
         <div className="trail-itinerary__row">
-          {trailTemples.map((t, i) => (
-            <React.Fragment key={t.slug}>
-              <div className="trail-itinerary__stop">
-                <span className="trail-pin trail-pin--accent trail-pin--sm"><span>{i + 1}</span></span>
-                <span className="trail-itinerary__name">{SHORT_NAME[t.slug] || t.name}</span>
-              </div>
-              {legs[i] && (
-                <div className="trail-itinerary__leg">
-                  <span>{formatDist(legs[i].km)}</span>
-                  <span className="trail-itinerary__dot">·</span>
-                  <span>{formatTime(legs[i].minutes)}</span>
-                </div>
-              )}
-            </React.Fragment>
-          ))}
+          {trailTemples.map((t, i) => {
+            const stopNumber = i + 1;
+            return (
+              <React.Fragment key={t.slug}>
+                <button
+                  type="button"
+                  className={`trail-itinerary__stop${selectedStop === stopNumber ? ' trail-itinerary__stop--active' : ''}`}
+                  onClick={() => handleStopClick(stopNumber, t)}
+                  aria-pressed={selectedStop === stopNumber}
+                >
+                  <span className="trail-pin trail-pin--accent trail-pin--sm"><span>{stopNumber}</span></span>
+                  <span className="trail-itinerary__name">{SHORT_NAME[t.slug] || t.name}</span>
+                </button>
+                {legs[i] && (
+                  <div className="trail-itinerary__leg">
+                    <span>{formatDist(legs[i].km)}</span>
+                    <span className="trail-itinerary__dot">·</span>
+                    <span>{formatTime(legs[i].minutes)}</span>
+                  </div>
+                )}
+              </React.Fragment>
+            );
+          })}
         </div>
         <p className="trail-itinerary__total">
           Full trail: <strong>{formatDist(totalKm)}</strong> · <strong>{formatTime(totalMin)}</strong> of walking
           <span className="trail-itinerary__caveat"> (estimated from mapped locations, not a GPS-tracked route — excludes time spent inside each temple)</span>
         </p>
+
+        <div className="trail-info-banner">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B8860B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="trail-info-banner__icon">
+            <circle cx="12" cy="12" r="9" /><line x1="12" y1="11" x2="12" y2="16" /><line x1="12" y1="7.5" x2="12" y2="7.5" />
+          </svg>
+          <div>
+            <p className="trail-info-banner__text">Walking estimate excludes darshan time and Old Delhi lane congestion.</p>
+            <p className="trail-info-banner__text">Chandni Chowk main road is closed to motor vehicles from 9:00 AM to 9:00 PM — walk or use cycle/e-rickshaws.</p>
+          </div>
+        </div>
       </div>
 
       {/* The 3 outlying temples aren't a walkable sequence, so they get a
@@ -270,6 +455,10 @@ export default function TempleTrailMap() {
         <span className="trail-legend__item">
           <span className="trail-pin trail-pin--sm"><span>✦</span></span>
           Beyond the walls — 3 more Panchayat temples elsewhere in Delhi
+        </span>
+        <span className="trail-legend__item">
+          <span className="trail-pin trail-pin--metro trail-pin--sm"><span>M</span></span>
+          Nearest Delhi Metro stations
         </span>
       </div>
     </div>
