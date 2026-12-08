@@ -643,6 +643,21 @@ h1, h2, h3, h4, .font-display {
   font-size: 0.55rem;
 }
 
+/* Delhi Metro station markers — a plain circular badge rather than the
+   teardrop temple-pin shape, so stations never get mistaken for a numbered
+   trail stop at a glance. */
+.trail-pin--metro {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2B4C7E;
+  transform: none;
+}
+.trail-pin--metro span {
+  transform: none;
+  font-size: 0.64rem;
+}
+
 .trail-popup {
   font-family: var(--font-body);
   min-width: 200px;
@@ -680,6 +695,22 @@ h1, h2, h3, h4, .font-display {
   font-family: var(--font-body);
 }
 .trail-popup__link:hover {
+  text-decoration: underline;
+}
+.trail-popup__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+.trail-popup__maps-link {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #52525b;
+  text-decoration: none;
+}
+.trail-popup__maps-link:hover {
+  color: #d97706;
   text-decoration: underline;
 }
 .trail-popup__next {
@@ -725,6 +756,25 @@ h1, h2, h3, h4, .font-display {
   flex-shrink: 0;
   width: 92px;
   text-align: center;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  padding: 0.35rem 0.25rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.trail-itinerary__stop:hover {
+  background: rgba(184, 134, 11, 0.06);
+}
+/* Clicking a stop flies the map to it and opens its popup (see
+   TempleTrailMap.jsx handleStopClick) — the saffron-gold wash marks which
+   one is currently focused, since every stop's numbered pin is already
+   gold by default. */
+.trail-itinerary__stop--active {
+  background: linear-gradient(135deg, hsla(43, 98%, 68%, 0.18), hsla(28, 95%, 53%, 0.12));
+  box-shadow: 0 0 0 1.5px hsl(var(--saffron));
+  transform: translateY(-2px);
 }
 
 .trail-itinerary__name {
@@ -775,6 +825,34 @@ h1, h2, h3, h4, .font-display {
   font-style: italic;
 }
 
+/* ── Trail info banner ── practical caveats a pilgrim planning the walk
+   needs up front: the time estimate's scope, and the one traffic rule that
+   actually changes how you'd get around Chandni Chowk. */
+.trail-info-banner {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  margin-top: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  background: #FFFBEB;
+  border: 1px solid rgba(184, 134, 11, 0.25);
+  border-left: 3px solid hsl(var(--saffron));
+  border-radius: 6px;
+}
+.trail-info-banner__icon {
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.trail-info-banner__text {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #78350f;
+  line-height: 1.55;
+}
+.trail-info-banner__text + .trail-info-banner__text {
+  margin-top: 0.3rem;
+}
+
 /* ── Map / Satellite toggle ── a Leaflet control, styled to match the
    brand rather than Leaflet's default grey chrome. */
 .trail-basemap-toggle {
@@ -805,6 +883,39 @@ h1, h2, h3, h4, .font-display {
 }
 .trail-basemap-btn:hover:not(.active) {
   background: #f4f4f5;
+}
+
+/* ── Dharampura quick-zoom ── a Leaflet control (top-left, opposite the
+   basemap toggle) that fits the map tightly around the Kucha Seth/
+   Dharampura cluster (stops 3–7), which sit close enough together at the
+   default fit that their pins are hard to tap individually. */
+.trail-quickzoom__btn {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(184, 134, 11, 0.3);
+  border-radius: 999px;
+  background: #fff;
+  color: #7a5a00;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.18);
+  white-space: nowrap;
+}
+.trail-quickzoom__btn:hover {
+  background: rgba(184, 134, 11, 0.1);
+  border-color: rgba(184, 134, 11, 0.5);
+}
+
+@media (max-width: 640px) {
+  .trail-quickzoom__btn {
+    font-size: 0.6rem;
+    padding: 0.4rem 0.6rem;
+    white-space: normal;
+    max-width: 140px;
+    line-height: 1.3;
+  }
 }
 
 /* ── Beyond-the-walls distance list ── */
