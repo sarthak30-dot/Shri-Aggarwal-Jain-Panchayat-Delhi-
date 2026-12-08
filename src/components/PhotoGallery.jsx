@@ -1,16 +1,29 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 
 export default function PhotoGallery({ images, title }) {
   const [activeIndex, setActiveIndex] = useState(null);
+  // Tracks URLs that failed to load so they can be dropped from the grid —
+  // a broken/missing image otherwise still reserves its grid cell, which
+  // renders as a blank grey box (the cell's own placeholder background)
+  // around a broken-image icon.
+  const [brokenSrcs, setBrokenSrcs] = useState(() => new Set());
+  const markBroken = useCallback((src) => {
+    setBrokenSrcs((prev) => (prev.has(src) ? prev : new Set(prev).add(src)));
+  }, []);
+
+  const validImages = useMemo(
+    () => (images || []).filter((src) => !brokenSrcs.has(src)),
+    [images, brokenSrcs]
+  );
 
   const close = useCallback(() => setActiveIndex(null), []);
   const showPrev = useCallback(
-    () => setActiveIndex((i) => (i - 1 + images.length) % images.length),
-    [images.length]
+    () => setActiveIndex((i) => (i - 1 + validImages.length) % validImages.length),
+    [validImages.length]
   );
   const showNext = useCallback(
-    () => setActiveIndex((i) => (i + 1) % images.length),
-    [images.length]
+    () => setActiveIndex((i) => (i + 1) % validImages.length),
+    [validImages.length]
   );
 
   useEffect(() => {
@@ -24,7 +37,7 @@ export default function PhotoGallery({ images, title }) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeIndex, close, showPrev, showNext]);
 
-  if (!images || images.length === 0) return null;
+  if (validImages.length === 0) return null;
 
   return (
     <div>
@@ -35,7 +48,7 @@ export default function PhotoGallery({ images, title }) {
           gap: '0.6rem',
         }}
       >
-        {images.map((src, i) => (
+        {validImages.map((src, i) => (
           <button
             key={src}
             onClick={() => setActiveIndex(i)}
@@ -53,6 +66,7 @@ export default function PhotoGallery({ images, title }) {
               src={src}
               alt={`${title || 'Photo'} ${i + 1}`}
               loading="lazy"
+              onError={() => markBroken(src)}
               style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.2s' }}
               onMouseOver={(e) => (e.currentTarget.style.transform = 'scale(1.06)')}
               onMouseOut={(e) => (e.currentTarget.style.transform = 'scale(1)')}
@@ -91,7 +105,7 @@ export default function PhotoGallery({ images, title }) {
           </button>
 
           <img
-            src={images[activeIndex]}
+            src={validImages[activeIndex]}
             alt={`${title || 'Photo'} ${activeIndex + 1}`}
             onClick={(e) => e.stopPropagation()}
             style={{ maxWidth: '88vw', maxHeight: '85vh', objectFit: 'contain', borderRadius: '4px' }}
@@ -106,7 +120,7 @@ export default function PhotoGallery({ images, title }) {
           </button>
 
           <div style={{ position: 'absolute', bottom: '1.5rem', color: 'rgba(255,255,255,0.6)', fontSize: '0.85rem' }}>
-            {activeIndex + 1} / {images.length}
+            {activeIndex + 1} / {validImages.length}
           </div>
         </div>
       )}
