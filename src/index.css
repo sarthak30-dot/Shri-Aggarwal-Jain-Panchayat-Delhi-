@@ -1310,6 +1310,67 @@ h1, h2, h3, h4, .font-display {
   border: 1px solid rgba(120, 100, 70, 0.22);
 }
 
+/* Compact pill for the "Bhojanshala · Satvik & Pre-sunset Chauvihar" line —
+   distinct from .dh-badge (plain status label) by actually looking like the
+   green go/no-go indicator it is. */
+.dh-bhojanshala-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+}
+.dh-bhojanshala-pill--yes {
+  color: #2F6B2A;
+  background: rgba(74, 124, 60, 0.1);
+  border: 1px solid rgba(74, 124, 60, 0.28);
+}
+.dh-bhojanshala-pill--no {
+  color: #7a6a4a;
+  background: rgba(120, 100, 70, 0.07);
+  border: 1px solid rgba(120, 100, 70, 0.2);
+}
+
+/* Right column separated from the left on desktop only — on mobile the two
+   stack, where a vertical rule would just float mid-page. */
+@media (min-width: 769px) {
+  .dh-right-col {
+    border-left: 1px solid #EFE7D6;
+    padding-left: 2rem;
+  }
+}
+
+.dh-facility-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem 0.75rem;
+}
+.dh-facility-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  color: #333;
+  font-weight: 500;
+}
+
+/* The light cream CTA footer that replaces the old dark "Request a Room"
+   box — same information, none of the visual weight. */
+.dh-cta-strip {
+  background: #FAF6EE;
+  border-top: 1px solid #E8DEC8;
+  border-radius: 0 0 6px 6px;
+  padding: 1.1rem 0 0;
+  margin-top: auto;
+}
+.dh-cta-helper {
+  font-size: 0.76rem;
+  color: #8a8a8a;
+  margin-top: 0.5rem;
+}
+
 /* ── Booking request modal ── */
 .bk-backdrop {
   position: fixed;

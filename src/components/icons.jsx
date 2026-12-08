@@ -111,3 +111,33 @@ export function AlertIcon({ size = 20, color = '#B45309', strokeWidth = 1.8 }) {
     </svg>
   );
 }
+
+export function MapPinIcon({ size = 14, color = '#B8860B', strokeWidth = 1.8 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+  );
+}
+
+export function BedIcon({ size = 16, color = '#B8860B', strokeWidth = 1.7 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <path d="M2 18v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6" />
+      <path d="M2 18v2M22 18v2" />
+      <path d="M4 12V8a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v4" />
+      <circle cx="7.5" cy="8.5" r="1" fill={color} stroke="none" />
+      <line x1="14" y1="12" x2="22" y2="12" />
+    </svg>
+  );
+}
+
+export function CheckCircleIcon({ size = 14, color = '#4A7C3C', strokeWidth = 2 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <circle cx="12" cy="12" r="9" />
+      <polyline points="8 12.5 10.8 15 16 9.5" />
+    </svg>
+  );
+}
