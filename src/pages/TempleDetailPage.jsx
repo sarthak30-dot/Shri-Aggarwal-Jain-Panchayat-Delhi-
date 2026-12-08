@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link, useLocation } from 'react-router-dom';
 import { temples } from '../data/temples';
 import { getTempleHistory } from '../data/templeHistory';
 import PhotoGallery from '../components/PhotoGallery';
+import TempleImageFallback from '../components/TempleImageFallback';
 
 export default function TempleDetailPage() {
   const { slug } = useParams();
@@ -38,58 +39,84 @@ export default function TempleDetailPage() {
   const currentIdx = temples.findIndex((t) => t.slug === slug);
   const prevTemple = temples[currentIdx - 1] || null;
   const nextTemple = temples[currentIdx + 1] || null;
+  const hasRealHeroImage = temple.imageStatus !== 'needs_photo';
+
+  const backButton = (
+    <button
+      onClick={() => navigate('/temples')}
+      style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.7)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem', marginBottom: '1.25rem', padding: 0 }}
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" />
+      </svg>
+      All Temples
+    </button>
+  );
+
+  const heroTitleBlock = (
+    <>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
+        <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', backgroundColor: 'rgba(255,127,36,0.15)', border: '1px solid rgba(255,127,36,0.3)', borderRadius: '4px', padding: '0.2rem 0.6rem' }}>
+          Est. {temple.established}
+        </span>
+        {temple.featured && (
+          <span style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#fff', backgroundColor: 'hsl(var(--saffron))', borderRadius: '4px', padding: '0.2rem 0.6rem' }}>
+            Featured
+          </span>
+        )}
+      </div>
+
+      <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem, 3.5vw, 3rem)', color: 'hsl(var(--ivory))', lineHeight: 1.15, marginBottom: '0.5rem' }}>
+        {temple.name}
+      </h1>
+      <p style={{ fontSize: '1rem', fontStyle: 'italic', color: '#FFD27A' }}>"{temple.tagline}"</p>
+    </>
+  );
 
   return (
     <div style={{ minHeight: '100vh' }}>
 
       {/* Hero banner */}
-      <div style={{ position: 'relative', overflow: 'hidden', backgroundColor: 'hsl(var(--charcoal))', maxHeight: '85vh' }}>
-        {/* Full-width, uncropped image — height follows the image's own aspect ratio */}
-        <img
-          src={temple.detailHeroImage || temple.image}
-          alt={temple.detailHeroImage ? `${temple.name} — Bhagwaan darshan` : temple.name}
-          style={{
-            display: 'block',
-            width: '100%',
-            height: 'auto',
-            maxHeight: '85vh',
-            objectFit: 'cover',
-            objectPosition: temple.detailHeroPosition || 'center top',
-            filter: temple.detailHeroImage ? 'brightness(0.75)' : 'brightness(0.7)',
-          }}
-        />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(23,27,33,0.9) 0%, rgba(23,27,33,0.1) 55%)' }} />
-        <div
-          className="container-heritage"
-          style={{ position: 'absolute', bottom: '3rem', left: '50%', transform: 'translateX(-50%)', width: '100%' }}
-        >
-          <button
-            onClick={() => navigate('/temples')}
-            style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.7)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem', marginBottom: '1.25rem', padding: 0 }}
+      {hasRealHeroImage ? (
+        <div style={{ position: 'relative', overflow: 'hidden', backgroundColor: 'hsl(var(--charcoal))', maxHeight: '85vh' }}>
+          {/* Full-width, uncropped image — height follows the image's own aspect ratio */}
+          <img
+            src={temple.detailHeroImage || temple.image}
+            alt={temple.detailHeroImage ? `${temple.name} — Bhagwaan darshan` : temple.name}
+            style={{
+              display: 'block',
+              width: '100%',
+              height: 'auto',
+              maxHeight: '85vh',
+              objectFit: 'cover',
+              objectPosition: temple.detailHeroPosition || 'center top',
+              filter: temple.detailHeroImage ? 'brightness(0.75)' : 'brightness(0.7)',
+            }}
+          />
+          <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(23,27,33,0.9) 0%, rgba(23,27,33,0.1) 55%)' }} />
+          <div
+            className="container-heritage"
+            style={{ position: 'absolute', bottom: '3rem', left: '50%', transform: 'translateX(-50%)', width: '100%' }}
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" />
-            </svg>
-            All Temples
-          </button>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', backgroundColor: 'rgba(255,127,36,0.15)', border: '1px solid rgba(255,127,36,0.3)', borderRadius: '4px', padding: '0.2rem 0.6rem' }}>
-              Est. {temple.established}
-            </span>
-            {temple.featured && (
-              <span style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#fff', backgroundColor: 'hsl(var(--saffron))', borderRadius: '4px', padding: '0.2rem 0.6rem' }}>
-                Featured
-              </span>
-            )}
+            {backButton}
+            {heroTitleBlock}
           </div>
-
-          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem, 3.5vw, 3rem)', color: 'hsl(var(--ivory))', lineHeight: 1.15, marginBottom: '0.5rem' }}>
-            {temple.name}
-          </h1>
-          <p style={{ fontSize: '1rem', fontStyle: 'italic', color: '#FFD27A' }}>"{temple.tagline}"</p>
         </div>
-      </div>
+      ) : (
+        // No authentic photo on file yet (imageStatus 'needs_photo') — the
+        // dignified fallback sits in its own panel instead of being overlaid
+        // with hero text, since its warm-cream background can't carry the
+        // same light-on-dark gradient treatment as a real photo.
+        <div style={{ backgroundColor: 'hsl(var(--charcoal))' }}>
+          <div style={{ height: '280px' }}>
+            <TempleImageFallback />
+          </div>
+          <div className="container-heritage" style={{ padding: '2.5rem 0 3rem' }}>
+            {backButton}
+            {heroTitleBlock}
+          </div>
+        </div>
+      )}
 
       {/* Main content */}
       <div style={{ backgroundColor: '#fff', padding: '5rem 0' }}>
@@ -214,16 +241,66 @@ export default function TempleDetailPage() {
                 ))}
               </div>
 
-              <div style={{ marginTop: '1.5rem', padding: '1.75rem 2rem', backgroundColor: 'hsl(var(--charcoal))', borderRadius: '8px' }}>
-                <p style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', marginBottom: '0.6rem' }}>
-                  Visit
-                </p>
-                <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.75)', lineHeight: 1.55 }}>
-                  {temple.location}
-                </p>
-                <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.45)', marginTop: '0.4rem' }}>
-                  Old Delhi, Delhi — 110006
-                </p>
+              {/* Plan Your Darshan — practical visiting info, not just the
+                  address: timings (honestly flagged where unverified),
+                  nearest metro, standard etiquette, and a maps link. */}
+              <div
+                className="heritage-card"
+                style={{ marginTop: '1.5rem', padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.1rem' }}
+              >
+                <h3 style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B8860B' }}>
+                  Plan Your Darshan
+                </h3>
+
+                <div>
+                  <p style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#999', marginBottom: '0.3rem' }}>
+                    Darshan Timings
+                  </p>
+                  <p style={{ fontSize: '0.88rem', color: '#444', lineHeight: 1.55 }}>
+                    {temple.visitorInfo.darshanTimings}
+                  </p>
+                </div>
+
+                {temple.visitorInfo.abhishekTimings && (
+                  <div>
+                    <p style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#999', marginBottom: '0.3rem' }}>
+                      Abhishek Timings
+                    </p>
+                    <p style={{ fontSize: '0.88rem', color: '#444', lineHeight: 1.55 }}>
+                      {temple.visitorInfo.abhishekTimings}
+                    </p>
+                  </div>
+                )}
+
+                <div>
+                  <p style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#999', marginBottom: '0.3rem' }}>
+                    Nearest Metro
+                  </p>
+                  <p style={{ fontSize: '0.88rem', color: '#444', lineHeight: 1.55 }}>
+                    {temple.visitorInfo.nearestMetro} · {temple.visitorInfo.walkingFromMetro}
+                  </p>
+                </div>
+
+                <div>
+                  <p style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#999', marginBottom: '0.4rem' }}>
+                    Temple Etiquette
+                  </p>
+                  <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+                    {temple.visitorInfo.etiquette.map((rule, i) => (
+                      <li key={i} style={{ fontSize: '0.84rem', color: '#444', lineHeight: 1.5 }}>{rule}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <a
+                  href={temple.visitorInfo.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-saffron"
+                  style={{ textAlign: 'center', textDecoration: 'none', boxShadow: 'none', marginTop: '0.25rem', fontSize: '0.82rem', padding: '0.75rem 1rem' }}
+                >
+                  Open in Google Maps →
+                </a>
               </div>
             </div>
 

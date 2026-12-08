@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import TempleImageFallback from './TempleImageFallback';
 
 function TempleCard({ temple }) {
   const navigate = useNavigate();
@@ -16,13 +17,17 @@ function TempleCard({ temple }) {
       }}
     >
       <div style={{ height: '200px', overflow: 'hidden', position: 'relative' }}>
-        <img
-          src={temple.image}
-          alt={temple.name}
-          style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }}
-          onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.06)')}
-          onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-        />
+        {temple.imageStatus === 'needs_photo' ? (
+          <TempleImageFallback compact />
+        ) : (
+          <img
+            src={temple.image}
+            alt={temple.name}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s ease' }}
+            onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.06)')}
+            onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
+          />
+        )}
         <div
           style={{
             position: 'absolute', top: '1rem', right: '1rem',

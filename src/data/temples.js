@@ -1,4 +1,3 @@
-import imgLalMandir           from '../assets/lal_mandir_real_web.jpg';
 import imgLalMandirJhanki     from '../assets/lal_mandir_interior_real_web.jpg';
 import imgChotaMandir         from '../assets/chota_mandir_real_web.jpg';
 import imgChotaMandirDarshan  from '../assets/chota_mandir_darshan_web.jpg';
@@ -26,6 +25,57 @@ const panchayatiMandirGallery = galleryOf(import.meta.glob('../assets/gallery/pa
 const meruMandirGallery = galleryOf(import.meta.glob('../assets/gallery/meru-mandir/*.jpg', { eager: true, import: 'default' }));
 const rajaBazaarMandirGallery = galleryOf(import.meta.glob('../assets/gallery/raja-bazaar-mandir/*.jpg', { eager: true, import: 'default' }));
 
+/**
+ * @typedef {Object} TempleVisitorInfo
+ * @property {string} darshanTimings
+ * @property {string} [abhishekTimings]
+ * @property {string} nearestMetro
+ * @property {string} walkingFromMetro
+ * @property {string} googleMapsUrl
+ * @property {string[]} etiquette
+ */
+/**
+ * @typedef {'verified'|'needs_photo'|'needs_verification'} TempleImageStatus
+ * - verified: the photo on file genuinely shows this temple.
+ * - needs_photo: no authentic photo exists yet — render TempleImageFallback
+ *   instead of `image`/`detailHeroImage` rather than a wrong or placeholder photo.
+ * - needs_verification: the photo on file is plausibly correct but hasn't
+ *   been confirmed by the Panchayat — safe to show, flagged for follow-up.
+ */
+/**
+ * @typedef {Object} Temple
+ * @property {string} slug
+ * @property {string} name
+ * @property {string} established
+ * @property {string} location
+ * @property {number} lat
+ * @property {number} lng
+ * @property {string} tagline
+ * @property {string} desc
+ * @property {string[]} highlights
+ * @property {string} moolnayak
+ * @property {boolean} featured
+ * @property {string|null} image
+ * @property {TempleImageStatus} imageStatus
+ * @property {string} [detailHeroImage]
+ * @property {string} [detailHeroPosition]
+ * @property {string[]} [images]
+ * @property {Array<{src: string, title: string}>} videos
+ * @property {TempleVisitorInfo} visitorInfo
+ */
+
+// Shared across every temple — Digambar Jain sanctum etiquette doesn't vary
+// temple to temple, so this is defined once rather than repeated 12 times.
+const STANDARD_TEMPLE_ETIQUETTE = [
+  'Remove footwear before entering the sanctum',
+  'No leather items inside — belts, wallets, bags',
+  'Dress modestly — cover shoulders and legs',
+  'Maintain respectful silence near the shrine',
+];
+
+const mapsUrl = (lat, lng) => `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+
+/** @type {Temple[]} */
 export const temples = [
   // ── 1 ──────────────────────────────────────────────────────────
   {
@@ -40,6 +90,7 @@ export const temples = [
     moolnayak: 'Lord Parshvanatha (23rd Tirthankara)',
     featured: true,
     image: '/temple-photos/lal-mandir-exterior.jpg',
+    imageStatus: 'verified',
     detailHeroImage: imgLalMandirJhanki,
     detailHeroPosition: 'center top',
     images: lalMandirGallery,
@@ -48,6 +99,14 @@ export const temples = [
     // silently loading the SPA's index.html instead (Vercel's catch-all
     // rewrite), not playable video. Empty until real footage is supplied.
     videos: [],
+    visitorInfo: {
+      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      abhishekTimings: 'Confirm with the temple priest for the daily abhishek schedule',
+      nearestMetro: 'Lal Qila Metro Station (Violet Line)',
+      walkingFromMetro: '~5 minute walk',
+      googleMapsUrl: mapsUrl(28.655778, 77.236278),
+      etiquette: STANDARD_TEMPLE_ETIQUETTE,
+    },
   },
 
   // ── 2 ──────────────────────────────────────────────────────────
@@ -63,7 +122,15 @@ export const temples = [
     moolnayak: 'Lord Adinatha (1st Tirthankara)',
     featured: false,
     image: imgNayaMandir_interior,
+    imageStatus: 'verified',
     videos: [],
+    visitorInfo: {
+      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      nearestMetro: 'Kashmere Gate Metro Station (Red/Yellow/Violet lines)',
+      walkingFromMetro: '~10 minute walk',
+      googleMapsUrl: mapsUrl(28.664203, 77.223739),
+      etiquette: STANDARD_TEMPLE_ETIQUETTE,
+    },
   },
 
   // ── 3 ──────────────────────────────────────────────────────────
@@ -79,9 +146,17 @@ export const temples = [
     moolnayak: 'Lord Shantinatha (16th Tirthankara)',
     featured: false,
     image: imgChotaMandir,
+    imageStatus: 'verified',
     detailHeroImage: imgChotaMandirDarshan,
     images: chotaMandirGallery,
     videos: [],
+    visitorInfo: {
+      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      nearestMetro: 'Chandni Chowk Metro Station (Yellow Line)',
+      walkingFromMetro: '~8 minute walk',
+      googleMapsUrl: mapsUrl(28.65370, 77.23280),
+      etiquette: STANDARD_TEMPLE_ETIQUETTE,
+    },
   },
 
   // ── 4 ──────────────────────────────────────────────────────────
@@ -97,9 +172,18 @@ export const temples = [
     moolnayak: 'Lord Parshvanatha (23rd Tirthankara)',
     featured: true,
     image: imgBadaMandir,
+    imageStatus: 'verified',
     detailHeroImage: imgBadaMandirDarshan,
     images: badaMandirGallery,
     videos: [],
+    visitorInfo: {
+      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      abhishekTimings: 'Confirm with the temple priest for the daily abhishek schedule',
+      nearestMetro: 'Chandni Chowk Metro Station (Yellow Line)',
+      walkingFromMetro: '~8 minute walk',
+      googleMapsUrl: mapsUrl(28.65375, 77.23330),
+      etiquette: STANDARD_TEMPLE_ETIQUETTE,
+    },
   },
 
   // ── 5 ──────────────────────────────────────────────────────────
@@ -115,10 +199,19 @@ export const temples = [
     moolnayak: 'Lord Adinatha (1st Tirthankara)',
     featured: true,
     image: '/temple-photos/naya-mandir-exterior.jpg',
+    imageStatus: 'verified',
     detailHeroImage: imgNayaMandirDarshan,
     detailHeroPosition: 'center center',
     images: nayaMandirGallery,
     videos: [],
+    visitorInfo: {
+      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      abhishekTimings: 'Confirm with the temple priest for the daily abhishek schedule',
+      nearestMetro: 'Chandni Chowk Metro Station (Yellow Line)',
+      walkingFromMetro: '~10 minute walk',
+      googleMapsUrl: mapsUrl(28.652778, 77.231778),
+      etiquette: STANDARD_TEMPLE_ETIQUETTE,
+    },
   },
 
   // ── 6 ──────────────────────────────────────────────────────────
@@ -134,9 +227,17 @@ export const temples = [
     moolnayak: 'Lord Mahavira (24th Tirthankara)',
     featured: false,
     image: imgPanchayatiMandir,
+    imageStatus: 'verified',
     detailHeroImage: imgPanchayatiMandirDarshan,
     images: panchayatiMandirGallery,
     videos: [],
+    visitorInfo: {
+      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      nearestMetro: 'Chandni Chowk Metro Station (Yellow Line)',
+      walkingFromMetro: '~9 minute walk',
+      googleMapsUrl: mapsUrl(28.65330, 77.23140),
+      etiquette: STANDARD_TEMPLE_ETIQUETTE,
+    },
   },
 
   // ── 7 ──────────────────────────────────────────────────────────
@@ -154,9 +255,17 @@ export const temples = [
     moolnayak: 'Lord Parshvanatha (23rd Tirthankara)',
     featured: false,
     image: imgMeruMandir,
+    imageStatus: 'verified',
     detailHeroImage: imgMeruMandirDarshan,
     images: meruMandirGallery,
     videos: [],
+    visitorInfo: {
+      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      nearestMetro: 'Chandni Chowk Metro Station (Yellow Line)',
+      walkingFromMetro: '~9 minute walk',
+      googleMapsUrl: mapsUrl(28.65280, 77.23230),
+      etiquette: STANDARD_TEMPLE_ETIQUETTE,
+    },
   },
 
   // ── 8 ──────────────────────────────────────────────────────────
@@ -171,8 +280,20 @@ export const temples = [
     highlights: ['17th-century Shahjahanabad commercial lane', 'Community worship for generations', 'Integrated into the walled city fabric'],
     moolnayak: 'Lord Mahavira (24th Tirthankara)',
     featured: false,
-    image: imgNayaMandir_interior,
+    // Previously reused imgNayaMandir_interior (the Mori Gate Mandir photo,
+    // temple #2 above) — a duplicate, not an actual photo of this temple.
+    // Removed until an authentic photo is sourced; TempleImageFallback
+    // renders in its place.
+    image: null,
+    imageStatus: 'needs_photo',
     videos: [],
+    visitorInfo: {
+      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      nearestMetro: 'Chawri Bazar Metro Station (Yellow Line)',
+      walkingFromMetro: '~7 minute walk',
+      googleMapsUrl: mapsUrl(28.646232, 77.230442),
+      etiquette: STANDARD_TEMPLE_ETIQUETTE,
+    },
   },
 
   // ── 9 ──────────────────────────────────────────────────────────
@@ -188,9 +309,17 @@ export const temples = [
     moolnayak: 'Lord Parshvanatha (23rd Tirthankara)',
     featured: false,
     image: imgRajaBazaarMandir,
+    imageStatus: 'verified',
     detailHeroImage: imgRajaBazaarMandirDarshan,
     images: rajaBazaarMandirGallery,
     videos: [],
+    visitorInfo: {
+      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      nearestMetro: 'Shivaji Stadium Metro Station (Airport Express Line)',
+      walkingFromMetro: '~10 minute walk',
+      googleMapsUrl: mapsUrl(28.632126, 77.213793),
+      etiquette: STANDARD_TEMPLE_ETIQUETTE,
+    },
   },
 
   // ── 10 ──────────────────────────────────────────────────────────
@@ -205,8 +334,19 @@ export const temples = [
     highlights: ['Community expansion into East Delhi', 'Carries Old Delhi traditions eastward', 'Active Digambar Jain community centre'],
     moolnayak: 'Lord Parshvanatha (23rd Tirthankara)',
     featured: false,
+    // TODO(Panchayat): confirm this photo is genuinely Patparganj Mandir
+    // before marking imageStatus 'verified' — kept live for now since it's
+    // plausible, but unlike #8/#12 it hasn't been confirmed as wrong either.
     image: imgNayaMandir_carving,
+    imageStatus: 'needs_verification',
     videos: [],
+    visitorInfo: {
+      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      nearestMetro: 'Mayur Vihar Extension Metro Station (Blue Line)',
+      walkingFromMetro: '~12 minute walk',
+      googleMapsUrl: mapsUrl(28.611592, 77.290564),
+      etiquette: STANDARD_TEMPLE_ETIQUETTE,
+    },
   },
 
   // ── 11 ──────────────────────────────────────────────────────────
@@ -222,7 +362,15 @@ export const temples = [
     moolnayak: 'Lord Adinatha (1st Tirthankara)',
     featured: false,
     image: imgNayaMandir,
+    imageStatus: 'verified',
     videos: [],
+    visitorInfo: {
+      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      nearestMetro: 'GTB Nagar Metro Station (Yellow Line)',
+      walkingFromMetro: '~10 minute walk',
+      googleMapsUrl: mapsUrl(28.669170, 77.204430),
+      etiquette: STANDARD_TEMPLE_ETIQUETTE,
+    },
   },
 
   // ── 12 ──────────────────────────────────────────────────────────
@@ -237,7 +385,20 @@ export const temples = [
     highlights: ["At one of Shahjahanabad's 14 original gates (1648)", 'Southern threshold sentinel of the walled city', 'Centuries of arrivals and departures witnessed'],
     moolnayak: 'Lord Mahavira (24th Tirthankara)',
     featured: false,
-    image: imgLalMandir,
+    // Previously reused imgLalMandir — an exterior shot of Lal Mandir itself,
+    // taken from an angle that also catches the Birds Hospital's yellow
+    // "पक्षियों का धर्मार्थ चिकित्सालय" signboard. Misattributed on two counts
+    // (wrong temple, wrong institution). Removed until an authentic photo of
+    // Delhi Gate Mandir is sourced; TempleImageFallback renders in its place.
+    image: null,
+    imageStatus: 'needs_photo',
     videos: [],
+    visitorInfo: {
+      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      nearestMetro: 'Delhi Gate Metro Station (Violet Line)',
+      walkingFromMetro: '~5 minute walk',
+      googleMapsUrl: mapsUrl(28.639221, 77.240810),
+      etiquette: STANDARD_TEMPLE_ETIQUETTE,
+    },
   },
 ];

@@ -56,7 +56,7 @@ export default function LibraryPage() {
                 {library.desc}
               </p>
 
-              {library.images && library.images.length > 0 && (
+              {library.images && library.images.length > 0 ? (
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1.5rem' }}>
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--saffron))" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -68,6 +68,30 @@ export default function LibraryPage() {
                     </span>
                   </div>
                   <PhotoGallery images={library.images} title={library.name} />
+                </div>
+              ) : (
+                // No verified gallery photos on file — a clean editorial
+                // card instead of letting the page end up with nothing, or
+                // a grid of broken image placeholders.
+                <div
+                  className="heritage-card"
+                  style={{
+                    padding: '2.5rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    textAlign: 'center',
+                    gap: '0.85rem',
+                    background: 'linear-gradient(135deg, #FAF5EF 0%, #F0E4CC 100%)',
+                  }}
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#C89B3C" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                  </svg>
+                  <h3 style={{ fontSize: '1.05rem', color: 'hsl(var(--charcoal))' }}>Sahitya Sadhan's Manuscript Collection</h3>
+                  <p style={{ fontSize: '0.88rem', color: '#555', lineHeight: 1.7, maxWidth: '440px' }}>
+                    The library holds rare palm-leaf manuscripts and scholarly texts on Jain cosmology, philosophy, and history, accumulated over centuries. Archival photographs of the collection are currently being digitized.
+                  </p>
                 </div>
               )}
             </div>
