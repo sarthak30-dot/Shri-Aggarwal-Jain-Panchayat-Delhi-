@@ -1279,3 +1279,256 @@ h1, h2, h3, h4, .font-display {
   color: hsl(var(--saffron));
   letter-spacing: 0.03em;
 }
+
+/* ── Dharamshala property details ── */
+.dh-chip {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #7a5a00;
+  background: rgba(184, 134, 11, 0.08);
+  border: 1px solid rgba(184, 134, 11, 0.25);
+  border-radius: 999px;
+  padding: 0.22rem 0.7rem;
+}
+.dh-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  padding: 0.22rem 0.6rem;
+}
+.dh-badge--yes {
+  color: #2F6B2A;
+  background: rgba(74, 124, 60, 0.12);
+  border: 1px solid rgba(74, 124, 60, 0.3);
+}
+.dh-badge--no {
+  color: #7a6a4a;
+  background: rgba(120, 100, 70, 0.08);
+  border: 1px solid rgba(120, 100, 70, 0.22);
+}
+
+/* ── Booking request modal ── */
+.bk-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(17, 20, 26, 0.72);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4vh 1rem;
+  overflow-y: auto;
+}
+.bk-dialog {
+  width: 100%;
+  max-width: 620px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.3s forwards cubic-bezier(0.16, 1, 0.3, 1);
+}
+.bk-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem 1.75rem;
+  background: hsl(var(--charcoal));
+}
+.bk-eyebrow {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: hsl(var(--saffron));
+  margin-bottom: 0.3rem;
+}
+.bk-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: hsl(var(--ivory));
+  line-height: 1.2;
+}
+.bk-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.25rem;
+}
+.bk-close:hover { color: #fff; }
+.bk-body {
+  padding: 1.6rem 1.75rem 1.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.bk-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.bk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.bk-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+}
+.bk-input {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: hsl(var(--charcoal));
+  padding: 0.6rem 0.75rem;
+  border: 1px solid rgba(17, 24, 39, 0.16);
+  border-radius: 6px;
+  background: #fff;
+  outline: none;
+  width: 100%;
+}
+.bk-input:focus {
+  border-color: hsl(var(--saffron));
+  box-shadow: 0 0 0 3px hsla(var(--saffron) / 0.15);
+}
+.bk-hint { font-size: 0.73rem; color: #999; }
+.bk-error { font-size: 0.75rem; color: #B91C1C; font-weight: 500; }
+.bk-inline-note {
+  font-size: 0.8rem;
+  color: #7C2D12;
+  background: #FFF4E5;
+  border: 1px solid rgba(180, 83, 9, 0.25);
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+  line-height: 1.5;
+}
+.bk-consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.82rem;
+  color: #444;
+  line-height: 1.55;
+  cursor: pointer;
+  background: rgba(184, 134, 11, 0.05);
+  border: 1px solid rgba(184, 134, 11, 0.2);
+  border-radius: 6px;
+  padding: 0.8rem 0.9rem;
+}
+.bk-consent input { margin-top: 0.2rem; flex-shrink: 0; }
+.bk-submit-error {
+  font-size: 0.82rem;
+  color: #B91C1C;
+  background: #FEF2F2;
+  border: 1px solid rgba(185, 28, 28, 0.2);
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+}
+.bk-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.3rem;
+}
+.bk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.7rem 1.3rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+.bk-btn--primary {
+  background: linear-gradient(135deg, hsl(var(--saffron-glow)), hsl(var(--saffron)));
+  color: #fff;
+}
+.bk-btn--primary:disabled { opacity: 0.6; cursor: not-allowed; }
+.bk-btn--whatsapp { background: #25D366; color: #fff; }
+.bk-btn--ghost {
+  background: none;
+  color: #555;
+  border: 1px solid rgba(17, 24, 39, 0.18);
+}
+.bk-btn--ghost:hover { background: #f4f4f5; }
+.bk-ref-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #B8860B;
+}
+.bk-ref {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: hsl(var(--charcoal));
+  letter-spacing: 0.02em;
+  margin: 0.2rem 0 0.8rem;
+}
+.bk-note {
+  font-size: 0.84rem;
+  color: #7C2D12;
+  background: #FFFBEB;
+  border-left: 3px solid hsl(var(--saffron));
+  border-radius: 4px;
+  padding: 0.7rem 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+.bk-summary {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: #333;
+  background: #FAF5EF;
+  border: 1px solid rgba(184, 134, 11, 0.2);
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.bk-pending-note {
+  font-size: 0.8rem;
+  color: #666;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+@media (max-width: 560px) {
+  .bk-row { grid-template-columns: 1fr; }
+  .bk-body { padding: 1.25rem 1.25rem 1.5rem; }
+  .bk-header { padding: 1.1rem 1.25rem; }
+}
+
+/* Print only the request slip — a pilgrim carrying a paper copy to the
+   office shouldn't get the whole site's navigation with it. */
+@media print {
+  body * { visibility: hidden; }
+  .booking-slip, .booking-slip * { visibility: visible; }
+  .booking-slip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+  }
+  .bk-backdrop { background: none; backdrop-filter: none; position: static; }
+}
