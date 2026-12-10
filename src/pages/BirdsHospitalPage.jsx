@@ -9,12 +9,18 @@ import {
   StethoscopeIcon,
   FeatherIcon,
   PhoneIcon,
-  WhatsAppIcon,
+  MapPinIcon,
   ChevronDownIcon,
   LeafIcon,
   DoveIcon,
   AlertIcon,
 } from '../components/icons';
+
+// The Birds Hospital operates on the Lal Mandir premises (opposite Red
+// Fort) — the same verified Google Maps location already used for Lal
+// Mandir's own "Open in Google Maps" link in data/temples.js, reused here
+// rather than guessing a separate pin for the same building.
+const LAL_MANDIR_MAPS_URL = 'https://maps.google.com/maps?cid=15425595577222312313';
 
 const stats = [
   { number: '~16,000', label: 'Birds Treated Every Year' },
@@ -83,57 +89,6 @@ const sevaCards = [
   },
 ];
 
-function HelplineActions({ phone, whatsapp }) {
-  if (!phone && !whatsapp) {
-    return (
-      <span className="ebar-btn--pending">
-        Confirming updated helpline — bring injured birds directly to the Lal Mandir gate (Opp. Red Fort)
-      </span>
-    );
-  }
-  return (
-    <div className="ebar__actions">
-      {phone && (
-        <a className="ebar-btn ebar-btn--call" href={`tel:${phone}`}>
-          <PhoneIcon size={14} color="#fff" />
-          Call Now
-        </a>
-      )}
-      {whatsapp && (
-        <a
-          className="ebar-btn ebar-btn--whatsapp"
-          href={`https://wa.me/${whatsapp}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <WhatsAppIcon size={14} color="#fff" />
-          WhatsApp
-        </a>
-      )}
-    </div>
-  );
-}
-
-function EmergencyActionBar() {
-  return (
-    <div className="ebar ebar-sticky-mobile">
-      <div className="ebar__mode ebar__mode--emergency">
-        <span className="ebar__label ebar__label--emergency">Emergency Bird Drop-Off</span>
-        <span className="ebar__hours">Open 24/7</span>
-        <p className="ebar__sub">At the Lal Mandir premises, opposite Red Fort — bring an injured bird any hour, any day.</p>
-        <HelplineActions phone={panchayatConfig.birdsHospitalHelpline} whatsapp={panchayatConfig.birdsHospitalWhatsApp} />
-      </div>
-      <div className="ebar__mode">
-        <span className="ebar__label ebar__label--visitor">General Visitor / Ward Hours</span>
-        <span className="ebar__hours">Daytime visiting hours</span>
-        <p className="ebar__sub">
-          For non-urgent visits to see the wards — please confirm exact daytime hours with the Panchayat office before travelling.
-        </p>
-      </div>
-    </div>
-  );
-}
-
 function FirstAidAccordion() {
   const [openIndex, setOpenIndex] = useState(0);
   return (
@@ -168,38 +123,98 @@ export default function BirdsHospitalPage() {
   return (
     <div style={{ paddingTop: '90px', minHeight: '100vh' }}>
 
-      {/* Header */}
-      <div style={{ padding: '7rem 0 4.5rem', backgroundColor: 'hsl(var(--charcoal))', position: 'relative', overflow: 'hidden' }}>
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage: `url(${imgBirdsHospitalHeader})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center 65%',
-            opacity: 0.4,
-          }}
+      {/* Hero — real hospital photo full-bleed with a left-to-right scrim
+          (not a flat overlay) so the building stays visible on the right,
+          behind the emergency card. Timings/helpline info that used to sit
+          in a separate full-width bar below now lives in that card instead.
+          Built with literal Tailwind utility classes per the agreed spec —
+          Tailwind was installed (tailwind.config.js, postcss.config.js,
+          preflight disabled) specifically so these classes do real work
+          instead of being inert strings next to the site's existing
+          hand-authored CSS. */}
+      <div className="relative overflow-hidden" style={{ backgroundColor: 'hsl(var(--charcoal))' }}>
+        <img
+          src={imgBirdsHospitalHeader}
+          alt="Jain Charitable Birds Hospital building, Chandni Chowk"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, hsla(220,20%,11%,0.75) 0%, hsla(220,20%,11%,0.88) 60%, hsl(var(--charcoal)) 100%)', pointerEvents: 'none' }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 20% 50%, hsla(28,90%,20%,0.4) 0%, transparent 65%)', pointerEvents: 'none' }} />
-        <div className="container-heritage" style={{ position: 'relative', zIndex: 1 }}>
-          <span style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.35em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', display: 'block', marginBottom: '1rem' }}>
-            ✦ Est. 1929 · Chandni Chowk, Old Delhi
-          </span>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 4vw, 3.5rem)', color: 'hsl(var(--ivory))', lineHeight: 1.1, marginBottom: '1.25rem' }}>
-            Jain Charitable<br />
-            <span className="text-gradient-gold">Birds Hospital</span>
-          </h1>
-          <p style={{ maxWidth: '600px', fontSize: '1rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.7 }}>
-            The world's oldest and only dedicated avian hospital — built on one principle: <em style={{ color: '#FFD27A' }}>"Live and let live."</em>
-          </p>
-        </div>
-      </div>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1A1410]/90 via-[#1A1410]/60 to-[#1A1410]/25 pointer-events-none" />
 
-      {/* Emergency Rescue & Helpline Action Bar */}
-      <div style={{ backgroundColor: 'hsl(var(--charcoal))', paddingBottom: '2.5rem' }}>
-        <div className="container-heritage">
-          <EmergencyActionBar />
+        <div className="relative z-10 max-w-7xl mx-auto px-6 py-12 lg:py-16 grid lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7">
+            <span style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.35em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', display: 'block', marginBottom: '1rem' }}>
+              ✦ EST. 1929 · CHANDNI CHOWK, OLD DELHI
+            </span>
+            <h1 style={{ fontFamily: 'var(--font-display)', textTransform: 'uppercase', fontSize: 'clamp(1.9rem, 3.6vw, 3.25rem)', color: 'hsl(var(--ivory))', lineHeight: 1.15, marginBottom: '1.1rem' }}>
+              Jain Charitable <span className="text-gradient-gold">Birds Hospital</span>
+            </h1>
+            <p style={{ maxWidth: '520px', fontSize: '1rem', color: 'rgba(255,255,255,0.75)', lineHeight: 1.6, marginBottom: '1.75rem' }}>
+              The world's oldest dedicated avian hospital — built on <em style={{ color: '#FFD27A', fontStyle: 'normal' }}>"Live and let live."</em>
+            </p>
+            <div className="flex gap-4 flex-wrap">
+              <a
+                className="btn-saffron"
+                style={{ gap: '0.5rem', boxShadow: 'none' }}
+                href={panchayatConfig.birdsHospitalHelpline ? `tel:${panchayatConfig.birdsHospitalHelpline}` : '#bh-emergency-card'}
+              >
+                <PhoneIcon size={16} color="#fff" />
+                Emergency Helpline
+              </a>
+              <a
+                className="btn-outline"
+                style={{ gap: '0.5rem' }}
+                href={LAL_MANDIR_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MapPinIcon size={15} />
+                Get Directions
+              </a>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div id="bh-emergency-card" className="bg-[#1A1410]/80 backdrop-blur-md border border-amber-400/25 rounded-xl p-5 space-y-4">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="inline-block bg-green-500 text-white text-[0.62rem] font-bold tracking-wider uppercase px-2 py-0.5 rounded">
+                    Open 24/7
+                  </span>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>
+                    Emergency Bird Drop-Off
+                  </span>
+                </div>
+                {panchayatConfig.birdsHospitalHelpline ? (
+                  <a href={`tel:${panchayatConfig.birdsHospitalHelpline}`} className="block text-white no-underline mb-1" style={{ fontSize: '1.35rem', fontWeight: 700 }}>
+                    {panchayatConfig.birdsHospitalHelpline}
+                  </a>
+                ) : (
+                  <p className="italic mb-1" style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.65)', lineHeight: 1.5 }}>
+                    Confirming updated helpline — bring injured birds directly to the Lal Mandir gate.
+                  </p>
+                )}
+                <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.55)' }}>Lal Mandir Gate, Opp. Red Fort</p>
+              </div>
+
+              <div className="pt-3 border-t border-white/10">
+                <p style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.8)', lineHeight: 1.55 }}>
+                  <strong style={{ color: '#FFD27A', fontWeight: 600 }}>Daytime Ward Visits</strong> · Confirm exact timing at Panchayat office
+                </p>
+              </div>
+
+              <div className="grid grid-cols-3 pt-3 border-t border-white/10 text-center">
+                <div className="px-1">
+                  <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#FFD27A' }}>Since 1929</span>
+                </div>
+                <div className="px-1 border-l border-white/10">
+                  <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#FFD27A' }}>100% Free Care</span>
+                </div>
+                <div className="px-1 border-l border-white/10">
+                  <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#FFD27A' }}>24/7 Intake</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 

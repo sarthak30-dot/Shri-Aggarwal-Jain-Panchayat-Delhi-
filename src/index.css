@@ -1,5 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap');
 
+/* Preflight is off (see tailwind.config.js) — these three only contribute
+   Tailwind's utility classes, layered on top of the hand-authored base
+   styles below rather than resetting them. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* One specific rule restored from Preflight (not the rest of it): Tailwind's
+   border utilities (`border`, `border-t`, `border-l`, …) only ever set
+   border-WIDTH, on the assumption that Preflight has already given every
+   element `border-style: solid` as a baseline — CSS's own initial value for
+   border-style is `none`, under which any width is invisible. Without this,
+   every bare `border*` utility anywhere on the site renders at 0px. This is
+   the one line of Preflight that utility classes actually depend on; nothing
+   else it resets (margins, font sizes, headings…) is touched. */
+*, ::before, ::after {
+  border-width: 0;
+  border-style: solid;
+  border-color: currentColor;
+}
+
 :root {
   --saffron: 28 95% 53%;
   --saffron-glow: 32 98% 62%;
@@ -167,6 +188,7 @@ h1, h2, h3, h4, .font-display {
   cursor: pointer;
   backdrop-filter: blur(8px);
   transition: var(--transition-smooth);
+  text-decoration: none;
 }
 
 .btn-outline:hover {
@@ -1072,110 +1094,6 @@ h1, h2, h3, h4, .font-display {
   .mandir-audio-bar { padding: 0.4rem; }
 }
 
-/* ── Birds Hospital: Emergency Action Bar ──
-   Two operating-mode columns — 24/7 emergency drop-off vs daytime visitor
-   hours. Static in normal flow on desktop; on mobile it becomes a sticky
-   strip just below the navbar once scrolled past, so the call button stays
-   reachable while reading the rest of the page. Deliberately sticky to the
-   TOP rather than fixed to the bottom — the Namokar pill and chat FAB
-   already occupy the bottom-of-viewport band on every page, and a second
-   fixed bar down there would recreate the exact overlap problem fixed
-   elsewhere on the site. */
-.ebar {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  background: hsl(var(--charcoal));
-  border-radius: 10px;
-  padding: 1.5rem 1.75rem;
-}
-.ebar__mode {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-.ebar__mode--emergency {
-  border-right: 1px solid rgba(255, 255, 255, 0.12);
-  padding-right: 1.5rem;
-}
-.ebar__label {
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-.ebar__label--emergency { color: #ff8a65; }
-.ebar__label--visitor { color: hsl(var(--saffron)); }
-.ebar__hours {
-  font-size: 1rem;
-  font-weight: 700;
-  color: hsl(var(--ivory));
-}
-.ebar__sub {
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.55);
-  line-height: 1.5;
-}
-.ebar__actions {
-  display: flex;
-  gap: 0.6rem;
-  margin-top: 0.4rem;
-  flex-wrap: wrap;
-}
-.ebar-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.5rem 0.9rem;
-  border-radius: 6px;
-  text-decoration: none;
-  cursor: pointer;
-  border: none;
-  font-family: var(--font-body);
-}
-.ebar-btn--call {
-  background: linear-gradient(135deg, hsl(var(--saffron-glow)), hsl(var(--saffron)));
-  color: #fff;
-}
-.ebar-btn--call:hover { filter: brightness(1.08); }
-.ebar-btn--whatsapp {
-  background: #25D366;
-  color: #fff;
-}
-.ebar-btn--whatsapp:hover { filter: brightness(1.08); }
-.ebar-btn--pending {
-  display: inline-block;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.7);
-  font-style: italic;
-  font-weight: 500;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  padding: 0.55rem 0.8rem;
-  border-radius: 6px;
-  margin-top: 0.4rem;
-}
-
-@media (max-width: 768px) {
-  .ebar { grid-template-columns: 1fr; padding: 1.25rem 1.5rem; }
-  .ebar__mode--emergency {
-    border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    padding-right: 0;
-    padding-bottom: 1.1rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .ebar-sticky-mobile {
-    position: sticky;
-    top: 70px;
-    z-index: 40;
-  }
-}
-
 /* ── First-Aid accordion ── */
 .faq-item {
   border: 1px solid rgba(184, 134, 11, 0.18);
@@ -1767,3 +1685,7 @@ h1, h2, h3, h4, .font-display {
   .temple-lightbox-nav--next { right: 0.5rem; }
   .temple-lightbox-backdrop { padding: 0.75rem; }
 }
+
+/* Birds Hospital hero now uses literal Tailwind utility classes directly in
+   BirdsHospitalPage.jsx (bg-gradient-to-r, lg:grid-cols-12, lg:col-span-7/5,
+   etc.) instead of custom classes here — see that file for the markup. */
