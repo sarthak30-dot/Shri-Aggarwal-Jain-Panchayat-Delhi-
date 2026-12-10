@@ -270,6 +270,33 @@ h1, h2, h3, h4, .font-display {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Birds Hospital hero reveal: the scrim starts fully transparent so the
+   real building photo reads clearly on first paint, then darkens in —
+   content (eyebrow/heading/subtitle/actions/card) cascades in afterward
+   via the existing animate-fade-in(-up) classes with staggered delays,
+   same convention as the homepage Hero. Respects reduced-motion like the
+   rest of the site's animations. */
+@keyframes scrimIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-scrim-in {
+  opacity: 0;
+  animation: scrimIn 1.8s forwards cubic-bezier(0.16, 1, 0.3, 1);
+  animation-delay: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-fade-in,
+  .animate-fade-in-up,
+  .animate-scrim-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 @keyframes particle-float {
   0%   { transform: translateY(0px) rotate(0deg); opacity: 0.1; }
   50%  { opacity: 0.6; }
