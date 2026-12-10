@@ -1117,65 +1117,6 @@ h1, h2, h3, h4, .font-display {
   .mandir-audio-bar { padding: 0.4rem; }
 }
 
-/* ── First-Aid accordion ── */
-.faq-item {
-  border: 1px solid rgba(184, 134, 11, 0.18);
-  border-radius: 8px;
-  overflow: hidden;
-  background: #fff;
-}
-.faq-item + .faq-item { margin-top: 0.75rem; }
-.faq-trigger {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  background: none;
-  border: none;
-  text-align: left;
-  cursor: pointer;
-  font-family: var(--font-body);
-}
-.faq-trigger__num {
-  flex-shrink: 0;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: rgba(184, 134, 11, 0.1);
-  color: #B8860B;
-  font-size: 0.8rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.faq-trigger__title {
-  flex: 1;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: hsl(var(--charcoal));
-}
-.faq-trigger__chevron {
-  flex-shrink: 0;
-  color: #B8860B;
-  transition: transform 0.25s ease;
-  display: flex;
-}
-.faq-trigger__chevron--open { transform: rotate(180deg); }
-.faq-panel {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.3s ease;
-}
-.faq-panel--open { max-height: 240px; }
-.faq-panel__inner {
-  padding: 0 1.25rem 1.1rem 3.5rem;
-  font-size: 0.88rem;
-  color: #555;
-  line-height: 1.65;
-}
-
 /* ── Jeev Daya Seva cards ── */
 .seva-card {
   display: block;

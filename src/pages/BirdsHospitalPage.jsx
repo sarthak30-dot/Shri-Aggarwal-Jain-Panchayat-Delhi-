@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import imgBirdsHospital from '../assets/birds_hospital_web.jpg';
 import imgBirdsHospitalHeader from '../assets/birds_hospital_2_web.jpg';
@@ -13,7 +13,6 @@ import {
   HeartIcon,
   PhoneIcon,
   MapPinIcon,
-  ChevronDownIcon,
   LeafIcon,
   DoveIcon,
   AlertIcon,
@@ -79,22 +78,59 @@ const services = [
   },
 ];
 
-const firstAidSteps = [
+// Panels sliced out of the commissioned 4-panel rescue-journey artwork;
+// the captions live here as real type rather than being baked into the
+// images, so they stay selectable, translatable, and legible at any size.
+const rescueSteps = [
   {
-    title: 'Immediate Safety',
-    body: 'Gently place the bird in a ventilated cardboard box lined with a soft cloth, then keep it in a quiet, dark spot. Darkness calms an injured bird and reduces stress until it can be brought in.',
+    step: '01',
+    image: '/images/birds-hospital/rescue-step-1.webp',
+    alt: 'A woman carries an injured parakeet in a cardboard box through Chandni Chowk to the hospital gate',
+    title: 'Rescue & Arrival',
+    desc: 'Place the bird in a ventilated cardboard box lined with soft cloth. Keep it dark and calm, and bring it to Lal Mandir Gate.',
+    tag: '24/7 Direct Intake',
   },
   {
-    title: 'Kite-String (Manjha) Injuries',
-    body: "Do not try to pull tightly wrapped thread from the wings or neck yourself — it can tear tissue further. Bring the bird to us immediately with the string still in place and let our vets remove it safely.",
+    step: '02',
+    image: '/images/birds-hospital/rescue-step-2.webp',
+    alt: 'A veterinarian examines a parakeet on an examination table while the rescuer watches',
+    title: 'Gentle Checkup',
+    desc: 'Qualified veterinarians immediately triage wing injuries, kite-string cuts, or dehydration upon arrival.',
+    tag: 'Free Vet Triage',
   },
   {
-    title: 'Summer Heatstroke / Dehydration',
-    body: 'Keep the bird in the shade and offer a shallow cap of clean water nearby so it can drink if it chooses. Never force water into its beak — this can cause choking.',
+    step: '03',
+    image: '/images/birds-hospital/rescue-step-3.webp',
+    alt: 'A recovering parakeet perches in a sunlit ward beside bowls of grain and water',
+    title: 'Care & Recovery',
+    desc: 'Recovering birds rest in quiet, species-separated wards with vegetarian grains, fluids, and daily care.',
+    tag: 'Dedicated Wards',
   },
   {
+    step: '04',
+    image: '/images/birds-hospital/rescue-step-4.webp',
+    alt: 'A healed parakeet takes flight from the hospital rooftop above the temple skyline',
+    title: 'Free to Fly Again',
+    desc: 'Once fully healed and flight-ready, every bird is released free from our rooftop terrace under Abhay Daan.',
+    tag: 'Rooftop Release',
+  },
+];
+
+const firstAidTips = [
+  {
+    Icon: AlertIcon,
+    title: 'Kite-String (Manjha) Cuts',
+    text: 'Never pull embedded string; keep the bird still and let our vets remove it safely.',
+  },
+  {
+    Icon: SunIcon,
+    title: 'Heatstroke & Dehydration',
+    text: 'Move to shade; place 1–2 drops of water at the beak edge—never force-feed.',
+  },
+  {
+    Icon: MapPinIcon,
     title: 'Transport to Chandni Chowk',
-    body: "Chandni Chowk's main road is closed to motor vehicles from 9:00 AM to 9:00 PM — plan to walk, or use a cycle/e-rickshaw. The nearest drop-off point is on Netaji Subhash Marg, opposite the Red Fort.",
+    text: 'Bring directly to Lal Mandir Gate, Opp. Red Fort (nearest Metro: Lal Quila / Chandni Chowk).',
   },
 ];
 
@@ -115,36 +151,6 @@ const sevaCards = [
     desc: 'Fund fuel and upkeep for the rescue ambulance that responds to injured-bird calls across Delhi.',
   },
 ];
-
-function FirstAidAccordion() {
-  const [openIndex, setOpenIndex] = useState(0);
-  return (
-    <div>
-      {firstAidSteps.map((step, i) => {
-        const open = openIndex === i;
-        return (
-          <div key={step.title} className="faq-item">
-            <button
-              type="button"
-              className="faq-trigger"
-              onClick={() => setOpenIndex(open ? -1 : i)}
-              aria-expanded={open}
-            >
-              <span className="faq-trigger__num">{i + 1}</span>
-              <span className="faq-trigger__title">{step.title}</span>
-              <span className={`faq-trigger__chevron${open ? ' faq-trigger__chevron--open' : ''}`}>
-                <ChevronDownIcon size={18} />
-              </span>
-            </button>
-            <div className={`faq-panel${open ? ' faq-panel--open' : ''}`}>
-              <p className="faq-panel__inner">{step.body}</p>
-            </div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
 
 export default function BirdsHospitalPage() {
   return (
@@ -330,20 +336,60 @@ export default function BirdsHospitalPage() {
       </div>
 
       {/* Found an Injured Bird? — First-Aid & Intake Guide */}
-      <section style={{ padding: '5rem 0', backgroundColor: '#FAF5EF', borderTop: '1px solid rgba(184,134,11,0.12)' }}>
-        <div className="container-heritage">
-          <div style={{ maxWidth: '720px', margin: '0 auto' }}>
-            <div style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-              <span style={{ fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B8860B', display: 'block', marginBottom: '0.6rem' }}>
-                First-Aid & Intake Guide
-              </span>
-              <h2 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.25rem)', color: 'hsl(var(--charcoal))' }}>Found an Injured Bird?</h2>
-              <p style={{ fontSize: '0.92rem', color: '#666', marginTop: '0.75rem' }}>Tap each step below.</p>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div>
+            <div className="text-xs font-bold tracking-wider uppercase text-[#D95D24]">First-Aid &amp; Intake Guide</div>
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 leading-tight">Found an Injured Bird?</h2>
+          </div>
+          <span className="bg-[#FAF6EE] border border-amber-900/15 text-stone-700 text-xs font-medium px-3 py-1 rounded-full">
+            4-Step Rescue Journey &middot; Open 24/7
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {rescueSteps.map(({ step, image, alt, title, desc, tag }, i) => (
+            <div
+              key={step}
+              className="bg-[#FFFDF9] border border-amber-900/15 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-amber-600/40 transition-all flex flex-col animate-fade-in-up"
+              style={{ animationDelay: `${i * 100}ms` }}
+            >
+              <div className="relative aspect-[3/4] w-full overflow-hidden border-b border-amber-900/10 bg-[#FAF6EE]">
+                <img src={image} alt={alt} loading="lazy" className="w-full h-full object-cover object-top" />
+                <span className="absolute top-3 left-3 bg-[#1A1410]/85 backdrop-blur-sm text-amber-300 text-xs font-bold px-2.5 py-1 rounded-full">
+                  {step}
+                </span>
+              </div>
+              <div className="p-4 flex flex-col flex-1 justify-between">
+                <div>
+                  <h3 className="font-display font-bold text-lg text-stone-900 leading-snug mb-1.5">{title}</h3>
+                  <p className="text-[13.5px] leading-[1.45] text-stone-600 mb-3">{desc}</p>
+                </div>
+                <span className="text-[11px] font-semibold text-[#D95D24] bg-orange-50/80 border border-orange-200/60 px-2.5 py-1 rounded-md self-start">
+                  {tag}
+                </span>
+              </div>
             </div>
-            <FirstAidAccordion />
+          ))}
+        </div>
+
+        <div className="mt-5 bg-[#FAF6EE] border border-amber-900/15 rounded-2xl p-4 sm:px-6">
+          <div className="text-[11px] font-bold tracking-wider uppercase text-stone-500 mb-3">
+            Critical First-Aid Tips Before You Arrive
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:divide-x divide-amber-900/10">
+            {firstAidTips.map(({ Icon, title, text }, i) => (
+              <div key={title} className={`flex items-start gap-3 ${i > 0 ? 'md:pl-4' : ''}`}>
+                <IconChip Icon={Icon} accent="#D95D24" size={32} />
+                <div>
+                  <p className="text-sm font-bold text-stone-900 mb-0.5">{title}</p>
+                  <p className="text-xs text-stone-600 leading-snug">{text}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Ahimsa & Abhay Daan Principles */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-10">
