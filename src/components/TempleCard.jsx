@@ -121,10 +121,10 @@ function TempleCard({ temple, onShowOnMap }) {
           "{temple.tagline}"
         </p>
 
-        <p style={{ fontSize: '0.875rem', color: '#555', lineHeight: 1.65, flex: 1 }}>
-          {temple.desc}
-        </p>
-
+        {/* The full description already lives on the detail page (one click
+            away via "View Temple") — repeating it here just made every card
+            tall and nearly identical in shape; the tagline + highlights
+            carry enough to decide whether to click through. */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginTop: '0.5rem' }}>
           {temple.highlights.map((h) => (
             <span
