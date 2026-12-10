@@ -133,25 +133,38 @@ export default function BirdsHospitalPage() {
           instead of being inert strings next to the site's existing
           hand-authored CSS. */}
       <div className="relative overflow-hidden" style={{ backgroundColor: 'hsl(var(--charcoal))' }}>
+        {/* Ken Burns on the photo (same treatment as the homepage Hero) so
+            the building itself is what you see first; the scrim then
+            darkens in over it (animate-scrim-in) before the text/card
+            cascade in on top — "showcase the hospital, then the details." */}
         <img
           src={imgBirdsHospitalHeader}
           alt="Jain Charitable Birds Hospital building, Chandni Chowk"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-center animate-ken-burns"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1A1410]/90 via-[#1A1410]/60 to-[#1A1410]/25 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1A1410]/90 via-[#1A1410]/60 to-[#1A1410]/25 pointer-events-none animate-scrim-in" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-6 py-12 lg:py-16 grid lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
-            <span style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.35em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', display: 'block', marginBottom: '1rem' }}>
+            <span
+              className="animate-fade-in"
+              style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.35em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', display: 'block', marginBottom: '1rem', animationDelay: '550ms' }}
+            >
               ✦ EST. 1929 · CHANDNI CHOWK, OLD DELHI
             </span>
-            <h1 style={{ fontFamily: 'var(--font-display)', textTransform: 'uppercase', fontSize: 'clamp(1.9rem, 3.6vw, 3.25rem)', color: 'hsl(var(--ivory))', lineHeight: 1.15, marginBottom: '1.1rem' }}>
+            <h1
+              className="animate-fade-in-up"
+              style={{ fontFamily: 'var(--font-display)', textTransform: 'uppercase', fontSize: 'clamp(1.9rem, 3.6vw, 3.25rem)', color: 'hsl(var(--ivory))', lineHeight: 1.15, marginBottom: '1.1rem', animationDelay: '700ms' }}
+            >
               Jain Charitable <span className="text-gradient-gold">Birds Hospital</span>
             </h1>
-            <p style={{ maxWidth: '520px', fontSize: '1rem', color: 'rgba(255,255,255,0.75)', lineHeight: 1.6, marginBottom: '1.75rem' }}>
+            <p
+              className="animate-fade-in"
+              style={{ maxWidth: '520px', fontSize: '1rem', color: 'rgba(255,255,255,0.75)', lineHeight: 1.6, marginBottom: '1.75rem', animationDelay: '850ms' }}
+            >
               The world's oldest dedicated avian hospital — built on <em style={{ color: '#FFD27A', fontStyle: 'normal' }}>"Live and let live."</em>
             </p>
-            <div className="flex gap-4 flex-wrap">
+            <div className="flex gap-4 flex-wrap animate-fade-in-up" style={{ animationDelay: '1000ms' }}>
               <a
                 className="btn-saffron"
                 style={{ gap: '0.5rem', boxShadow: 'none' }}
@@ -173,7 +186,7 @@ export default function BirdsHospitalPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 animate-fade-in-up" style={{ animationDelay: '1150ms' }}>
             <div id="bh-emergency-card" className="bg-[#1A1410]/80 backdrop-blur-md border border-amber-400/25 rounded-xl p-5 space-y-4">
               <div>
                 <div className="flex items-center gap-2 mb-2">
