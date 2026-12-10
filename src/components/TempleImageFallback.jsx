@@ -3,8 +3,9 @@ import React from 'react';
 // Dignified placeholder for a temple whose photo on file turned out to be
 // wrong (imageStatus 'needs_photo' in data/temples.js) — showing someone
 // else's temple, or the wrong institution entirely, is worse for a heritage
-// site than honestly saying the photograph isn't ready yet.
-export default function TempleImageFallback({ compact = false }) {
+// site than honestly saying the photograph isn't ready yet. A warm parchment
+// card with a thin-line shikhara watermark, rather than a blank grey box.
+export default function TempleImageFallback({ compact = false, googleMapsUrl }) {
   return (
     <div
       style={{
@@ -15,8 +16,8 @@ export default function TempleImageFallback({ compact = false }) {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: compact ? '0.45rem' : '0.85rem',
-        background: 'linear-gradient(135deg, #FAF5EF 0%, #F0E4CC 100%)',
+        gap: compact ? '0.45rem' : '0.75rem',
+        background: '#F7F1E3',
         padding: compact ? '1rem' : '2rem',
         textAlign: 'center',
       }}
@@ -31,6 +32,7 @@ export default function TempleImageFallback({ compact = false }) {
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
+        style={{ opacity: 0.55 }}
       >
         <path d="M32 4 L37 15 L32 11.5 L27 15 Z" />
         <path d="M23 15 L32 7 L41 15 L41 29 L23 29 Z" />
@@ -44,16 +46,25 @@ export default function TempleImageFallback({ compact = false }) {
       <p
         style={{
           fontSize: compact ? '0.68rem' : '0.82rem',
-          fontWeight: compact ? 600 : 400,
-          fontStyle: compact ? 'normal' : 'italic',
-          letterSpacing: compact ? '0.03em' : 'normal',
+          fontWeight: compact ? 600 : 500,
+          letterSpacing: '0.03em',
           color: '#9A7B2E',
           maxWidth: '280px',
           lineHeight: 1.5,
         }}
       >
-        {compact ? 'Photo pending' : 'Photograph archival update in progress'}
+        {compact ? 'Photo pending' : 'Archival Photograph Coming Soon'}
       </p>
+      {!compact && googleMapsUrl && (
+        <a
+          href={googleMapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ fontSize: '0.76rem', fontWeight: 600, color: '#B8860B', textDecoration: 'underline' }}
+        >
+          See Community Photos on Google Maps ↗
+        </a>
+      )}
     </div>
   );
 }

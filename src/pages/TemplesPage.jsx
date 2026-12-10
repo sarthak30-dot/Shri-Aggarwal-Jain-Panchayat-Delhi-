@@ -1,14 +1,31 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import TempleCard from '../components/TempleCard';
 import TempleTrailMap from '../components/TempleTrailMap';
-import { temples } from '../data/temples';
+import { temples, TRAIL_ORDER } from '../data/temples';
+
+const FILTERS = [
+  { key: 'all', label: `All (${temples.length})` },
+  { key: 'trail', label: `Old Delhi Trail (${TRAIL_ORDER.length})` },
+  { key: 'greater-delhi', label: `Greater Delhi (${temples.length - TRAIL_ORDER.length})` },
+];
 
 export default function TemplesPage() {
   const [filter, setFilter] = useState('all');
+  const [focusRequest, setFocusRequest] = useState(null);
+  const mapSectionRef = useRef(null);
 
-  const filtered = filter === 'featured'
-    ? temples.filter((t) => t.featured)
-    : temples;
+  const filtered = temples.filter((t) => {
+    if (filter === 'trail') return TRAIL_ORDER.includes(t.slug);
+    if (filter === 'greater-delhi') return !TRAIL_ORDER.includes(t.slug);
+    return true;
+  });
+
+  const handleShowOnMap = (slug) => {
+    mapSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // A fresh object (not just the slug) so clicking the same card twice in
+    // a row still re-triggers the map's fly-to effect.
+    setFocusRequest({ slug, nonce: Date.now() });
+  };
 
   return (
     <div style={{ paddingTop: '90px', minHeight: '100vh', backgroundColor: '#fff' }}>
@@ -37,7 +54,7 @@ export default function TemplesPage() {
       </div>
 
       {/* Trail map */}
-      <section style={{ padding: '4rem 0 3.5rem', backgroundColor: '#FAF5EF' }}>
+      <section ref={mapSectionRef} style={{ padding: '4rem 0 3.5rem', backgroundColor: '#FAF5EF' }}>
         <div className="container-heritage">
           <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#d97706', display: 'block', marginBottom: '0.5rem' }}>
             Walk It Yourself
@@ -48,28 +65,18 @@ export default function TemplesPage() {
           <p style={{ maxWidth: '640px', fontSize: '0.95rem', color: '#52525b', lineHeight: 1.7, marginBottom: '2rem' }}>
             Nine temples sit close enough within the walled city to visit on foot in a single trip — tap any pin for details. The remaining three carry the same Panchayat further across Delhi.
           </p>
-          <TempleTrailMap />
+          <TempleTrailMap focusRequest={focusRequest} />
         </div>
       </section>
 
       {/* Filter bar */}
       <div style={{ backgroundColor: '#FAF5EF', borderBottom: '1px solid rgba(184,134,11,0.12)', padding: '1.25rem 0' }}>
-        <div className="container-heritage" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
-          {[
-            { key: 'all', label: `All Temples (${temples.length})` },
-            { key: 'featured', label: 'Featured' },
-          ].map((f) => (
+        <div className="container-heritage temple-filter-row">
+          {FILTERS.map((f) => (
             <button
               key={f.key}
               onClick={() => setFilter(f.key)}
-              style={{
-                fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.04em',
-                padding: '0.45rem 1.1rem', borderRadius: '4px', cursor: 'pointer',
-                border: filter === f.key ? '1px solid hsl(var(--saffron))' : '1px solid rgba(184,134,11,0.25)',
-                backgroundColor: filter === f.key ? 'hsl(var(--saffron))' : 'transparent',
-                color: filter === f.key ? '#fff' : '#B8860B',
-                transition: 'all 0.2s',
-              }}
+              className={`temple-filter-pill${filter === f.key ? ' temple-filter-pill--active' : ''}`}
             >
               {f.label}
             </button>
@@ -82,7 +89,7 @@ export default function TemplesPage() {
         <div className="container-heritage">
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '2rem' }}>
             {filtered.map((t) => (
-              <TempleCard key={t.slug} temple={t} />
+              <TempleCard key={t.slug} temple={t} onShowOnMap={handleShowOnMap} />
             ))}
           </div>
         </div>

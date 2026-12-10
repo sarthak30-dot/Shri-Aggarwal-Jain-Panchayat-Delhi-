@@ -73,8 +73,6 @@ const STANDARD_TEMPLE_ETIQUETTE = [
   'Maintain respectful silence near the shrine',
 ];
 
-const mapsUrl = (lat, lng) => `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
-
 /** @type {Temple[]} */
 export const temples = [
   // ── 1 ──────────────────────────────────────────────────────────
@@ -100,11 +98,11 @@ export const temples = [
     // rewrite), not playable video. Empty until real footage is supplied.
     videos: [],
     visitorInfo: {
-      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      darshanTimings: '6:00 AM – 9:30 PM',
       abhishekTimings: 'Confirm with the temple priest for the daily abhishek schedule',
       nearestMetro: 'Lal Qila Metro Station (Violet Line)',
       walkingFromMetro: '~5 minute walk',
-      googleMapsUrl: mapsUrl(28.655778, 77.236278),
+      googleMapsUrl: 'https://maps.google.com/maps?cid=15425595577222312313',
       etiquette: STANDARD_TEMPLE_ETIQUETTE,
     },
   },
@@ -125,10 +123,10 @@ export const temples = [
     imageStatus: 'verified',
     videos: [],
     visitorInfo: {
-      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      darshanTimings: '6:00 AM – 12:15 PM',
       nearestMetro: 'Kashmere Gate Metro Station (Red/Yellow/Violet lines)',
       walkingFromMetro: '~10 minute walk',
-      googleMapsUrl: mapsUrl(28.664203, 77.223739),
+      googleMapsUrl: 'https://maps.google.com/maps?cid=4191328341370700932',
       etiquette: STANDARD_TEMPLE_ETIQUETTE,
     },
   },
@@ -151,10 +149,10 @@ export const temples = [
     images: chotaMandirGallery,
     videos: [],
     visitorInfo: {
-      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      darshanTimings: '5:00 – 11:00 AM, 6:30 – 8:30 PM',
       nearestMetro: 'Chandni Chowk Metro Station (Yellow Line)',
       walkingFromMetro: '~8 minute walk',
-      googleMapsUrl: mapsUrl(28.65370, 77.23280),
+      googleMapsUrl: 'https://maps.google.com/maps?cid=8612099422607898850',
       etiquette: STANDARD_TEMPLE_ETIQUETTE,
     },
   },
@@ -177,11 +175,11 @@ export const temples = [
     images: badaMandirGallery,
     videos: [],
     visitorInfo: {
-      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      darshanTimings: '6:00 AM – 12:00 PM, 6:00 – 9:00 PM',
       abhishekTimings: 'Confirm with the temple priest for the daily abhishek schedule',
       nearestMetro: 'Chandni Chowk Metro Station (Yellow Line)',
       walkingFromMetro: '~8 minute walk',
-      googleMapsUrl: mapsUrl(28.65375, 77.23330),
+      googleMapsUrl: 'https://maps.google.com/maps?cid=305522751477091857',
       etiquette: STANDARD_TEMPLE_ETIQUETTE,
     },
   },
@@ -205,11 +203,11 @@ export const temples = [
     images: nayaMandirGallery,
     videos: [],
     visitorInfo: {
-      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      darshanTimings: '6:00 AM – 12:00 PM',
       abhishekTimings: 'Confirm with the temple priest for the daily abhishek schedule',
       nearestMetro: 'Chandni Chowk Metro Station (Yellow Line)',
       walkingFromMetro: '~10 minute walk',
-      googleMapsUrl: mapsUrl(28.652778, 77.231778),
+      googleMapsUrl: 'https://maps.google.com/maps?cid=7090452275829558762',
       etiquette: STANDARD_TEMPLE_ETIQUETTE,
     },
   },
@@ -232,10 +230,10 @@ export const temples = [
     images: panchayatiMandirGallery,
     videos: [],
     visitorInfo: {
-      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      darshanTimings: 'Morning & Evening Darshan',
       nearestMetro: 'Chandni Chowk Metro Station (Yellow Line)',
       walkingFromMetro: '~9 minute walk',
-      googleMapsUrl: mapsUrl(28.65330, 77.23140),
+      googleMapsUrl: 'https://maps.google.com/maps?cid=9235435600950367233',
       etiquette: STANDARD_TEMPLE_ETIQUETTE,
     },
   },
@@ -260,10 +258,10 @@ export const temples = [
     images: meruMandirGallery,
     videos: [],
     visitorInfo: {
-      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      darshanTimings: '5:00 AM – 12:00 PM',
       nearestMetro: 'Chandni Chowk Metro Station (Yellow Line)',
       walkingFromMetro: '~9 minute walk',
-      googleMapsUrl: mapsUrl(28.65280, 77.23230),
+      googleMapsUrl: 'https://maps.google.com/maps?cid=12284066997441348097',
       etiquette: STANDARD_TEMPLE_ETIQUETTE,
     },
   },
@@ -288,10 +286,10 @@ export const temples = [
     imageStatus: 'needs_photo',
     videos: [],
     visitorInfo: {
-      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      darshanTimings: '7:00 AM – 12:00 PM, 6:00 – 8:00 PM',
       nearestMetro: 'Chawri Bazar Metro Station (Yellow Line)',
       walkingFromMetro: '~7 minute walk',
-      googleMapsUrl: mapsUrl(28.646232, 77.230442),
+      googleMapsUrl: 'https://maps.google.com/maps?cid=10859117046337490689',
       etiquette: STANDARD_TEMPLE_ETIQUETTE,
     },
   },
@@ -314,10 +312,10 @@ export const temples = [
     images: rajaBazaarMandirGallery,
     videos: [],
     visitorInfo: {
-      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      darshanTimings: '5:30 AM – 12:30 PM, 6:00 – 9:00 PM',
       nearestMetro: 'Shivaji Stadium Metro Station (Airport Express Line)',
       walkingFromMetro: '~10 minute walk',
-      googleMapsUrl: mapsUrl(28.632126, 77.213793),
+      googleMapsUrl: 'https://maps.google.com/maps?cid=12677737314723760794',
       etiquette: STANDARD_TEMPLE_ETIQUETTE,
     },
   },
@@ -341,10 +339,10 @@ export const temples = [
     imageStatus: 'needs_verification',
     videos: [],
     visitorInfo: {
-      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      darshanTimings: '5:30 – 11:30 AM, 6:00 – 9:00 PM',
       nearestMetro: 'Mayur Vihar Extension Metro Station (Blue Line)',
       walkingFromMetro: '~12 minute walk',
-      googleMapsUrl: mapsUrl(28.611592, 77.290564),
+      googleMapsUrl: 'https://maps.google.com/maps?cid=14172431907367115520',
       etiquette: STANDARD_TEMPLE_ETIQUETTE,
     },
   },
@@ -365,10 +363,10 @@ export const temples = [
     imageStatus: 'verified',
     videos: [],
     visitorInfo: {
-      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      darshanTimings: 'Morning & Evening Darshan',
       nearestMetro: 'GTB Nagar Metro Station (Yellow Line)',
       walkingFromMetro: '~10 minute walk',
-      googleMapsUrl: mapsUrl(28.669170, 77.204430),
+      googleMapsUrl: 'https://maps.google.com/maps?cid=15073099821264165937',
       etiquette: STANDARD_TEMPLE_ETIQUETTE,
     },
   },
@@ -394,11 +392,27 @@ export const temples = [
     imageStatus: 'needs_photo',
     videos: [],
     visitorInfo: {
-      darshanTimings: 'Open daily, morning to evening — confirm exact hours with the Panchayat office',
+      darshanTimings: 'Morning & Evening Darshan',
       nearestMetro: 'Delhi Gate Metro Station (Violet Line)',
       walkingFromMetro: '~5 minute walk',
-      googleMapsUrl: mapsUrl(28.639221, 77.240810),
+      googleMapsUrl: 'https://maps.google.com/maps?cid=13831135988190805776',
       etiquette: STANDARD_TEMPLE_ETIQUETTE,
     },
   },
+];
+
+// The 9 temples inside/at the edge of Shahjahanabad's walls, in visiting
+// order — the walkable trail shown on TempleTrailMap and used by TempleCard
+// to badge a card "Stop 0X" vs "Off-Trail". Single source of truth: both
+// components import this instead of each keeping their own copy.
+export const TRAIL_ORDER = [
+  'mori-gate-mandir',
+  'lal-mandir',
+  'kucha-seth-bada-mandir',
+  'kucha-seth-chhota-mandir',
+  'naya-mandir',
+  'panchayati-mandir',
+  'meru-jain-mandir',
+  'sitaram-bazaar-mandir',
+  'delhi-gate-mandir',
 ];

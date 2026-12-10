@@ -111,3 +111,48 @@ export function AlertIcon({ size = 20, color = '#B45309', strokeWidth = 1.8 }) {
     </svg>
   );
 }
+
+export function MapPinIcon({ size = 16, color = 'currentColor', strokeWidth = 1.8 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+      <circle cx="12" cy="10" r="3" />
+    </svg>
+  );
+}
+
+export function MaximizeIcon({ size = 16, color = 'currentColor', strokeWidth = 2 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <polyline points="15 3 21 3 21 9" />
+      <polyline points="9 21 3 21 3 15" />
+      <line x1="21" y1="3" x2="14" y2="10" />
+      <line x1="3" y1="21" x2="10" y2="14" />
+    </svg>
+  );
+}
+
+export function ChevronLeftIcon({ size = 24, color = 'currentColor', strokeWidth = 2.2 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <polyline points="15 18 9 12 15 6" />
+    </svg>
+  );
+}
+
+export function ChevronRightIcon({ size = 24, color = 'currentColor', strokeWidth = 2.2 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <polyline points="9 18 15 12 9 6" />
+    </svg>
+  );
+}
+
+export function CloseIcon({ size = 22, color = 'currentColor', strokeWidth = 2.2 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  );
+}
