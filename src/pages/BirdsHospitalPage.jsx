@@ -17,7 +17,31 @@ import {
   LeafIcon,
   DoveIcon,
   AlertIcon,
+  WheatIcon,
+  SproutIcon,
+  AppleIcon,
+  CarrotIcon,
+  ArrowRightIcon,
+  SunIcon,
+  BanIcon,
+  FootprintsIcon,
+  CameraOffIcon,
 } from '../components/icons';
+
+// Solid-chip icon treatment for the Guiding Principles infographic: a flat
+// accent-colored square chip with a white icon, one accent per card
+// category, rather than the pale circular badges used on the Hero/stats
+// strip -- chosen from 4 mocked-up options as the "flat dashboard" style.
+function IconChip({ Icon, accent, size = 34 }) {
+  return (
+    <span
+      className="inline-flex items-center justify-center rounded-lg shrink-0"
+      style={{ width: size, height: size, backgroundColor: accent }}
+    >
+      <Icon size={Math.round(size * 0.52)} color="#fff" strokeWidth={2} />
+    </span>
+  );
+}
 
 // The Birds Hospital operates on the Lal Mandir premises (opposite Red
 // Fort) — the same verified Google Maps location already used for Lal
@@ -322,72 +346,132 @@ export default function BirdsHospitalPage() {
       </section>
 
       {/* Ahimsa & Abhay Daan Principles */}
-      <section style={{ padding: '6rem 0', backgroundColor: '#fff' }}>
-        <div className="container-heritage">
-          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B8860B', display: 'block', marginBottom: '0.6rem' }}>
-              Guiding Principles
-            </span>
-            <h2 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.25rem)', color: 'hsl(var(--charcoal))' }}>Ahimsa & Abhay Daan</h2>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginBottom: '2rem' }}>
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.75rem' }}>
-                <LeafIcon size={22} />
-                <h3 style={{ fontSize: '1.05rem', color: 'hsl(var(--charcoal))' }}>100% Vegetarian Nutrition</h3>
-              </div>
-              <p style={{ fontSize: '0.92rem', color: '#444', lineHeight: 1.75 }}>
-                In accordance with Jain Ahimsa — non-violence toward all living beings — every bird in our care receives strictly vegetarian nutrition: grains, seeds, fruits, and vegetables. The hospital does not, and will not, feed meat of any kind.
-              </p>
-            </div>
-
-            <div className="callout callout--raptor">
-              <span className="callout__icon"><AlertIcon /></span>
-              <div>
-                <p className="callout__title">Found a Bird of Prey? (Kites, Eagles, Owls)</p>
-                <p className="callout__text">
-                  Our kitchen is strictly vegetarian and cannot provide the carnivorous diet these species need to recover. Please don't lose critical time here —{' '}
-                  {panchayatConfig.raptorPartnerHelpline ? (
-                    <a href={`tel:${panchayatConfig.raptorPartnerHelpline}`}>call our wildlife rescue partner at {panchayatConfig.raptorPartnerHelpline}</a>
-                  ) : (
-                    'contact a specialized wildlife rescue organization in your area immediately'
-                  )}
-                  .
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="callout callout--abhaydaan" style={{ marginBottom: '2.5rem' }}>
-            <span className="callout__icon"><DoveIcon /></span>
-            <div>
-              <p className="callout__title">The Vow of Freedom — Abhay Daan</p>
-              <p className="callout__text">
-                Once a bird has healed, it is released free from the hospital's rooftop terrace — never returned to a cage, and never handed back to an owner. Granting a living being its freedom, Abhay Daan, is a core expression of Jain compassion.
-              </p>
-            </div>
-          </div>
-
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
           <div>
-            <h3 style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#B8860B', marginBottom: '1rem' }}>
-              Sanctuary Etiquette
-            </h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-              {[
-                'No leather items — belts, wallets, bags — inside the temple/hospital complex',
-                'Remove footwear where marked',
-                'No flash photography near ICU wards — sudden light distresses recovering birds',
-              ].map((rule) => (
-                <div key={rule} style={{ display: 'flex', gap: '0.65rem', alignItems: 'flex-start' }}>
-                  <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'hsl(var(--saffron))', marginTop: '0.5rem', flexShrink: 0 }} />
-                  <p style={{ fontSize: '0.9rem', color: '#444', lineHeight: 1.6 }}>{rule}</p>
-                </div>
-              ))}
+            <div className="text-xs font-bold tracking-wider uppercase text-[#D95D24]">Guiding Principles</div>
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 leading-tight">Ahimsa &amp; Abhay Daan</h2>
+          </div>
+          <span className="text-xs font-medium text-stone-600 bg-[#FAF6EE] border border-amber-900/15 px-3 py-1 rounded-full">
+            Non-Violence &middot; Vegetarian Care &middot; Freedom
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+          {/* Card 1 — Vegetarian Nutrition */}
+          <div className="bg-[#FFFDF9] border border-amber-900/15 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-2.5 mb-1">
+                <IconChip Icon={LeafIcon} accent="#4A7C3C" />
+                <span className="font-bold text-stone-900">100% Vegetarian Diet</span>
+              </div>
+              <div className="grid grid-cols-2 gap-2 my-3">
+                {[
+                  { Icon: WheatIcon, label: 'Grains' },
+                  { Icon: SproutIcon, label: 'Seeds' },
+                  { Icon: AppleIcon, label: 'Fruits' },
+                  { Icon: CarrotIcon, label: 'Vegetables' },
+                ].map(({ Icon, label }) => (
+                  <div key={label} className="flex items-center gap-2 bg-[#FAF6EE] border border-amber-900/10 rounded-lg px-2.5 py-1.5">
+                    <IconChip Icon={Icon} accent="#4A7C3C" size={26} />
+                    <span className="text-xs font-medium text-stone-700">{label}</span>
+                  </div>
+                ))}
+              </div>
+              <span className="inline-block bg-red-50 text-red-700 border border-red-200/70 text-xs font-medium px-2.5 py-1 rounded-md">
+                &#10005; Strictly No Meat Served
+              </span>
             </div>
+            <p className="text-sm leading-[1.45] text-stone-600 mt-3">
+              Guided by Jain Ahimsa, every bird in our care receives purely vegetarian nutrition.
+            </p>
+          </div>
+
+          {/* Card 2 — Bird of Prey Advisory */}
+          <div className="bg-[#FDF5EB] border border-amber-600/30 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-2.5 mb-1">
+                <IconChip Icon={AlertIcon} accent="#D95D24" />
+                <span className="font-bold text-stone-900">Found a Bird of Prey?</span>
+              </div>
+              <div className="my-3 space-y-2">
+                <div className="flex flex-wrap gap-1.5">
+                  {['Kites', 'Eagles', 'Owls'].map((species) => (
+                    <span key={species} className="bg-white border border-amber-900/15 text-stone-700 text-xs font-medium px-2.5 py-1 rounded-full">
+                      {species}
+                    </span>
+                  ))}
+                </div>
+                <div className="bg-white/80 border border-amber-600/20 rounded-lg px-3 py-2 flex items-center justify-between text-xs font-semibold text-stone-800">
+                  <span>Carnivorous Diet</span>
+                  <ArrowRightIcon size={15} color="#B45309" strokeWidth={2} />
+                  {panchayatConfig.raptorPartnerHelpline ? (
+                    <a href={`tel:${panchayatConfig.raptorPartnerHelpline}`} className="underline decoration-dotted">
+                      Wildlife Rescue
+                    </a>
+                  ) : (
+                    <span>Wildlife Rescue</span>
+                  )}
+                </div>
+              </div>
+            </div>
+            <p className="text-sm leading-[1.45] text-stone-700">
+              Our vegetarian kitchen cannot treat raptors&mdash;contact a specialized wildlife rescue immediately to save time.
+            </p>
+          </div>
+
+          {/* Card 3 — Vow of Freedom / Abhay Daan */}
+          <div className="bg-[#FFFDF9] border border-amber-900/15 rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-2.5 mb-1">
+                <IconChip Icon={DoveIcon} accent="#0E7490" />
+                <span className="font-bold text-stone-900">Abhay Daan &mdash; Freedom</span>
+              </div>
+              <div className="my-3 flex items-center justify-between gap-1 text-center bg-[#FAF6EE] rounded-xl p-3 border border-amber-900/10">
+                {[
+                  { Icon: HeartPulseIcon, label: 'Heal', accent: '#B8542A' },
+                  { Icon: SunIcon, label: 'Rooftop Release', accent: '#CA8A04' },
+                  { Icon: DoveIcon, label: 'Fly Free', accent: '#0E7490' },
+                ].map(({ Icon, label, accent }, i) => (
+                  <React.Fragment key={label}>
+                    {i > 0 && <ArrowRightIcon size={14} color="#A8A29E" strokeWidth={2} />}
+                    <div className="flex flex-col items-center gap-1 flex-1">
+                      <IconChip Icon={Icon} accent={accent} size={30} />
+                      <span className="text-[0.65rem] font-semibold text-stone-700 leading-tight">{label}</span>
+                    </div>
+                  </React.Fragment>
+                ))}
+              </div>
+              <span className="inline-block text-xs font-medium text-emerald-800 bg-emerald-50 border border-emerald-200/70 px-2.5 py-1 rounded-md mb-2">
+                Never Caged &middot; Never Returned to Owners
+              </span>
+            </div>
+            <p className="text-sm leading-[1.45] text-stone-600">
+              Every recovered bird is released free from our rooftop terrace as an act of Jain compassion.
+            </p>
           </div>
         </div>
-      </section>
+
+        {/* Sanctuary Etiquette */}
+        <div className="mt-4 bg-[#FAF6EE] border border-amber-900/15 rounded-2xl p-4 sm:px-6">
+          <div className="text-[11px] font-bold tracking-wider uppercase text-stone-500 mb-3">Sanctuary Etiquette</div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:divide-x divide-amber-900/10">
+            {[
+              { Icon: BanIcon, title: 'No Leather Items', text: 'No belts, wallets, or leather bags inside.' },
+              { Icon: FootprintsIcon, title: 'Remove Footwear', text: 'Leave shoes at marked entry zones.' },
+              { Icon: CameraOffIcon, title: 'No Flash Photos', text: 'Sudden light distresses ICU birds.' },
+            ].map(({ Icon, title, text }, i) => (
+              <div key={title} className={`flex items-start gap-3 ${i > 0 ? 'sm:pl-4' : ''}`}>
+                <IconChip Icon={Icon} accent="#57534E" size={32} />
+                <div>
+                  <p className="text-sm font-bold text-stone-900 mb-0.5">{title}</p>
+                  <p className="text-xs text-stone-600 leading-snug">{text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
 
       {/* Services */}
       <section style={{ padding: '5rem 0 6rem', backgroundColor: '#FAF5EF' }}>
