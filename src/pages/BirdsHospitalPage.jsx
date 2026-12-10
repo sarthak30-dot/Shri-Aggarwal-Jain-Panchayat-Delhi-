@@ -126,29 +126,24 @@ export default function BirdsHospitalPage() {
       {/* Hero — real hospital photo full-bleed with a left-to-right scrim
           (not a flat overlay) so the building stays visible on the right,
           behind the emergency card. Timings/helpline info that used to sit
-          in a separate full-width bar below now lives in that card instead. */}
-      <div style={{ position: 'relative', overflow: 'hidden', backgroundColor: 'hsl(var(--charcoal))' }}>
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage: `url(${imgBirdsHospitalHeader})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center 65%',
-          }}
+          in a separate full-width bar below now lives in that card instead.
+          Built with literal Tailwind utility classes per the agreed spec —
+          Tailwind was installed (tailwind.config.js, postcss.config.js,
+          preflight disabled) specifically so these classes do real work
+          instead of being inert strings next to the site's existing
+          hand-authored CSS. */}
+      <div className="relative overflow-hidden" style={{ backgroundColor: 'hsl(var(--charcoal))' }}>
+        <img
+          src={imgBirdsHospitalHeader}
+          alt="Jain Charitable Birds Hospital building, Chandni Chowk"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            background: 'linear-gradient(to right, rgba(26,20,16,0.9) 0%, rgba(26,20,16,0.6) 50%, rgba(26,20,16,0.25) 100%)',
-            pointerEvents: 'none',
-          }}
-        />
-        <div className="container-heritage bh-hero-grid" style={{ position: 'relative', zIndex: 1, padding: '3.5rem 0 4.5rem' }}>
-          <div className="bh-hero-left">
+        <div className="absolute inset-0 bg-gradient-to-r from-[#1A1410]/90 via-[#1A1410]/60 to-[#1A1410]/25 pointer-events-none" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-6 py-12 lg:py-16 grid lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7">
             <span style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.35em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', display: 'block', marginBottom: '1rem' }}>
-              ✦ Est. 1929 · Chandni Chowk, Old Delhi
+              ✦ EST. 1929 · CHANDNI CHOWK, OLD DELHI
             </span>
             <h1 style={{ fontFamily: 'var(--font-display)', textTransform: 'uppercase', fontSize: 'clamp(1.9rem, 3.6vw, 3.25rem)', color: 'hsl(var(--ivory))', lineHeight: 1.15, marginBottom: '1.1rem' }}>
               Jain Charitable <span className="text-gradient-gold">Birds Hospital</span>
@@ -156,7 +151,7 @@ export default function BirdsHospitalPage() {
             <p style={{ maxWidth: '520px', fontSize: '1rem', color: 'rgba(255,255,255,0.75)', lineHeight: 1.6, marginBottom: '1.75rem' }}>
               The world's oldest dedicated avian hospital — built on <em style={{ color: '#FFD27A', fontStyle: 'normal' }}>"Live and let live."</em>
             </p>
-            <div style={{ display: 'flex', gap: '0.9rem', flexWrap: 'wrap' }}>
+            <div className="flex gap-4 flex-wrap">
               <a
                 className="btn-saffron"
                 style={{ gap: '0.5rem', boxShadow: 'none' }}
@@ -178,42 +173,44 @@ export default function BirdsHospitalPage() {
             </div>
           </div>
 
-          <div className="bh-hero-right">
-            <div id="bh-emergency-card" className="bh-hero-card">
+          <div className="lg:col-span-5">
+            <div id="bh-emergency-card" className="bg-[#1A1410]/80 backdrop-blur-md border border-amber-400/25 rounded-xl p-5 space-y-4">
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', marginBottom: '0.6rem' }}>
-                  <span className="bh-hero-badge-open">Open 24/7</span>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="inline-block bg-green-500 text-white text-[0.62rem] font-bold tracking-wider uppercase px-2 py-0.5 rounded">
+                    Open 24/7
+                  </span>
                   <span style={{ fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>
                     Emergency Bird Drop-Off
                   </span>
                 </div>
                 {panchayatConfig.birdsHospitalHelpline ? (
-                  <a href={`tel:${panchayatConfig.birdsHospitalHelpline}`} style={{ display: 'block', fontSize: '1.35rem', fontWeight: 700, color: '#fff', textDecoration: 'none', marginBottom: '0.3rem' }}>
+                  <a href={`tel:${panchayatConfig.birdsHospitalHelpline}`} className="block text-white no-underline mb-1" style={{ fontSize: '1.35rem', fontWeight: 700 }}>
                     {panchayatConfig.birdsHospitalHelpline}
                   </a>
                 ) : (
-                  <p style={{ fontSize: '0.82rem', fontStyle: 'italic', color: 'rgba(255,255,255,0.65)', lineHeight: 1.5, marginBottom: '0.3rem' }}>
+                  <p className="italic mb-1" style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.65)', lineHeight: 1.5 }}>
                     Confirming updated helpline — bring injured birds directly to the Lal Mandir gate.
                   </p>
                 )}
                 <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.55)' }}>Lal Mandir Gate, Opp. Red Fort</p>
               </div>
 
-              <div className="bh-hero-card__row">
+              <div className="pt-3 border-t border-white/10">
                 <p style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.8)', lineHeight: 1.55 }}>
                   <strong style={{ color: '#FFD27A', fontWeight: 600 }}>Daytime Ward Visits</strong> · Confirm exact timing at Panchayat office
                 </p>
               </div>
 
-              <div className="bh-hero-card__row bh-hero-stats">
-                <div className="bh-hero-stat">
-                  <span>Since 1929</span>
+              <div className="grid grid-cols-3 pt-3 border-t border-white/10 text-center">
+                <div className="px-1">
+                  <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#FFD27A' }}>Since 1929</span>
                 </div>
-                <div className="bh-hero-stat">
-                  <span>100% Free Care</span>
+                <div className="px-1 border-l border-white/10">
+                  <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#FFD27A' }}>100% Free Care</span>
                 </div>
-                <div className="bh-hero-stat">
-                  <span>24/7 Intake</span>
+                <div className="px-1 border-l border-white/10">
+                  <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#FFD27A' }}>24/7 Intake</span>
                 </div>
               </div>
             </div>
