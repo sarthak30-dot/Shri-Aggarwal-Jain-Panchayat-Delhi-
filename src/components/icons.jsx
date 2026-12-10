@@ -59,6 +59,32 @@ export function FeatherIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6 })
   );
 }
 
+export function AwardIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <circle cx="12" cy="8" r="6" />
+      <path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5" />
+    </svg>
+  );
+}
+
+export function ClockIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3.5 2" />
+    </svg>
+  );
+}
+
+export function HeartIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21l7.78-7.55 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
+    </svg>
+  );
+}
+
 export function PhoneIcon({ size = 18, color = 'currentColor', strokeWidth = 2 }) {
   return (
     <svg {...base(size, color, strokeWidth)}>

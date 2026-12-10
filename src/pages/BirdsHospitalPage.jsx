@@ -8,6 +8,9 @@ import {
   AmbulanceIcon,
   StethoscopeIcon,
   FeatherIcon,
+  AwardIcon,
+  ClockIcon,
+  HeartIcon,
   PhoneIcon,
   MapPinIcon,
   ChevronDownIcon,
@@ -23,10 +26,10 @@ import {
 const LAL_MANDIR_MAPS_URL = 'https://maps.google.com/maps?cid=15425595577222312313';
 
 const stats = [
-  { number: '~16,000', label: 'Birds Treated Every Year' },
-  { number: '4.5 Lakh+', label: 'Birds Treated Since 1929' },
-  { number: '24 / 7', label: 'Open Every Single Day' },
-  { number: '₹ 0', label: 'Cost to Any Bird, Ever' },
+  { Icon: FeatherIcon, number: '~16,000', label: 'Birds Treated Yearly' },
+  { Icon: AwardIcon, number: '4.5 Lakh+', label: 'Treated Since 1929' },
+  { Icon: ClockIcon, number: '24 / 7', label: 'Open Every Day' },
+  { Icon: HeartIcon, number: '₹ 0', label: 'Cost to Any Bird' },
 ];
 
 const services = [
@@ -231,17 +234,22 @@ export default function BirdsHospitalPage() {
         </div>
       </div>
 
-      {/* Stats */}
-      <div style={{ backgroundColor: '#FAF5EF', padding: '3.5rem 0', borderBottom: '1px solid rgba(184,134,11,0.12)' }}>
-        <div className="container-heritage">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1.5rem' }}>
+      {/* Stats — overlaps the hero's bottom edge so there's no blank band */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 -mt-8 relative z-20 mb-8">
+        <div className="bg-[#FFFDF9] border border-amber-500/25 rounded-2xl shadow-md overflow-hidden">
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-amber-900/10">
             {stats.map((s) => (
-              <div key={s.label} style={{ textAlign: 'center', padding: '1.75rem 1rem' }}>
-                <div style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 3vw, 2.75rem)', fontWeight: 700, color: 'hsl(var(--saffron))', lineHeight: 1, marginBottom: '0.5rem' }}>
-                  {s.number}
+              <div key={s.label} className="px-5 py-4 flex items-center gap-3.5">
+                <div className="w-10 h-10 rounded-full bg-orange-50 text-[#D95D24] flex items-center justify-center shrink-0">
+                  <s.Icon size={20} color="currentColor" strokeWidth={1.8} />
                 </div>
-                <div style={{ fontSize: '0.82rem', color: '#777', letterSpacing: '0.02em', lineHeight: 1.4 }}>
-                  {s.label}
+                <div>
+                  <div className="text-2xl lg:text-3xl font-bold text-[#D95D24] leading-tight" style={{ fontFamily: 'var(--font-display)' }}>
+                    {s.number}
+                  </div>
+                  <div className="text-xs sm:text-sm font-medium text-stone-600">
+                    {s.label}
+                  </div>
                 </div>
               </div>
             ))}
