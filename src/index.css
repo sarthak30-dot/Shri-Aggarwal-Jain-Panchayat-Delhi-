@@ -319,10 +319,6 @@ h1, h2, h3, h4, .font-display {
 }
 
 @media (max-width: 768px) {
-  .hospital-grid {
-    grid-template-columns: 1fr !important;
-    gap: 3rem !important;
-  }
   .detail-grid {
     grid-template-columns: 1fr !important;
     gap: 2.5rem !important;
