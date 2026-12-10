@@ -1,26 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { temples } from '../data/temples';
+import { temples, TRAIL_ORDER } from '../data/temples';
 import { TEMPLE_SHORT_NAME as SHORT_NAME } from '../lib/chatbotKnowledge';
 
 // The 9 temples inside/at the edge of Shahjahanabad's walls form a genuine
 // walkable trail. The remaining 3 (Raja Bazaar, Sabzi Mandi, Patparganj) are
 // real Delhi temples under the same Panchayat but sit kilometres apart in
 // different quarters — shown as separate pins, honestly not on the trail line.
-const TRAIL_ORDER = [
-  'mori-gate-mandir',
-  'lal-mandir',
-  'kucha-seth-bada-mandir',
-  'kucha-seth-chhota-mandir',
-  'naya-mandir',
-  'panchayati-mandir',
-  'meru-jain-mandir',
-  'sitaram-bazaar-mandir',
-  'delhi-gate-mandir',
-];
-
 const byslug = Object.fromEntries(temples.map((t) => [t.slug, t]));
 const trailTemples = TRAIL_ORDER.map((slug) => byslug[slug]).filter(Boolean);
 const beyondTemples = temples.filter((t) => !TRAIL_ORDER.includes(t.slug));
@@ -145,7 +133,7 @@ const POPUP_OPTIONS = {
   keepInView: true,
 };
 
-export default function TempleTrailMap() {
+export default function TempleTrailMap({ focusRequest } = {}) {
   const mapElRef = useRef(null);
   const mapRef = useRef(null);
   const markersRef = useRef({}); // stop number (1–9) -> L.Marker
@@ -345,21 +333,21 @@ export default function TempleTrailMap() {
     };
   }, [navigate]);
 
-  // Clicking a stop card in the horizontal strip: highlight it, fly the map
-  // to it, then open its popup once the pan settles (not immediately — the
-  // popup would otherwise open at the old viewport position and get
-  // auto-panned a second time as the fly-to catches up).
+  // Shared by the stop-strip click handler below and the focusRequest effect
+  // (driven by a "Show on Map" button elsewhere on the page): highlight the
+  // stop, fly the map to it, then open its popup once the pan settles — not
+  // immediately, or the popup would open at the old viewport position and
+  // get auto-panned a second time as the fly-to catches up.
   //
   // Removes only the one 'moveend' handler this component itself attached
   // for a previous in-flight fly-to (tracked in pendingFlyRef) — never a
   // bare `map.off('moveend')`, which would also strip Leaflet's own internal
   // moveend listeners (tile layers update their visible tiles on this event)
   // and leave the map's tiles stuck after the first click.
-  const handleStopClick = (stopNumber, temple) => {
+  const flyToMarker = useCallback((stopNumber, temple, marker) => {
     const map = mapRef.current;
-    const marker = markersRef.current[stopNumber];
     if (!map || !marker) return;
-    setSelectedStop(stopNumber);
+    setSelectedStop(stopNumber ?? null);
     map.closePopup();
     if (pendingFlyRef.current) {
       map.off('moveend', pendingFlyRef.current);
@@ -372,13 +360,30 @@ export default function TempleTrailMap() {
     };
     pendingFlyRef.current = onMoveEnd;
     // Cancel any animation still running (e.g. a previous popup's autoPan,
-    // or an in-flight fly-to from clicking another stop) before starting a
-    // fresh one — otherwise the two can fight over the final position and
-    // the view lands zoomed correctly but off-center.
+    // or an in-flight fly-to from a previous click) before starting a fresh
+    // one — otherwise the two can fight over the final position and the
+    // view lands zoomed correctly but off-center.
     map.stop();
     map.flyTo([temple.lat, temple.lng], 17, { duration: 0.8 });
     map.on('moveend', onMoveEnd);
+  }, []);
+
+  const handleStopClick = (stopNumber, temple) => {
+    flyToMarker(stopNumber, temple, markersRef.current[stopNumber]);
   };
+
+  // A "Show on Map" button on a trail card (rendered elsewhere on the page)
+  // sets this prop to request the same fly-to-and-open-popup behavior for a
+  // given temple slug. A fresh object each time (not just the slug) ensures
+  // clicking the same card twice in a row still re-triggers the effect.
+  useEffect(() => {
+    if (!focusRequest) return;
+    const stopIndex = TRAIL_ORDER.indexOf(focusRequest.slug);
+    if (stopIndex === -1) return;
+    const stopNumber = stopIndex + 1;
+    const temple = trailTemples[stopIndex];
+    flyToMarker(stopNumber, temple, markersRef.current[stopNumber]);
+  }, [focusRequest, flyToMarker]);
 
   return (
     <div className="trail-map-wrap">

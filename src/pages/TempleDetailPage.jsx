@@ -4,6 +4,7 @@ import { temples } from '../data/temples';
 import { getTempleHistory } from '../data/templeHistory';
 import PhotoGallery from '../components/PhotoGallery';
 import TempleImageFallback from '../components/TempleImageFallback';
+import TempleLightboxModal from '../components/TempleLightboxModal';
 
 export default function TempleDetailPage() {
   const { slug } = useParams();
@@ -11,6 +12,7 @@ export default function TempleDetailPage() {
   const location = useLocation();
   const temple = temples.find((t) => t.slug === slug);
   const [activeVideo, setActiveVideo] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   useEffect(() => {
     if (location.hash) {
@@ -83,6 +85,7 @@ export default function TempleDetailPage() {
           <img
             src={temple.detailHeroImage || temple.image}
             alt={temple.detailHeroImage ? `${temple.name} — Bhagwaan darshan` : temple.name}
+            onClick={() => setLightboxOpen(true)}
             style={{
               display: 'block',
               width: '100%',
@@ -91,6 +94,7 @@ export default function TempleDetailPage() {
               objectFit: 'cover',
               objectPosition: temple.detailHeroPosition || 'center top',
               filter: temple.detailHeroImage ? 'brightness(0.75)' : 'brightness(0.7)',
+              cursor: 'pointer',
             }}
           />
           <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(23,27,33,0.9) 0%, rgba(23,27,33,0.1) 55%)' }} />
@@ -469,6 +473,14 @@ export default function TempleDetailPage() {
           ) : <div />}
         </div>
       </div>
+
+      {lightboxOpen && (
+        <TempleLightboxModal
+          temple={temple}
+          images={temple.images?.length ? temple.images : [temple.detailHeroImage || temple.image]}
+          onClose={() => setLightboxOpen(false)}
+        />
+      )}
 
     </div>
   );

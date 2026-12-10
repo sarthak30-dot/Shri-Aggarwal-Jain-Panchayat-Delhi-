@@ -1532,3 +1532,224 @@ h1, h2, h3, h4, .font-display {
   }
   .bk-backdrop { background: none; backdrop-filter: none; position: static; }
 }
+
+/* ── Temple card: museum-grade image treatment ──
+   A strict 4:3 frame unifies photos shot on very different cameras (old
+   phone snapshots next to archival scans) — a warm, slightly desaturated
+   grade on top does the same work a museum placard's lighting does. */
+.temple-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+  background: #F4ECE0;
+}
+.temple-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.04) saturate(0.94) sepia(0.06);
+  transition: filter 0.5s ease, transform 0.5s ease;
+}
+.heritage-card:hover .temple-card-img {
+  filter: contrast(1.04) saturate(1) sepia(0);
+  transform: scale(1.05);
+}
+.temple-card-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.1) 45%, transparent 70%);
+  pointer-events: none;
+}
+.temple-card-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  color: #fff;
+}
+.temple-card-badge--trail {
+  background: linear-gradient(135deg, hsl(var(--gold-glow)), hsl(var(--saffron)));
+}
+.temple-card-badge--offtrail {
+  background: rgba(39, 33, 25, 0.72);
+  backdrop-filter: blur(3px);
+}
+.temple-card-caption {
+  position: absolute;
+  bottom: 0.7rem;
+  left: 0.85rem;
+  right: 0.85rem;
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.temple-card-actions {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  display: flex;
+  gap: 0.4rem;
+}
+.temple-card-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(23, 27, 33, 0.55);
+  backdrop-filter: blur(3px);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.temple-card-icon-btn:hover {
+  background: hsl(var(--saffron));
+}
+.temple-card-show-on-map {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #7a5a00;
+  background: rgba(184, 134, 11, 0.08);
+  border: 1px solid rgba(184, 134, 11, 0.25);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.temple-card-show-on-map:hover {
+  background: rgba(184, 134, 11, 0.16);
+  border-color: rgba(184, 134, 11, 0.45);
+}
+
+/* ── /temples filter pills ── */
+.temple-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.temple-filter-pill {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 134, 11, 0.25);
+  background: #fff;
+  color: #7a5a00;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+.temple-filter-pill:hover:not(.temple-filter-pill--active) {
+  background: rgba(184, 134, 11, 0.08);
+}
+.temple-filter-pill--active {
+  background: linear-gradient(135deg, hsl(var(--saffron-glow)), hsl(var(--saffron)));
+  border-color: transparent;
+  color: #fff;
+}
+
+/* ── Temple photo lightbox ── */
+.temple-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  background: rgba(10, 10, 10, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+.temple-lightbox-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+.temple-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.08);
+  border: none;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.temple-lightbox-nav:hover { background: rgba(255,255,255,0.18); }
+.temple-lightbox-nav--prev { left: 1.5rem; }
+.temple-lightbox-nav--next { right: 1.5rem; }
+.temple-lightbox-content {
+  max-width: min(90vw, 760px);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+.temple-lightbox-image {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  background: #111;
+  display: block;
+}
+.temple-lightbox-caption {
+  padding: 1.25rem 1.5rem;
+  background: #FAF5EF;
+}
+.temple-lightbox-caption h3 {
+  font-size: 1.15rem;
+  color: hsl(var(--charcoal));
+  margin-bottom: 0.3rem;
+}
+.temple-lightbox-location {
+  font-size: 0.85rem;
+  color: #777;
+  margin-bottom: 0.3rem;
+}
+.temple-lightbox-hours {
+  font-size: 0.82rem;
+  color: #B8860B;
+  font-weight: 600;
+}
+.temple-lightbox-counter {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.85rem;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  font-size: 0.72rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+}
+
+@media (max-width: 640px) {
+  .temple-lightbox-nav { width: 38px; height: 38px; }
+  .temple-lightbox-nav--prev { left: 0.5rem; }
+  .temple-lightbox-nav--next { right: 0.5rem; }
+  .temple-lightbox-backdrop { padding: 0.75rem; }
+}
