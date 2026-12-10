@@ -14,7 +14,6 @@ function TempleCard({ temple, onShowOnMap }) {
   const isOnTrail = stopIndex !== -1;
   const stopLabel = isOnTrail ? `Stop ${String(stopIndex + 1).padStart(2, '0')}` : 'Off-Trail';
   const hasPhoto = temple.imageStatus !== 'needs_photo';
-  const neighborhood = temple.location.split(',')[0];
   const lightboxImages = temple.images?.length ? temple.images : hasPhoto ? [temple.image] : [];
 
   const openMaps = (e) => {
@@ -38,14 +37,16 @@ function TempleCard({ temple, onShowOnMap }) {
       onClick={() => navigate(`/temples/${temple.slug}`)}
       style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', cursor: 'pointer' }}
     >
+      {/* Museum Placard treatment: the photo stays clean (no overlaid
+          caption text, which can go illegible over a busy image) — the
+          same facts move into their own interpretive-placard strip below
+          it, split into three scannable cells instead of one run-on line. */}
       <div className="temple-card-media">
         {hasPhoto ? (
           <img src={temple.image} alt={temple.name} className="temple-card-img" />
         ) : (
           <TempleImageFallback compact googleMapsUrl={temple.visitorInfo.googleMapsUrl} />
         )}
-
-        <div className="temple-card-vignette" />
 
         <span className={`temple-card-badge ${isOnTrail ? 'temple-card-badge--trail' : 'temple-card-badge--offtrail'}`}>
           {stopLabel}
@@ -62,14 +63,10 @@ function TempleCard({ temple, onShowOnMap }) {
           </button>
         </div>
 
-        <div className="temple-card-caption">
-          {neighborhood} · {temple.visitorInfo.darshanTimings}
-        </div>
-
         {temple.videos && temple.videos.length > 0 && (
           <div
             style={{
-              position: 'absolute', bottom: '2.2rem', right: '0.85rem',
+              position: 'absolute', bottom: '0.65rem', right: '0.65rem',
               backgroundColor: 'rgba(0,0,0,0.65)',
               backdropFilter: 'blur(4px)',
               color: '#fff',
@@ -90,7 +87,22 @@ function TempleCard({ temple, onShowOnMap }) {
         )}
       </div>
 
-      <div style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', flex: 1, gap: '0.6rem' }}>
+      <div className="temple-card-placard">
+        <div className="temple-card-placard-cell">
+          <span className="temple-card-placard-label">Established</span>
+          <span className="temple-card-placard-value">{temple.established}</span>
+        </div>
+        <div className="temple-card-placard-cell">
+          <span className="temple-card-placard-label">Darshan</span>
+          <span className="temple-card-placard-value">{temple.visitorInfo.darshanTimings}</span>
+        </div>
+        <div className="temple-card-placard-cell">
+          <span className="temple-card-placard-label">Metro</span>
+          <span className="temple-card-placard-value">{temple.visitorInfo.walkingFromMetro}</span>
+        </div>
+      </div>
+
+      <div style={{ padding: '1.5rem 1.75rem 1.75rem', display: 'flex', flexDirection: 'column', flex: 1, gap: '0.5rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.78rem', color: '#B8860B', fontWeight: 500 }}>
             <MapPinIcon size={11} />
@@ -117,45 +129,19 @@ function TempleCard({ temple, onShowOnMap }) {
 
         <h3 style={{ fontSize: '1.15rem', color: 'hsl(var(--charcoal))', lineHeight: 1.25 }}>{temple.name}</h3>
 
-        <p style={{ fontSize: '0.82rem', fontStyle: 'italic', color: '#B8860B', fontWeight: 500 }}>
+        <p style={{ fontSize: '0.82rem', fontStyle: 'italic', color: '#B8860B', fontWeight: 500, flex: 1 }}>
           "{temple.tagline}"
         </p>
 
-        <p style={{ fontSize: '0.875rem', color: '#555', lineHeight: 1.65, flex: 1 }}>
-          {temple.desc}
-        </p>
-
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginTop: '0.5rem' }}>
-          {temple.highlights.map((h) => (
-            <span
-              key={h}
-              style={{
-                fontSize: '0.7rem', fontWeight: 500,
-                color: 'hsl(var(--charcoal))',
-                backgroundColor: 'rgba(184, 134, 11, 0.08)',
-                border: '1px solid rgba(184, 134, 11, 0.2)',
-                borderRadius: '3px',
-                padding: '0.2rem 0.55rem',
-              }}
-            >
-              {h}
-            </span>
-          ))}
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginTop: '0.75rem', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
           <span
             style={{
               fontSize: '0.8rem', fontWeight: 600,
               color: 'hsl(var(--saffron))', textTransform: 'uppercase',
               letterSpacing: '0.06em',
-              display: 'flex', alignItems: 'center', gap: '0.35rem',
             }}
           >
             View Temple
-            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
-            </svg>
           </span>
 
           {isOnTrail && onShowOnMap && (
