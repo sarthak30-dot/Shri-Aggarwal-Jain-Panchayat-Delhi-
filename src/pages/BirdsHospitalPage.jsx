@@ -258,32 +258,52 @@ export default function BirdsHospitalPage() {
       </div>
 
       {/* Story */}
-      <section style={{ padding: '6rem 0', backgroundColor: '#fff' }}>
-        <div className="container-heritage">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'center' }} className="hospital-grid">
-            <div>
-              <span style={{ fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B8860B', display: 'block', marginBottom: '1rem' }}>
-                The Story
-              </span>
-              <h2 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.25rem)', color: 'hsl(var(--charcoal))', marginBottom: '1.5rem', lineHeight: 1.2 }}>
-                A house in Kinari Bazaar that became a miracle
-              </h2>
-              <p style={{ fontSize: '1rem', color: '#444', lineHeight: 1.8, marginBottom: '1.25rem' }}>
-                In 1929, members of Delhi's Jain community converted a small house in Kinari Bazaar into a free hospital for birds. The idea was simple and radical: Mahavir's teaching of Ahimsa — non-violence — applied to every living being, not just humans.
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-10">
+        <div className="bg-[#FAF6EE] border border-amber-900/15 rounded-2xl overflow-hidden shadow-sm grid lg:grid-cols-12 items-stretch">
+          <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
+            <div className="text-xs font-bold tracking-wider uppercase text-[#D95D24] mb-1">
+              The Story &middot; Est. 1929
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 leading-[1.15] mb-3">
+              A House in Kinari Bazaar That Became a Miracle
+            </h2>
+            <div className="text-[15px] leading-[1.45] text-stone-700 space-y-2.5">
+              <p>
+                In 1929, Delhi's Jain community turned a small house in Kinari Bazaar into a free avian hospital&mdash;guided by Lord Mahavir's teaching of Ahimsa: non-violence toward every living being.
               </p>
-              <p style={{ fontSize: '1rem', color: '#444', lineHeight: 1.8, marginBottom: '1.25rem' }}>
-                Nearly a century later, the hospital has treated over <strong>4.5 lakh birds</strong>. It treats pigeons, parrots, hawks, eagles, owls, and sparrows. It has an X-ray machine. It performs surgery. It has an ICU. It runs a rescue ambulance. And it has charged nothing — not once, not ever — in 95 years of operation.
-              </p>
-              <p style={{ fontSize: '1rem', color: '#444', lineHeight: 1.8 }}>
-                The hospital is open 24 hours, 365 days a year, run by a combination of qualified veterinarians and Jain volunteers. It is the only institution of its kind in the world.
+              <p>
+                Nearly a century later, qualified veterinarians and Jain volunteers work side by side here&mdash;caring for injured sparrows, pigeons, parakeets, and other vegetarian birds in the world's only dedicated charitable bird hospital.
               </p>
             </div>
-            <div style={{ borderRadius: '10px', overflow: 'hidden', height: '400px', boxShadow: '0 20px 60px -15px rgba(0,0,0,0.2)' }}>
-              <img src={imgBirdsHospital} alt="Jain Charitable Birds Hospital" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <div className="pt-4 mt-4 border-t border-amber-900/10 flex flex-wrap gap-2">
+              <span className="bg-white border border-amber-900/15 text-stone-800 text-xs font-medium px-3 py-1.5 rounded-full">
+                Ahimsa &mdash; Live &amp; Let Live
+              </span>
+              <span className="bg-white border border-amber-900/15 text-stone-800 text-xs font-medium px-3 py-1.5 rounded-full">
+                Qualified Vets + Volunteers
+              </span>
+              <span className="bg-white border border-amber-900/15 text-stone-800 text-xs font-medium px-3 py-1.5 rounded-full">
+                100% Vegetarian Avian Care
+              </span>
+            </div>
+          </div>
+          <div className="lg:col-span-5 min-h-[260px] lg:min-h-full p-6 sm:p-7 flex flex-col bg-[#F4EEE1] border-t border-amber-900/15 lg:border-t-0 lg:border-l">
+            <div className="flex-1 min-h-[180px] rounded-sm overflow-hidden shadow-[0_10px_24px_-12px_rgba(0,0,0,0.25)] border border-amber-900/20 bg-[#FFFDF9] p-1.5">
+              <div className="w-full h-full overflow-hidden rounded-[2px]">
+                <img
+                  src={imgBirdsHospital}
+                  alt="Charity Birds Hospital exterior, Kinari Bazaar"
+                  className="w-full h-full object-cover"
+                  style={{ objectPosition: '60% 40%' }}
+                />
+              </div>
+            </div>
+            <div className="mt-2.5 text-center text-[0.68rem] tracking-wide uppercase text-stone-500">
+              Charity Birds Hospital &middot; Kinari Bazaar, Old Delhi
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Found an Injured Bird? — First-Aid & Intake Guide */}
       <section style={{ padding: '5rem 0', backgroundColor: '#FAF5EF', borderTop: '1px solid rgba(184,134,11,0.12)' }}>
