@@ -67,8 +67,8 @@ export default function BirdsHospitalHero() {
       />
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 20% 55%, hsla(28,90%,18%,0.35) 0%, transparent 60%)', pointerEvents: 'none' }} />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-14 lg:py-20 grid lg:grid-cols-12 gap-8 items-center pb-16">
-        <div className="lg:col-span-7 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 py-14 lg:py-20 pb-16">
+        <div className="max-w-xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
           <span className="block text-xs font-bold tracking-[0.35em] uppercase text-[#D95D24] mb-3">
             {EYEBROW}
           </span>
@@ -94,30 +94,6 @@ export default function BirdsHospitalHero() {
               <MapPinIcon size={15} />
               Directions
             </a>
-          </div>
-        </div>
-
-        <div className="lg:col-span-5">
-          <div className="bg-[#1A1410]/80 backdrop-blur-md border border-amber-400/25 rounded-xl p-5 space-y-4">
-            <div>
-              <div className="flex items-center gap-2 mb-2">
-                <span className="inline-block bg-green-500 text-white text-[0.62rem] font-bold tracking-wider uppercase px-2 py-0.5 rounded">
-                  Open 24/7
-                </span>
-                <span className="text-[0.72rem] font-semibold tracking-wide uppercase text-white/60">
-                  Emergency Bird Drop-Off
-                </span>
-              </div>
-              <a href={HELPLINE_TEL} className="block text-white no-underline mb-1 text-[1.35rem] font-bold">
-                {HELPLINE_DISPLAY}
-              </a>
-              <p className="text-[0.8rem] text-white/55">Lal Mandir Gate, Opp. Red Fort</p>
-            </div>
-            <div className="pt-3 border-t border-white/10">
-              <p className="text-[0.82rem] text-white/80 leading-[1.55]">
-                <strong className="text-[#FFD27A] font-semibold">Daytime Ward Visits</strong> &middot; Confirm exact timing at Panchayat office
-              </p>
-            </div>
           </div>
         </div>
       </div>
