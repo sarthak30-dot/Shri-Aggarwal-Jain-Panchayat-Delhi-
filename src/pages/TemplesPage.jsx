@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import TempleCard from '../components/TempleCard';
 import TempleTrailMap from '../components/TempleTrailMap';
+import TemplesHero from '../components/TemplesHeroOptions';
 import { temples, TRAIL_ORDER } from '../data/temples';
 
 const FILTERS = [
@@ -29,29 +30,9 @@ export default function TemplesPage() {
 
   return (
     <div style={{ paddingTop: '90px', minHeight: '100vh', backgroundColor: '#fff' }}>
-      {/* Page header */}
-      <div
-        style={{
-          padding: '5rem 0 4rem',
-          backgroundColor: 'hsl(var(--charcoal))',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 30% 60%, hsla(28,90%,18%,0.4) 0%, transparent 60%)', pointerEvents: 'none' }} />
-        <div className="container-heritage" style={{ position: 'relative', zIndex: 1 }}>
-          <span style={{ fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', display: 'block', marginBottom: '0.75rem' }}>
-            Shri Digambar Jain Panchayat
-          </span>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 4vw, 3.5rem)', color: 'hsl(var(--ivory))', marginBottom: '1.25rem', lineHeight: 1.1 }}>
-            All 12 Heritage Temples<br />
-            <span className="text-gradient-gold">of Old Delhi</span>
-          </h1>
-          <p style={{ maxWidth: '620px', fontSize: '1rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.7 }}>
-            Together these temples form a trail through the 370-year-old walled city — no other community left this complete a spatial record of their settlement in Shahjahanabad.
-          </p>
-        </div>
-      </div>
+      {/* Page header / Hero -- 4 layout options under review, switch via the
+          preview bar; see TemplesHeroOptions.jsx */}
+      <TemplesHero onExploreTrail={() => mapSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
 
       {/* Trail map */}
       <section ref={mapSectionRef} style={{ padding: '4rem 0 3.5rem', backgroundColor: '#FAF5EF' }}>
