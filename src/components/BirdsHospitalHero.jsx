@@ -1,16 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { PhoneIcon, MapPinIcon } from './icons';
 
-// 4 real photos, picked directly by the Panchayat: the rooftop sign +
-// cross (src/assets/birds_hospital.jpg, cropped), the "Charity Birds
-// Hospital" mural panel and the ward corridor / birds close-up (both
-// from the Drive "Charitable Birds Hospital" subfolder, in
-// src/assets/gallery/birds-hospital/).
+// 4 photos, picked directly by the Panchayat: the rooftop sign + cross
+// (src/assets/birds_hospital.jpg, cropped), the "Charity Birds
+// Hospital" mural panel (cropped from the Drive photo), the Ahimsa/
+// scales mural next to the charity box paired with parakeets in care
+// (recovered from the system clipboard at full fidelity), and the ward
+// corridor of numbered recovery cages (Drive "Charitable Birds
+// Hospital" subfolder, in src/assets/gallery/birds-hospital/) standing
+// in for one reference photo -- a volunteer feeding birds in that same
+// corridor -- that wasn't recoverable by any means available here.
 const HERO_PHOTOS = [
   { slug: 'sign', src: '/images/birds-hospital/hero/sign.webp', alt: 'Rooftop "Charity Birds Hospital" sign with the hospital’s blue cross emblem' },
   { slug: 'mural', src: '/images/birds-hospital/hero/mural.webp', alt: 'Painted "Charity Birds Hospital" mural panel at the entrance' },
   { slug: 'wards', src: '/images/birds-hospital/hero/wards.webp', alt: 'Corridor of numbered recovery cages inside the hospital' },
-  { slug: 'birds', src: '/images/birds-hospital/hero/birds.webp', alt: 'Budgerigars and sparrows recovering in a hospital aviary' },
+  { slug: 'ahimsa', src: '/images/birds-hospital/hero/ahimsa.webp', alt: 'Painted Ahimsa scales mural beside the charity box, and parakeets in an aviary' },
 ];
 
 const AUTO_ADVANCE_MS = 5000;
