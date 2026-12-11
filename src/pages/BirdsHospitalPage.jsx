@@ -55,26 +55,45 @@ const stats = [
   { Icon: HeartIcon, number: '₹ 0', label: 'Cost to Any Bird' },
 ];
 
+// Panels sliced out of the commissioned 4-panel services artwork, same
+// treatment as the rescue-journey cards: headings stay as real type
+// rather than being baked into the images.
 const services = [
   {
+    step: '01',
     Icon: HeartPulseIcon,
-    title: 'Avian ICU, Species-Separated',
-    desc: 'Dedicated intensive-care wards kept separate by species — raptors, parrots, pigeons, and sparrows each recover without the added stress of sharing space with one another.',
+    image: '/images/birds-hospital/service-1-icu.webp',
+    alt: 'A volunteer feeds sparrows beside species-labelled ICU enclosures for parakeets and pigeons',
+    title: 'Species-Separated ICU',
+    desc: 'Dedicated intensive-care wards keep parakeets, pigeons, and sparrows separated by species so every bird recovers without stress.',
+    tag: 'Dedicated Species Wards',
   },
   {
+    step: '02',
     Icon: AmbulanceIcon,
+    image: '/images/birds-hospital/service-2-ambulance.webp',
+    alt: 'Volunteers carry a rescued bird in a box to the Bird Ambulance on a Delhi street',
     title: 'Bird Ambulance',
-    desc: 'A rescue ambulance service responding to injured-bird calls across Delhi — the only one of its kind in the country.',
+    desc: 'A dedicated rescue ambulance responding to injured-bird calls across Delhi—the only service of its kind in the country.',
+    tag: 'Across Delhi NCR',
   },
   {
+    step: '03',
     Icon: StethoscopeIcon,
+    image: '/images/birds-hospital/service-3-surgery.webp',
+    alt: 'A veterinarian examines a pigeon while pointing at a wing X-ray on a lightbox',
     title: 'Surgery & Diagnostics',
-    desc: 'X-ray, blood work, and surgical procedures performed by trained veterinarians and Jain volunteers around the clock.',
+    desc: 'X-ray imaging, diagnostics, and surgical procedures performed around the clock by qualified veterinarians and Jain volunteers.',
+    tag: '24/7 Vet Care & X-Ray',
   },
   {
+    step: '04',
     Icon: FeatherIcon,
+    image: '/images/birds-hospital/service-4-release.webp',
+    alt: 'A healed parakeet flies free from an opened rooftop enclosure above the temple skyline',
     title: 'Weekly Rooftop Release',
-    desc: 'Every Saturday, a section of the roof opens and healed birds fly free — never caged again, and never returned to an owner.',
+    desc: 'Every Saturday, healed birds fly free from our rooftop terrace—never caged again, and never returned to an owner.',
+    tag: 'Every Saturday · Abhay Daan',
   },
 ];
 
@@ -520,25 +539,46 @@ export default function BirdsHospitalPage() {
       </div>
 
       {/* Services */}
-      <section style={{ padding: '5rem 0 6rem', backgroundColor: '#FAF5EF' }}>
-        <div className="container-heritage">
-          <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B8860B', display: 'block', marginBottom: '0.6rem' }}>
-              What We Do
-            </span>
-            <h2 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.25rem)', color: 'hsl(var(--charcoal))' }}>Services</h2>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div>
+            <div className="text-xs font-bold tracking-wider uppercase text-[#D95D24]">What We Do</div>
+            <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 leading-tight">Services</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.75rem' }}>
-            {services.map((s) => (
-              <div key={s.title} className="heritage-card" style={{ padding: '2.25rem 2rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                <s.Icon size={30} />
-                <h3 style={{ fontSize: '1.1rem', color: 'hsl(var(--charcoal))' }}>{s.title}</h3>
-                <p style={{ fontSize: '0.88rem', color: '#555', lineHeight: 1.65 }}>{s.desc}</p>
-              </div>
-            ))}
-          </div>
+          <span className="bg-[#FAF6EE] border border-amber-900/15 text-stone-700 text-xs font-medium px-3 py-1 rounded-full">
+            100% Free Avian Care &middot; Around the Clock
+          </span>
         </div>
-      </section>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {services.map(({ step, Icon, image, alt, title, desc, tag }, i) => (
+            <div
+              key={step}
+              className="bg-[#FFFDF9] border border-amber-900/15 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-amber-600/40 transition-all flex flex-col sm:flex-row items-stretch animate-fade-in-up"
+              style={{ animationDelay: `${i * 100}ms` }}
+            >
+              <div className="relative sm:w-48 md:w-52 shrink-0 aspect-[4/3] sm:aspect-auto sm:min-h-[240px] bg-[#FAF6EE] overflow-hidden border-b sm:border-b-0 sm:border-r border-amber-900/10">
+                <img src={image} alt={alt} loading="lazy" className="w-full h-full object-cover object-top" />
+                <span className="absolute top-3 left-3 bg-[#1A1410]/85 backdrop-blur-sm text-amber-300 text-xs font-bold px-2.5 py-1 rounded-full">
+                  {step}
+                </span>
+              </div>
+              <div className="p-5 flex flex-col justify-between flex-1">
+                <div>
+                  <span className="w-8 h-8 rounded-lg bg-orange-50 text-[#D95D24] flex items-center justify-center mb-2.5">
+                    <Icon size={18} color="currentColor" strokeWidth={1.8} />
+                  </span>
+                  <h3 className="font-display font-bold text-lg text-stone-900 leading-snug mb-2">{title}</h3>
+                  <p className="text-sm leading-[1.45] text-stone-600 mb-4">{desc}</p>
+                </div>
+                <span className="text-[11px] font-semibold text-[#D95D24] bg-orange-50/80 border border-orange-200/60 px-2.5 py-1 rounded-md self-start">
+                  {tag}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* Support Jeev Daya Seva */}
       <section style={{ padding: '5rem 0 7rem', backgroundColor: '#fff' }}>
