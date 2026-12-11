@@ -33,9 +33,9 @@ export const panchayatConfig = {
   officeWhatsApp: null,
   // TODO(Panchayat): confirm the office's monitored email address.
   officeEmail: null,
-  // TODO(Panchayat): confirm the Birds Hospital's 24/7 emergency intake
-  // number — this is the number rescuers call when they find an injured bird.
-  birdsHospitalHelpline: null,
+  // Official 24/7 emergency intake number — the one posted on the
+  // hospital's own signage at the Lal Mandir gate.
+  birdsHospitalHelpline: '01147243215',
   // TODO(Panchayat): confirm WhatsApp number for the Birds Hospital, digits
   // only with country code, for the wa.me link format.
   birdsHospitalWhatsApp: null,
