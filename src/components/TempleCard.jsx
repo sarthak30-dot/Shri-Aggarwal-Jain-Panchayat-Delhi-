@@ -33,7 +33,6 @@ function TempleCard({ temple, onShowOnMap }) {
 
   return (
     <div
-      id={`temple-card-${temple.slug}`}
       className="heritage-card"
       onClick={() => navigate(`/temples/${temple.slug}`)}
       style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden', cursor: 'pointer' }}

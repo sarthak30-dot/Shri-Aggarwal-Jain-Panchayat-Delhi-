@@ -17,109 +17,77 @@ const HERO_TEMPLES = [
   { slug: 'raja-bazaar-mandir', name: 'Raja Bazaar Mandir', image: '/images/temples/hero/raja-bazaar-mandir.webp' },
 ];
 
+const AUTO_ADVANCE_MS = 5000;
+
 const EYEBROW = 'Shri Digambar Jain Panchayat';
 const SUBTITLE = "Together these temples form a trail through the 370-year-old walled city — no other community left this complete a spatial record of their settlement in Shahjahanabad.";
 
-function HeroText() {
-  return (
-    <>
-      <span className="block text-xs font-bold tracking-[0.3em] uppercase text-[#D95D24] mb-3">
-        {EYEBROW}
-      </span>
-      <h1 className="font-display uppercase text-white leading-[1.1] mb-4 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl">
-        All 12 Heritage Temples<br />
-        <span className="text-gradient-gold">of Old Delhi</span>
-      </h1>
-      <p className="text-white/70 leading-relaxed max-w-lg text-base">{SUBTITLE}</p>
-    </>
-  );
-}
-
-function CTARow({ onExploreTrail }) {
-  return (
-    <div className="flex flex-wrap items-center gap-4 mt-6">
-      <button
-        type="button"
-        onClick={onExploreTrail}
-        className="inline-flex items-center gap-2 bg-[#D95D24] hover:bg-[#c2501d] text-white font-semibold text-sm uppercase tracking-wide px-6 py-3 rounded-md transition-colors"
-      >
-        Explore Trail Map &darr;
-      </button>
-      <span className="text-xs font-medium text-amber-200/80 border border-amber-400/25 px-3 py-1.5 rounded-full">
-        12 Temples &middot; 370+ Years
-      </span>
-    </div>
-  );
-}
-
-function scrollToTempleCard(slug) {
-  document.getElementById(`temple-card-${slug}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-
-// Split Card Deck: a fanned stack of all 7 real photos. Clicking a card
-// brings it to front and scrolls the matching TempleCard (temple-card-<slug>
-// id, added in TempleCard.jsx) into view further down the page.
+// Featured Backdrop: a full-bleed photo behind the title, auto-advancing
+// through all 7 real photos on its own -- no manual rail, no click target
+// at all, purely a showcase. Respects prefers-reduced-motion by freezing
+// on the first photo instead of cycling, same as the site's other
+// animate-* hero treatments.
 export default function TemplesHero({ onExploreTrail }) {
-  const [order, setOrder] = useState(HERO_TEMPLES.map((t) => t.slug));
-  // A fresh object (not just the slug) per request -- same pattern as
-  // TemplesPage's handleShowOnMap -- so clicking the same card twice in a
-  // row still re-triggers the effect, and the effect never needs to write
-  // state back to clear itself (which is what tripped the "setState inside
-  // effect" lint rule with a plain scrollTarget-then-null approach).
-  const [scrollRequest, setScrollRequest] = useState(null);
-  const ordered = order.map((slug) => HERO_TEMPLES.find((t) => t.slug === slug));
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  const bringToFront = (slug) => {
-    setOrder((prev) => [slug, ...prev.filter((s) => s !== slug)]);
-    setScrollRequest((prev) => ({ slug, nonce: (prev?.nonce ?? 0) + 1 }));
-  };
-
-  // A fixed-delay setTimeout here raced React's actual commit/paint timing
-  // (sometimes firing before the reorder had settled, silently no-oping).
-  // useEffect runs after React has committed and the browser has painted,
-  // so the scroll always targets a DOM that's already in its final state.
   useEffect(() => {
-    if (!scrollRequest) return;
-    scrollToTempleCard(scrollRequest.slug);
-  }, [scrollRequest]);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = setInterval(() => {
+      setActiveIndex((i) => (i + 1) % HERO_TEMPLES.length);
+    }, AUTO_ADVANCE_MS);
+    return () => clearInterval(id);
+  }, []);
+
+  const activeSlug = HERO_TEMPLES[activeIndex].slug;
 
   return (
-    <div style={{ backgroundColor: '#141210', position: 'relative', overflow: 'hidden' }}>
-      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 30% 60%, hsla(28,90%,18%,0.4) 0%, transparent 60%)', pointerEvents: 'none' }} />
+    <div className="relative overflow-hidden" style={{ backgroundColor: '#141210' }}>
+      {HERO_TEMPLES.map((t) => (
+        <img
+          key={t.slug}
+          src={t.image}
+          alt={t.name}
+          className="absolute inset-0 w-full h-full object-cover animate-ken-burns transition-opacity duration-[1200ms] ease-in-out"
+          style={{ opacity: t.slug === activeSlug ? 1 : 0 }}
+        />
+      ))}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-10 lg:py-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-5">
-            <HeroText />
-            <CTARow onExploreTrail={onExploreTrail} />
-            <p className="text-amber-200/60 text-xs mt-4">Tap a photo to bring it forward and jump to its card below.</p>
-          </div>
-          <div className="lg:col-span-7 relative h-[260px] sm:h-[300px] flex items-center justify-center">
-            {ordered.map((t, i) => {
-              const isFront = i === 0;
-              const sign = i % 2 === 0 ? 1 : -1;
-              return (
-                <button
-                  key={t.slug}
-                  type="button"
-                  onClick={() => bringToFront(t.slug)}
-                  aria-label={`Bring ${t.name} forward`}
-                  className="absolute w-[170px] h-[220px] sm:w-[190px] sm:h-[250px] rounded-xl overflow-hidden border border-amber-400/25 shadow-2xl transition-all duration-500"
-                  style={{
-                    transform: `translateX(${i * 20}px) translateY(${i * 8}px) rotate(${isFront ? 0 : sign * i * 2.5}deg) scale(${1 - i * 0.045})`,
-                    zIndex: ordered.length - i,
-                    filter: isFront ? 'none' : `brightness(${Math.max(0.55, 1 - i * 0.08)})`,
-                  }}
-                >
-                  <img src={t.image} alt={t.name} className="w-full h-full object-cover" />
-                  {isFront && (
-                    <span className="absolute bottom-0 inset-x-0 bg-black/70 text-white text-xs font-semibold px-3 py-2">
-                      {t.name}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
+      {/* Dark on the left for the title to sit on, fully clear on the right
+          so the photo itself reads at full strength. An extra warm-grey
+          stop in the middle (instead of jumping straight from dark to
+          transparent) keeps the falloff gradual, so there's no visible
+          "edge" crossing the text and no stretch of low-contrast grey
+          directly behind it either. */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background: 'linear-gradient(to right, rgba(20,18,16,0.82) 0%, rgba(44,40,36,0.62) 30%, rgba(60,56,51,0.32) 55%, rgba(20,18,16,0) 85%)',
+        }}
+      />
+      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 20% 55%, hsla(28,90%,18%,0.35) 0%, transparent 60%)', pointerEvents: 'none' }} />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 lg:py-24">
+        <div className="max-w-xl animate-fade-in-up drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
+          <span className="block text-xs font-bold tracking-[0.3em] uppercase text-[#D95D24] mb-3">
+            {EYEBROW}
+          </span>
+          <h1 className="font-display uppercase text-white leading-[1.1] mb-4 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl">
+            All 12 Heritage Temples<br />
+            <span className="text-gradient-gold">of Old Delhi</span>
+          </h1>
+          <p className="text-white/70 leading-relaxed max-w-lg text-base">{SUBTITLE}</p>
+
+          <div className="flex flex-wrap items-center gap-4 mt-6">
+            <button
+              type="button"
+              onClick={onExploreTrail}
+              className="inline-flex items-center gap-2 bg-[#D95D24] hover:bg-[#c2501d] text-white font-semibold text-sm uppercase tracking-wide px-6 py-3 rounded-md transition-colors"
+            >
+              Explore Trail Map &darr;
+            </button>
+            <span className="text-xs font-medium text-amber-200/80 border border-amber-400/25 px-3 py-1.5 rounded-full">
+              12 Temples &middot; 370+ Years
+            </span>
           </div>
         </div>
       </div>
