@@ -1117,19 +1117,6 @@ h1, h2, h3, h4, .font-display {
   .mandir-audio-bar { padding: 0.4rem; }
 }
 
-/* ── Jeev Daya Seva cards ── */
-.seva-card {
-  display: block;
-  text-decoration: none;
-}
-.seva-card__cta {
-  margin-top: 0.75rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: hsl(var(--saffron));
-  letter-spacing: 0.03em;
-}
-
 /* ── Dharamshala property details ── */
 .dh-chip {
   font-size: 0.76rem;
