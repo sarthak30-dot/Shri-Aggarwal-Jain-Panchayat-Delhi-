@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import TempleCard from '../components/TempleCard';
 import TempleTrailMap from '../components/TempleTrailMap';
-import TemplesHero from '../components/TemplesHeroOptions';
+import TemplesHero from '../components/TemplesHero';
 import { temples, TRAIL_ORDER } from '../data/temples';
 
 const FILTERS = [
@@ -30,8 +30,7 @@ export default function TemplesPage() {
 
   return (
     <div style={{ paddingTop: '90px', minHeight: '100vh', backgroundColor: '#fff' }}>
-      {/* Page header / Hero -- 4 layout options under review, switch via the
-          preview bar; see TemplesHeroOptions.jsx */}
+      {/* Page header / Hero -- Split Card Deck, see TemplesHero.jsx */}
       <TemplesHero onExploreTrail={() => mapSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
 
       {/* Trail map */}
