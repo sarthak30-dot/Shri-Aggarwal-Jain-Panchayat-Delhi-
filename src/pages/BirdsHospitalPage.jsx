@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import imgBirdsHospital from '../assets/birds_hospital_web.jpg';
 import { panchayatConfig } from '../lib/panchayat-config';
-import BirdsHospitalHero from '../components/BirdsHospitalHeroOptions';
+import BirdsHospitalHero from '../components/BirdsHospitalHero';
 import {
   HeartPulseIcon,
   AmbulanceIcon,
@@ -186,8 +186,8 @@ export default function BirdsHospitalPage() {
   return (
     <div style={{ paddingTop: '90px', minHeight: '100vh' }}>
 
-      {/* Hero — 4 layout options under review via the preview switcher;
-          see BirdsHospitalHeroOptions.jsx */}
+      {/* Hero — Directional Backdrop, auto-advancing through all 4 real
+          photos; see BirdsHospitalHero.jsx */}
       <BirdsHospitalHero />
 
       {/* Stats — overlaps the hero's bottom edge so there's no blank band */}
