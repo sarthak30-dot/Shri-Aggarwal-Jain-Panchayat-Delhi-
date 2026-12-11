@@ -153,21 +153,39 @@ const firstAidTips = [
   },
 ];
 
+// Medallion accent is a solid category color (IconChip's white-on-solid
+// treatment, same as Guiding Principles) -- the tag pill keeps its own
+// pale per-category tint, which is a separate, lighter color on purpose.
 const sevaCards = [
   {
     slug: 'grain-dana',
+    Icon: WheatIcon,
+    medallionAccent: '#92400E',
+    tagLabel: 'Daily Feed',
+    tagClass: 'bg-amber-50 text-amber-800 border-amber-200/70',
     title: 'Sponsor 1 Day of Grain (Dana)',
-    desc: "Fund a full day's vegetarian feed — grains, seeds, fruits, and vegetables — for every bird currently in care.",
+    desc: "Fund a full day's strictly vegetarian feed for every bird currently in care.",
+    chips: ['Grains', 'Seeds', 'Fruits & Veggies'],
   },
   {
     slug: 'icu-medicines',
+    Icon: HeartPulseIcon,
+    medallionAccent: '#D95D24',
+    tagLabel: 'Critical Care',
+    tagClass: 'bg-orange-50 text-[#D95D24] border-orange-200/70',
     title: 'Sponsor ICU Medicines',
-    desc: 'Help stock medicines and supplies for the avian ICU, where the most critically injured birds are treated.',
+    desc: 'Stock essential medicines and trauma supplies for critically injured birds in the avian ICU.',
+    chips: ['Medicines', 'Dressings', 'ICU Supplies'],
   },
   {
     slug: 'ambulance-operations',
-    title: 'Support Bird Ambulance Operations',
-    desc: 'Fund fuel and upkeep for the rescue ambulance that responds to injured-bird calls across Delhi.',
+    Icon: AmbulanceIcon,
+    medallionAccent: '#065F46',
+    tagLabel: 'Delhi Rescue',
+    tagClass: 'bg-emerald-50 text-emerald-800 border-emerald-200/70',
+    title: 'Support Bird Ambulance',
+    desc: "Fund fuel and upkeep for Delhi's dedicated rescue ambulance responding to injured-bird calls.",
+    chips: ['Fuel', 'Upkeep', 'Delhi NCR Pickup'],
   },
 ];
 
@@ -581,30 +599,67 @@ export default function BirdsHospitalPage() {
       </div>
 
       {/* Support Jeev Daya Seva */}
-      <section style={{ padding: '5rem 0 7rem', backgroundColor: '#fff' }}>
-        <div className="container-heritage">
-          <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-            <span style={{ fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#B8860B', display: 'block', marginBottom: '0.6rem' }}>
-              Jeev Daya — Compassion for Living Beings
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-10">
+        <div className="bg-[#FAF6EE] border border-amber-900/15 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <div>
+              <div className="text-xs font-bold tracking-wider uppercase text-[#D95D24]">Jeev Daya &middot; Compassion for Living Beings</div>
+              <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 leading-tight">Support Jeev Daya Seva</h2>
+            </div>
+            <span className="bg-white border border-amber-900/15 text-stone-700 text-xs font-medium px-3 py-1 rounded-full">
+              100% Charitable &middot; Direct Bird Care
             </span>
-            <h2 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.25rem)', color: 'hsl(var(--charcoal))' }}>Support Jeev Daya Seva</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.75rem' }}>
-            {sevaCards.map((c) => (
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+            {sevaCards.map(({ slug, Icon, medallionAccent, tagLabel, tagClass, title, desc, chips }) => (
               <Link
-                key={c.slug}
-                to={`/donate?cause=birds-hospital&seva=${c.slug}`}
-                className="heritage-card seva-card"
-                style={{ padding: '2.25rem 2rem' }}
+                key={slug}
+                to={`/donate?cause=birds-hospital&seva=${slug}`}
+                className="relative overflow-hidden bg-[#FFFDF9] border border-amber-900/15 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-amber-600/40 transition-all group"
               >
-                <h3 style={{ fontSize: '1.05rem', color: 'hsl(var(--charcoal))', marginBottom: '0.6rem' }}>{c.title}</h3>
-                <p style={{ fontSize: '0.88rem', color: '#555', lineHeight: 1.65 }}>{c.desc}</p>
-                <div className="seva-card__cta">Contribute →</div>
+                <span className="absolute -bottom-3 -right-3 w-24 h-24 text-amber-900/[0.04] pointer-events-none">
+                  <Icon size={96} color="currentColor" strokeWidth={1.3} />
+                </span>
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <IconChip Icon={Icon} accent={medallionAccent} size={44} />
+                    <span className={`text-[11px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full border ${tagClass}`}>
+                      {tagLabel}
+                    </span>
+                  </div>
+                  <h3 className="font-display font-bold text-lg text-stone-900 leading-snug mb-2">{title}</h3>
+                  <p className="text-sm leading-[1.45] text-stone-600 mb-3.5">{desc}</p>
+                  <div className="flex flex-wrap gap-1.5 mb-5">
+                    {chips.map((chip) => (
+                      <span key={chip} className="text-[11px] font-medium text-stone-700 bg-[#FAF6EE] border border-amber-900/10 px-2.5 py-0.5 rounded-md">
+                        {chip}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-auto relative z-10 w-full py-2.5 px-4 rounded-xl bg-[#FAF6EE] border border-amber-900/15 text-stone-900 text-sm font-semibold flex items-center justify-between group-hover:bg-[#D95D24] group-hover:text-white group-hover:border-[#D95D24] transition-colors">
+                  <span>Contribute</span>
+                  <ArrowRightIcon size={16} color="currentColor" strokeWidth={2} />
+                </div>
               </Link>
             ))}
           </div>
+
+          <div className="mt-5 pt-4 border-t border-amber-900/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-stone-600">
+            <div className="flex items-center gap-2">
+              <HeartIcon size={15} color="#D95D24" strokeWidth={1.8} />
+              <span>Every contribution directly supports free vegetarian feed, veterinary care, and 24/7 rescues.</span>
+            </div>
+            <Link to="/donate" className="font-semibold text-[#D95D24] hover:underline inline-flex items-center gap-1">
+              All Seva &amp; Donation Options
+              <ArrowRightIcon size={13} color="currentColor" strokeWidth={2} />
+            </Link>
+          </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 }
