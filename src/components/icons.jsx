@@ -138,6 +138,99 @@ export function AlertIcon({ size = 20, color = '#B45309', strokeWidth = 1.8 }) {
   );
 }
 
+// Guiding Principles infographic set (Birds Hospital)
+export function WheatIcon({ size = 20, color = 'currentColor', strokeWidth = 1.7 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <path d="M12 21V9" />
+      <path d="M12 9c1.6-.9 2.1-2.5 1.6-4.3" />
+      <path d="M12 9c-1.6-.9-2.1-2.5-1.6-4.3" />
+      <path d="M12 13.5c1.6-.9 2.1-2.5 1.6-4.3" />
+      <path d="M12 13.5c-1.6-.9-2.1-2.5-1.6-4.3" />
+      <circle cx="12" cy="4.2" r="1.3" fill={color} stroke="none" />
+    </svg>
+  );
+}
+
+export function SproutIcon({ size = 20, color = 'currentColor', strokeWidth = 1.7 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <path d="M12 20v-7.2" />
+      <path d="M12 12.8c0-3 2.4-4.1 5-4.1.1 3-1.9 5.1-5 5.1" />
+      <path d="M12 13.4c0-2.6-1.9-3.7-4-3.7-.1 2.6 1.5 4.1 4 4.1" />
+    </svg>
+  );
+}
+
+export function AppleIcon({ size = 20, color = 'currentColor', strokeWidth = 1.7 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <path d="M12 8.2c-3 0-5.1 2.3-5.1 5.6S9 20 12 20s5.1-3.3 5.1-6.2S15 8.2 12 8.2Z" />
+      <path d="M12 8.2c0-1.4.6-2.4 1.8-3" />
+      <path d="M13.4 6.4c.9-.7 1.9-.5 2.4.1" />
+    </svg>
+  );
+}
+
+export function CarrotIcon({ size = 20, color = 'currentColor', strokeWidth = 1.7 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <path d="M12 9.5 14 21l-2 1.8-2-1.8 2-11.5Z" />
+      <path d="M12 9.5c0-2 .9-3.3 2.3-4" />
+      <path d="M12 9.5c0-2-.9-3.3-2.3-4" />
+      <path d="M12 9.5V4.8" />
+    </svg>
+  );
+}
+
+export function ArrowRightIcon({ size = 16, color = 'currentColor', strokeWidth = 2 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <line x1="4" y1="12" x2="18.5" y2="12" />
+      <path d="M13 6.5 18.5 12 13 17.5" />
+    </svg>
+  );
+}
+
+export function SunIcon({ size = 20, color = 'currentColor', strokeWidth = 1.7 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5v3M12 18.5v3M4.5 4.5l2.1 2.1M17.4 17.4l2.1 2.1M2.5 12h3M18.5 12h3M4.5 19.5l2.1-2.1M17.4 6.6l2.1-2.1" />
+    </svg>
+  );
+}
+
+export function BanIcon({ size = 20, color = 'currentColor', strokeWidth = 1.7 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <circle cx="12" cy="12" r="9" />
+      <line x1="5.5" y1="18.5" x2="18.5" y2="5.5" />
+    </svg>
+  );
+}
+
+export function FootprintsIcon({ size = 20, color = 'currentColor', strokeWidth = 1.7 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <ellipse cx="8.3" cy="15.2" rx="2.1" ry="3.1" transform="rotate(-18 8.3 15.2)" />
+      <ellipse cx="16" cy="9" rx="2.1" ry="3.1" transform="rotate(18 16 9)" />
+      <circle cx="6.6" cy="10.6" r="0.85" fill={color} stroke="none" />
+      <circle cx="17.7" cy="14.6" r="0.85" fill={color} stroke="none" />
+    </svg>
+  );
+}
+
+export function CameraOffIcon({ size = 20, color = 'currentColor', strokeWidth = 1.7 }) {
+  return (
+    <svg {...base(size, color, strokeWidth)}>
+      <rect x="3" y="7.5" width="18" height="11.5" rx="2" />
+      <path d="M8.2 7.5 9.5 5.3h5L15.8 7.5" />
+      <circle cx="12" cy="13.2" r="3" />
+    </svg>
+  );
+}
+
 export function MapPinIcon({ size = 16, color = 'currentColor', strokeWidth = 1.8 }) {
   return (
     <svg {...base(size, color, strokeWidth)}>
