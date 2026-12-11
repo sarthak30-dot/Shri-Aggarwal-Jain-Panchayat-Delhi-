@@ -616,7 +616,7 @@ export default function BirdsHospitalPage() {
               <Link
                 key={slug}
                 to={`/donate?cause=birds-hospital&seva=${slug}`}
-                className="relative overflow-hidden bg-[#FFFDF9] border border-amber-900/15 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-amber-600/40 transition-all group"
+                className="no-underline relative overflow-hidden bg-[#FFFDF9] border border-amber-900/15 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-amber-600/40 transition-all group"
               >
                 <span className="absolute -bottom-3 -right-3 w-24 h-24 text-amber-900/[0.04] pointer-events-none">
                   <Icon size={96} color="currentColor" strokeWidth={1.3} />
@@ -653,7 +653,7 @@ export default function BirdsHospitalPage() {
               <HeartIcon size={15} color="#D95D24" strokeWidth={1.8} />
               <span>Every contribution directly supports free vegetarian feed, veterinary care, and 24/7 rescues.</span>
             </div>
-            <Link to="/donate" className="font-semibold text-[#D95D24] hover:underline inline-flex items-center gap-1">
+            <Link to="/donate" className="no-underline hover:underline font-semibold text-[#D95D24] inline-flex items-center gap-1">
               All Seva &amp; Donation Options
               <ArrowRightIcon size={13} color="currentColor" strokeWidth={2} />
             </Link>
