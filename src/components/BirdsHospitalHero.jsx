@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { PhoneIcon, MapPinIcon } from './icons';
 
-// 4 real photos from the Panchayat's own Drive folder (Charitable Birds
-// Hospital subfolder) -- the original 20-photo set lives in
-// src/assets/gallery/birds-hospital/. These 4 cover exactly the 4
-// distinct things the spec asked for: the building itself, the
-// inscribed inauguration plaque at the entrance, the ward corridor of
-// numbered recovery cages, and a close-up of birds in care.
+// 4 real photos, picked directly by the Panchayat: the rooftop sign +
+// cross (src/assets/birds_hospital.jpg, cropped), the "Charity Birds
+// Hospital" mural panel and the ward corridor / birds close-up (both
+// from the Drive "Charitable Birds Hospital" subfolder, in
+// src/assets/gallery/birds-hospital/).
 const HERO_PHOTOS = [
-  { slug: 'exterior', src: '/images/birds-hospital/hero/exterior.webp', alt: 'Jain Charitable Birds Hospital building facade, Chandni Chowk' },
-  { slug: 'plaque', src: '/images/birds-hospital/hero/plaque.webp', alt: 'Inscribed inauguration plaque and entrance of the Charity Birds Hospital' },
+  { slug: 'sign', src: '/images/birds-hospital/hero/sign.webp', alt: 'Rooftop "Charity Birds Hospital" sign with the hospital’s blue cross emblem' },
+  { slug: 'mural', src: '/images/birds-hospital/hero/mural.webp', alt: 'Painted "Charity Birds Hospital" mural panel at the entrance' },
   { slug: 'wards', src: '/images/birds-hospital/hero/wards.webp', alt: 'Corridor of numbered recovery cages inside the hospital' },
   { slug: 'birds', src: '/images/birds-hospital/hero/birds.webp', alt: 'Budgerigars and sparrows recovering in a hospital aviary' },
 ];
