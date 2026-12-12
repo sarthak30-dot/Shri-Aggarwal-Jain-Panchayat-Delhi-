@@ -1,19 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { PhoneIcon, MapPinIcon } from './icons';
 
-// 4 photos, picked directly by the Panchayat: the rooftop sign + cross
-// (src/assets/birds_hospital.jpg, cropped), the "Charity Birds
+// The 4 reference photos the Panchayat sent directly: the rooftop sign
+// + cross (src/assets/birds_hospital.jpg, cropped), the "Charity Birds
 // Hospital" mural panel (cropped from the Drive photo), the Ahimsa/
 // scales mural next to the charity box paired with parakeets in care
-// (recovered from the system clipboard at full fidelity), and the ward
-// corridor of numbered recovery cages (Drive "Charitable Birds
-// Hospital" subfolder, in src/assets/gallery/birds-hospital/) standing
-// in for one reference photo -- a volunteer feeding birds in that same
-// corridor -- that wasn't recoverable by any means available here.
+// (recovered from the system clipboard at full fidelity), and a
+// pigeon-in-foreground/volunteer-feeding shot down the ward corridor.
+// That 4th photo was pasted into chat only -- there's no tool here that
+// can save a pasted image to disk, and it isn't recoverable from the
+// clipboard, Messages attachments, Photos, or the app's own local
+// storage either. Rather than fill that slot with an unrelated Drive
+// folder photo, the backdrop rotates through the 3 exact-match photos
+// only; add the 4th here once the actual file is available.
 const HERO_PHOTOS = [
   { slug: 'sign', src: '/images/birds-hospital/hero/sign.webp', alt: 'Rooftop "Charity Birds Hospital" sign with the hospital’s blue cross emblem' },
   { slug: 'mural', src: '/images/birds-hospital/hero/mural.webp', alt: 'Painted "Charity Birds Hospital" mural panel at the entrance' },
-  { slug: 'wards', src: '/images/birds-hospital/hero/wards.webp', alt: 'Corridor of numbered recovery cages inside the hospital' },
   { slug: 'ahimsa', src: '/images/birds-hospital/hero/ahimsa.webp', alt: 'Painted Ahimsa scales mural beside the charity box, and parakeets in an aviary' },
 ];
 
@@ -26,7 +28,7 @@ const HELPLINE_TEL = 'tel:01147243215';
 const LAL_MANDIR_MAPS_URL = 'https://maps.google.com/maps?cid=15425595577222312313';
 
 // Same final treatment the Temples hero landed on after review: one
-// full-bleed backdrop that auto-advances through all 4 real photos (no
+// full-bleed backdrop that auto-advances through the real photos (no
 // manual rail/strip to click), the same 4-stop grey-smoothed gradient
 // recipe (adapted to this page's #1A1410 base instead of Temples'
 // #141210), and a drop-shadow on the text block as a legibility
