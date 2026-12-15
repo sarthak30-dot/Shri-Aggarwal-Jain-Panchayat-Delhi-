@@ -39,6 +39,13 @@ const HISTORY_CARDS = [
     badge: 'Shahjahanabad Era',
     accent: '#6B2C8A',
   },
+  {
+    slug: 'patparganj-mandir',
+    displayName: 'Pracheen Shree Digambar Jain Mandir, Patparganj',
+    tagline: "Across the Yamuna since Shah Jahan's reign — survived the 1924 flood and a 1990s revival.",
+    badge: '~400 Years',
+    accent: '#A0522D',
+  },
 ];
 
 const TIMELINE_EVENTS = [
@@ -74,7 +81,7 @@ export default function HistoryPage() {
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem' }}>
               {[
-                { n: '5', label: 'Documented Temples' },
+                { n: '6', label: 'Documented Temples' },
                 { n: '370+', label: 'Years of History' },
                 { n: '1491 CE', label: 'Earliest Record' },
               ].map(({ n, label }) => (
