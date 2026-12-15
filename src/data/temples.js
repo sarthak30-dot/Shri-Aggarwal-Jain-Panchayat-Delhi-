@@ -13,6 +13,7 @@ import imgMeruMandir              from '../assets/meru_mandir_real_web.jpg';
 import imgMeruMandirDarshan       from '../assets/meru_mandir_darshan_web.jpg';
 import imgRajaBazaarMandir        from '../assets/raja_bazaar_mandir_real_web.jpg';
 import imgRajaBazaarMandirDarshan from '../assets/raja_bazaar_mandir_darshan_web.jpg';
+import imgDelhiGateMandirDarshan  from '../assets/delhi_gate_mandir_darshan_web.jpg';
 
 const galleryOf = (globResult) =>
   Object.keys(globResult).sort().map((key) => globResult[key]);
@@ -24,6 +25,7 @@ const nayaMandirGallery = galleryOf(import.meta.glob('../assets/gallery/naya-man
 const panchayatiMandirGallery = galleryOf(import.meta.glob('../assets/gallery/panchayati-mandir/*.jpg', { eager: true, import: 'default' }));
 const meruMandirGallery = galleryOf(import.meta.glob('../assets/gallery/meru-mandir/*.jpg', { eager: true, import: 'default' }));
 const rajaBazaarMandirGallery = galleryOf(import.meta.glob('../assets/gallery/raja-bazaar-mandir/*.jpg', { eager: true, import: 'default' }));
+const delhiGateMandirGallery = galleryOf(import.meta.glob('../assets/gallery/delhi-gate-mandir/*.jpg', { eager: true, import: 'default' }));
 
 /**
  * @typedef {Object} TempleVisitorInfo
@@ -383,13 +385,9 @@ export const temples = [
     highlights: ["At one of Shahjahanabad's 14 original gates (1648)", 'Southern threshold sentinel of the walled city', 'Centuries of arrivals and departures witnessed'],
     moolnayak: 'Lord Mahavira (24th Tirthankara)',
     featured: false,
-    // Previously reused imgLalMandir — an exterior shot of Lal Mandir itself,
-    // taken from an angle that also catches the Birds Hospital's yellow
-    // "पक्षियों का धर्मार्थ चिकित्सालय" signboard. Misattributed on two counts
-    // (wrong temple, wrong institution). Removed until an authentic photo of
-    // Delhi Gate Mandir is sourced; TempleImageFallback renders in its place.
-    image: null,
-    imageStatus: 'needs_photo',
+    image: imgDelhiGateMandirDarshan,
+    imageStatus: 'verified',
+    images: delhiGateMandirGallery,
     videos: [],
     visitorInfo: {
       darshanTimings: 'Morning & Evening Darshan',
