@@ -46,6 +46,13 @@ const HISTORY_CARDS = [
     badge: '~400 Years',
     accent: '#A0522D',
   },
+  {
+    slug: 'sabzi-mandi-baraf-khana-mandir',
+    displayName: 'Shree Digambar Jain Mandir, Sabzi Mandi Baraf Khana',
+    tagline: "A Sheesh Mahal sanctuary in Old Subzi Mandi, documented since the 1940s.",
+    badge: 'Pre-Independence',
+    accent: '#8E6C3A',
+  },
 ];
 
 const TIMELINE_EVENTS = [
@@ -81,7 +88,7 @@ export default function HistoryPage() {
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem' }}>
               {[
-                { n: '6', label: 'Documented Temples' },
+                { n: '7', label: 'Documented Temples' },
                 { n: '370+', label: 'Years of History' },
                 { n: '1491 CE', label: 'Earliest Record' },
               ].map(({ n, label }) => (
