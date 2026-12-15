@@ -290,6 +290,69 @@ export const templeHistoryMap = {
     ],
   },
 
+  'patparganj-mandir': {
+    name: 'Pracheen Shree Digambar Jain Mandir, Patparganj',
+    sourceNote: 'Compiled from the Jinagam heritage documentary (published 12 May 2019) — on-camera field accounts from devotees, residents, and the temple caretaker',
+    alternateNames: ['प्राचीन श्री दिगम्बर जैन मन्दिर जी, पटपड़गंज (गाँव), दिल्ली'],
+    locality: 'Patparganj Village, East Delhi',
+    city: 'Delhi',
+    eraEstablished: 'c. 17th century CE (Mughal era, reign of Emperor Shah Jahan)',
+    prominentFigures: [
+      'Lala (Babu) Premchand Ji Jain (~60 years of seva)',
+      'Brijmohan Das Ji Jain (~60 years of seva)',
+      'Joginder Das Jain (caretaker, ~40 years of seva)',
+      'Mukesh Kumar Jain (resident since 1965)',
+      'Suresh Chandra Jain (devotee, 30+ years)',
+    ],
+    moolnayakDeity: 'Shri 1008 Parshvanath Bhagwan — Atishaykari black stone idol, seated in Padmasana beneath a seven-hooded serpent canopy',
+    architecturalHighlights: [
+      'Carved sandstone torana archway and pillars framing the elevated entrance',
+      'Elevated marble staircase raised above the original, long-sunken sanctum',
+      'Glass-enclosed marble vedi adorned with Ashtamangala symbols, flanked by two metal Tirthankara idols',
+      'Hand-painted wall murals of sacred pilgrimage sites, including Shri Girnarji Siddhakshetra',
+    ],
+    historicalEvents: [
+      {
+        title: 'Mughal-Era Founding',
+        period: 'c. 17th century',
+        description:
+          "Established during the reign of Mughal Emperor Shah Jahan, alongside the founding of Shahjahanabad and the fortified settlement that arose at Patparganj village, across the Yamuna from the walled city.",
+      },
+      {
+        title: "Jain Nagar — The Pre-1924 Settlement",
+        period: 'Pre-1924',
+        description:
+          "The locality around the temple was widely known as 'Jain Nagar,' home to a flourishing Jain community centred on daily worship here.",
+      },
+      {
+        title: 'The Great Yamuna Flood',
+        period: '1924',
+        description:
+          "A catastrophic Yamuna flood submerged Patparganj for three to four days, collapsing homes and displacing most Jain families to Old Delhi (near Lal Mandir), other parts of Delhi, and Uttar Pradesh.",
+      },
+      {
+        title: 'Return & Preservation',
+        period: 'Post-1947',
+        description:
+          "Jain families gradually returned after Independence. Even in the decades when few Jain households remained, elders Lala (Babu) Premchand Ji Jain and Brijmohan Das Ji Jain dedicated nearly 60 years between them to daily worship and upkeep, later joined by caretaker Joginder Das Jain (~40 years), safeguarding the shrine as its old wooden walls deteriorated and encroachment threatened the grounds.",
+      },
+      {
+        title: 'The Grand Jeernoddhar',
+        period: '1992–1998',
+        description:
+          "Having sunk 5 to 6 feet below rising street levels over nearly four centuries of road-raising in the surrounding village, the sanctum was elevated and rebuilt by the local Jain samaj — raised above road level and adorned with carved sandstone pillars, a decorative torana archway, and marble steps.",
+      },
+      {
+        title: 'The Atishay of the Chhatra & Nag Devta',
+        description:
+          "Longtime resident Mukesh Kumar Jain recounts a family experience from his parents' shop behind the temple: after a ceremonial chhatra (canopy) above Bhagwan Parshvanath was stolen, his father vowed to offer a replacement, but a temporary plastic chhatra was placed instead on an elder's practical advice. That same evening, a black serpent — revered as Nag Devta, guardian Kshetrapal of Parshvanath Bhagwan — emerged beneath the family's almirah and sat calmly before his parents. Once they folded their hands and pledged to offer the promised chhatra the next morning, the serpent vanished without harming anyone.",
+      },
+    ],
+    uniqueFeatures: [
+      "Survived the 1924 Yamuna flood that displaced the Jain Nagar community for over two decades",
+    ],
+  },
+
 };
 
 // Convenience lookup — returns null if no history exists for a given temple slug

@@ -327,7 +327,7 @@ export default function TempleDetailPage() {
               </h2>
             </div>
             <p style={{ fontSize: '0.8rem', color: '#9A7B2E', marginBottom: '3rem', fontStyle: 'italic' }}>
-              Translated from the Shahjahanabad manuscript — archival records of the historic Jain temples of Old Delhi
+              {history.sourceNote || 'Translated from the Shahjahanabad manuscript — archival records of the historic Jain temples of Old Delhi'}
             </p>
 
             {/* Meta-info row */}
