@@ -353,6 +353,51 @@ export const templeHistoryMap = {
     ],
   },
 
+  'sabzi-mandi-baraf-khana-mandir': {
+    name: 'Shree Digambar Jain Mandir, Sabzi Mandi Baraf Khana',
+    sourceNote: "Compiled from 'Jhalak Ek Nazar Mein' (Prachin Shree Agarwal Digambar Jain Panchayat), the 'Jain Institutions in Delhi' archival catalog (AC 3574), and the Stavan Jain Temple Directory",
+    alternateNames: ['श्री पार्श्वनाथ दिगम्बर जैन मन्दिर (बगीची बाबाजी / भट्टारक जी), बरफ खाना, पुरानी सब्ज़ी मंडी'],
+    locality: 'Bagichi Babaji, Baraf Khana, Old Subzi Mandi',
+    city: 'North Delhi',
+    eraEstablished: 'Pre-Independence (documented by the 1940s)',
+    moolnayakDeity: 'Shri 1008 Parshvanath Bhagwan — Atishaykari black stone idol beneath a seven-hooded serpent canopy',
+    architecturalHighlights: [
+      'Red sandstone street facade with a polychrome arched pediment inscribed in Hindi',
+      'Sheesh Mahal prayer hall — a glass-mosaic ceiling above hand-painted pilgrimage murals',
+      'Main Garbhagriha framed by a carved marble torana, with mirror-work walls',
+      'U-shaped marble offering tables flanking the central sanctum',
+    ],
+    historicalEvents: [
+      {
+        title: '19th-Century Baraf Khana & Old Subzi Mandi Quarter',
+        period: '19th century',
+        description:
+          "The Bagichi Babaji sanctum took root in the Old Subzi Mandi quarter of North Delhi, a bustling trading locality anchored by the colonial-era Baraf Khana (ice house) and the estates of the trader Lala Chunnamal.",
+      },
+      {
+        title: 'Bagichi Babaji Lineage',
+        period: 'Historical',
+        description:
+          "The mandir has been maintained under the Bhattarakji lineage associated with Bagichi Babaji, serving the Jain trading families settled around the Old Subzi Mandi market.",
+      },
+      {
+        title: 'Pre-1947 Archival Survey',
+        period: '1940s',
+        description:
+          "The 1940s archival survey 'Jain Institutions in Delhi' (catalog AC 3574, Section XXVIV) formally listed this mandir alongside six companion Jain institutions of the capital, placing its documented history firmly in the pre-Independence era.",
+      },
+      {
+        title: 'Living Heritage — Sheesh Mahal & Daily Seva',
+        period: 'Present day',
+        description:
+          "The sanctum's Sheesh Mahal prayer hall continues in daily use, with the community keeping a 40-day Atishay Darshan tradition at the Parshvanath Bhagwan sanctum.",
+      },
+    ],
+    uniqueFeatures: [
+      "Keeps a 40-Day Atishay Darshan tradition at the Parshvanath Bhagwan sanctum, drawing devotees for a sustained period of heightened darshan.",
+    ],
+  },
+
 };
 
 // Convenience lookup — returns null if no history exists for a given temple slug

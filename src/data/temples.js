@@ -3,7 +3,6 @@ import imgChotaMandir         from '../assets/chota_mandir_real_web.jpg';
 import imgChotaMandirDarshan  from '../assets/chota_mandir_darshan_web.jpg';
 import imgBadaMandir          from '../assets/bada_mandir_real_web.jpg';
 import imgBadaMandirDarshan   from '../assets/bada_mandir_darshan_web.jpg';
-import imgNayaMandir          from '../assets/temple_naya_mandir_web.jpg';
 import imgNayaMandir_interior from '../assets/temple_naya_mandir_interior_web.jpg';
 import imgNayaMandirDarshan   from '../assets/naya_mandir_darshan_web.jpg';
 import imgPanchayatiMandir        from '../assets/panchayati_mandir_real_web.jpg';
@@ -14,6 +13,7 @@ import imgRajaBazaarMandir        from '../assets/raja_bazaar_mandir_real_web.jp
 import imgRajaBazaarMandirDarshan from '../assets/raja_bazaar_mandir_darshan_web.jpg';
 import imgDelhiGateMandirDarshan  from '../assets/delhi_gate_mandir_darshan_web.jpg';
 import imgPatparganjMandirGate    from '../assets/patparganj_mandir_gate_web.jpg';
+import imgSabziMandiBarafKhanaFacade from '../assets/sabzi_mandi_baraf_khana_facade_web.jpg';
 
 const galleryOf = (globResult) =>
   Object.keys(globResult).sort().map((key) => globResult[key]);
@@ -27,6 +27,7 @@ const meruMandirGallery = galleryOf(import.meta.glob('../assets/gallery/meru-man
 const rajaBazaarMandirGallery = galleryOf(import.meta.glob('../assets/gallery/raja-bazaar-mandir/*.jpg', { eager: true, import: 'default' }));
 const delhiGateMandirGallery = galleryOf(import.meta.glob('../assets/gallery/delhi-gate-mandir/*.jpg', { eager: true, import: 'default' }));
 const patparganjMandirGallery = galleryOf(import.meta.glob('../assets/gallery/patparganj-mandir/*.jpg', { eager: true, import: 'default' }));
+const sabziMandiBarafKhanaMandirGallery = galleryOf(import.meta.glob('../assets/gallery/sabzi-mandi-baraf-khana-mandir/*.jpg', { eager: true, import: 'default' }));
 
 /**
  * @typedef {Object} TempleVisitorInfo
@@ -357,21 +358,27 @@ export const temples = [
   {
     slug: 'sabzi-mandi-baraf-khana-mandir',
     name: 'Shree Digambar Jain Mandir, Sabzi Mandi Baraf Khana',
-    established: 'Historical',
-    location: 'Baraf Khana, Sabzi Mandi, North Delhi — 110006',
-    lat: 28.669170, lng: 77.204430, // locality-level estimate — "Sabzi Mandi" itself isn't in OSM's index; cross-referenced against Roshanara Road/GTB Nagar, the nearest confirmed landmarks
-    tagline: 'Devotion in the city\'s trading heart.',
-    desc: "The old Sabzi Mandi (vegetable market) quarter of North Delhi was once the largest wholesale market outside the walled city. 'Baraf Khana' — the ice house — was a landmark of the colonial trading infrastructure. Within this bustling commercial zone, the Agrawal Digambar Jain Mandir has stood as a place of stillness and devotion for the trading community settled here.",
-    highlights: ["In North Delhi's historic wholesale market quarter", "'Baraf Khana' — colonial trading landmark", 'Digambar Jain presence in trading colonies'],
-    moolnayak: 'Lord Adinatha (1st Tirthankara)',
+    established: 'Pre-Independence heritage (Bagichi Babaji / Bhattarakji)',
+    location: 'Bagichi Babaji, Baraf Khana, 3711–3962 Roshanara Road, Arya Pura, Old Subzi Mandi, North Delhi — 110007',
+    lat: 28.669170, lng: 77.204430, // locality-level estimate — "Sabzi Mandi" itself isn't in OSM's index; cross-referenced against Roshanara Road/Pul Bangash, the nearest confirmed landmarks
+    tagline: "A historic Sheesh Mahal sanctuary of Bhagwan Parshvanath in Old Subzi Mandi's trading heart.",
+    desc: "Tucked inside Bagichi Babaji in the old Subzi Mandi quarter of North Delhi — once the city's largest wholesale vegetable market outside the walled city, anchored by the colonial-era Baraf Khana (ice house) and the estates of trader Lala Chunnamal — this Digambar Jain mandir has served the neighbourhood's Jain trading families for generations under the Bhattarakji lineage. A 1940s archival survey, 'Jain Institutions in Delhi' (catalog AC 3574, Section XXVIV), formally listed it alongside six companion Jain institutions of the capital, placing its documented history firmly in the pre-Independence era. Its sanctum today is a striking Sheesh Mahal — a glass-mosaic prayer hall whose mirrored ceiling and pilgrimage murals surround the Atishaykari black stone Mulnayak, Shri 1008 Parshvanath Bhagwan, seated beneath a carved seven-hooded serpent canopy.",
+    highlights: [
+      "Listed in 'Jhalak Ek Nazar Mein' and the 1940s 'Jain Institutions in Delhi' archival survey (catalog AC 3574)",
+      'Named for Bagichi Babaji under the historic Bhattarakji lineage',
+      'A glass-mosaic Sheesh Mahal prayer hall with mirror-work walls and pilgrimage murals',
+      'Keeps a 40-day Atishay Darshan tradition at the Parshvanath sanctum',
+    ],
+    moolnayak: 'Shri 1008 Parshvanath Bhagwan (23rd Tirthankara) — Atishaykari black stone idol beneath a seven-hooded serpent canopy',
     featured: false,
-    image: imgNayaMandir,
+    image: imgSabziMandiBarafKhanaFacade,
     imageStatus: 'verified',
+    images: sabziMandiBarafKhanaMandirGallery,
     videos: [],
     visitorInfo: {
-      darshanTimings: 'Morning & Evening Darshan',
-      nearestMetro: 'GTB Nagar Metro Station (Yellow Line)',
-      walkingFromMetro: '~10 minute walk',
+      darshanTimings: '5:30 AM – 12:00 PM, 5:00 PM – 8:00 PM',
+      nearestMetro: 'Pul Bangash Metro Station (Red Line)',
+      walkingFromMetro: '~3–5 minute walk (~250–300 m)',
       googleMapsUrl: 'https://maps.google.com/maps?cid=15073099821264165937',
       etiquette: STANDARD_TEMPLE_ETIQUETTE,
     },
