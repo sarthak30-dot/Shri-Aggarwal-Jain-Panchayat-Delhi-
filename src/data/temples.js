@@ -4,7 +4,6 @@ import imgChotaMandirDarshan  from '../assets/chota_mandir_darshan_web.jpg';
 import imgBadaMandir          from '../assets/bada_mandir_real_web.jpg';
 import imgBadaMandirDarshan   from '../assets/bada_mandir_darshan_web.jpg';
 import imgNayaMandir          from '../assets/temple_naya_mandir_web.jpg';
-import imgNayaMandir_carving  from '../assets/temple_naya_mandir_carving_web.jpg';
 import imgNayaMandir_interior from '../assets/temple_naya_mandir_interior_web.jpg';
 import imgNayaMandirDarshan   from '../assets/naya_mandir_darshan_web.jpg';
 import imgPanchayatiMandir        from '../assets/panchayati_mandir_real_web.jpg';
@@ -14,6 +13,7 @@ import imgMeruMandirDarshan       from '../assets/meru_mandir_darshan_web.jpg';
 import imgRajaBazaarMandir        from '../assets/raja_bazaar_mandir_real_web.jpg';
 import imgRajaBazaarMandirDarshan from '../assets/raja_bazaar_mandir_darshan_web.jpg';
 import imgDelhiGateMandirDarshan  from '../assets/delhi_gate_mandir_darshan_web.jpg';
+import imgPatparganjMandirGate    from '../assets/patparganj_mandir_gate_web.jpg';
 
 const galleryOf = (globResult) =>
   Object.keys(globResult).sort().map((key) => globResult[key]);
@@ -26,6 +26,7 @@ const panchayatiMandirGallery = galleryOf(import.meta.glob('../assets/gallery/pa
 const meruMandirGallery = galleryOf(import.meta.glob('../assets/gallery/meru-mandir/*.jpg', { eager: true, import: 'default' }));
 const rajaBazaarMandirGallery = galleryOf(import.meta.glob('../assets/gallery/raja-bazaar-mandir/*.jpg', { eager: true, import: 'default' }));
 const delhiGateMandirGallery = galleryOf(import.meta.glob('../assets/gallery/delhi-gate-mandir/*.jpg', { eager: true, import: 'default' }));
+const patparganjMandirGallery = galleryOf(import.meta.glob('../assets/gallery/patparganj-mandir/*.jpg', { eager: true, import: 'default' }));
 
 /**
  * @typedef {Object} TempleVisitorInfo
@@ -326,19 +327,22 @@ export const temples = [
   {
     slug: 'patparganj-mandir',
     name: 'Shree Digambar Jain Mandir, Patparganj',
-    established: 'Historical',
-    location: 'Patparganj, East Delhi',
+    established: 'c. 17th century (~350–400 years old)',
+    location: 'Patparganj Village, East Delhi',
     lat: 28.611592, lng: 77.290564, // locality-level — OSM "Patparganj" administrative-area centroid (no street address available)
-    tagline: 'Faith follows the community east.',
-    desc: "As the Agrawal Jain community expanded eastward across the Yamuna in the 20th century, their faith came with them. The Patparganj mandir reflects the living continuity of Digambar Jain practice in Delhi's newer residential zones — carrying the same traditions, rituals, and community ties established over three centuries in Old Delhi.",
-    highlights: ['Community expansion into East Delhi', 'Carries Old Delhi traditions eastward', 'Active Digambar Jain community centre'],
-    moolnayak: 'Lord Parshvanatha (23rd Tirthankara)',
+    tagline: "Hidden across the Yamuna since Shah Jahan's Delhi.",
+    desc: "Pracheen Shree Digambar Jain Mandir stands in historic Patparganj village, across the Yamuna, and is documented as roughly 350 to 400 years old — dating to the Mughal era of Emperor Shah Jahan, when Delhi itself was being raised as Shahjahanabad. The surrounding locality was once known as 'Jain Nagar' for its thriving Jain community, a chapter nearly erased by the catastrophic 1924 Yamuna flood. Sunk 5–6 feet below the rising street over the centuries, the sanctum was elevated and rebuilt by the local Jain samaj during a 1992–1998 Jeernoddhar, and today houses the Atishaykari black stone Mulnayak of Shri 1008 Parshvanath Bhagwan.",
+    highlights: [
+      "~350–400 years old — dates to Emperor Shah Jahan's Shahjahanabad era",
+      "Once the heart of 'Jain Nagar,' the pre-1924 Jain quarter of Patparganj",
+      'Survived the catastrophic 1924 Yamuna flood that displaced its community',
+      'Elevated and rebuilt in the 1992–1998 Jeernoddhar after sinking 5–6 feet below street level',
+    ],
+    moolnayak: 'Shri 1008 Parshvanath Bhagwan (23rd Tirthankara) — Atishaykari black stone idol',
     featured: false,
-    // TODO(Panchayat): confirm this photo is genuinely Patparganj Mandir
-    // before marking imageStatus 'verified' — kept live for now since it's
-    // plausible, but unlike #8/#12 it hasn't been confirmed as wrong either.
-    image: imgNayaMandir_carving,
-    imageStatus: 'needs_verification',
+    image: imgPatparganjMandirGate,
+    imageStatus: 'verified',
+    images: patparganjMandirGallery,
     videos: [],
     visitorInfo: {
       darshanTimings: '5:30 – 11:30 AM, 6:00 – 9:00 PM',
