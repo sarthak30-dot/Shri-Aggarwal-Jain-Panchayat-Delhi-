@@ -6,7 +6,11 @@ const Footer = () => (
     style={{
       backgroundColor: 'hsl(var(--charcoal))',
       color: 'hsl(var(--ivory))',
-      padding: '5rem 0 3rem 0',
+      // Bottom padding is 6rem, not the 3rem a footer would otherwise need:
+      // the Namokar Mantra bar and chat FAB are fixed to the viewport
+      // bottom (~75px tall including their own offset), so at max scroll
+      // they'd otherwise sit directly over the copyright line below.
+      padding: '5rem 0 6rem 0',
       borderTop: '1px solid rgba(255, 255, 255, 0.06)',
     }}
   >
