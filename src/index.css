@@ -1610,40 +1610,146 @@ h1, h2, h3, h4, .font-display {
    etc.) instead of custom classes here — see that file for the markup. */
 
 /* ── History chronicle (/history) ──────────────────────────────────
-   The chronicle page lays out five story acts, a two-folio architectural
-   comparison, a craftsmanship grid, and a temple map. Inline styles cover
-   the rest of that page; these classes exist only because grid collapse
-   and pin shapes need media queries and pseudo-element-free sizing. */
-.chronicle-act {
+   The chronicle page is assembled from components in
+   src/components/history/. Those components carry their own inline
+   styling; these classes exist only for what inline styles cannot do —
+   grid collapse at breakpoints, sticky positioning, crossfade stages,
+   and the map pin shape. */
+
+/* Hero */
+.history-hero__grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.05fr 0.95fr;
   gap: 3rem;
   align-items: center;
 }
-.chronicle-act--reverse .chronicle-act__media {
-  order: 2;
+.history-hero__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.history-hero__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
 }
 
-.chronicle-photo {
+/* Storyline */
+.storyline__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2.25rem;
+}
+.storyline__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3rem;
+  align-items: start;
+}
+.storyline__frame-col {
+  position: sticky;
+  top: 7rem;
+}
+.storyline__frame-stage,
+.architecture__stage {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+}
+.storyline__frame-stage { aspect-ratio: 4 / 3; }
+.architecture__stage { aspect-ratio: 16 / 11; }
+
+.storyline__frame-img,
+.architecture__stage-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 0.6s ease;
+}
+
+.storyline__nav-btn {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: hsl(var(--gold));
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 6px;
+  padding: 0.45rem 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.storyline__nav-btn:hover:not(:disabled) { background: rgba(212, 175, 55, 0.12); }
+.storyline__nav-btn:disabled { cursor: default; }
+
+/* The act photograph lives in the sticky frame on desktop. Below the
+   storyline's two-column breakpoint the frame is dropped, so each card
+   carries its own copy instead — narrative and photograph stay together. */
+.storyline__card-photo { display: none; }
+.storyline__card-photo img {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: center;
-  border-radius: 10px;
-  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.16);
-}
-.chronicle-photo--short {
-  aspect-ratio: 16 / 7;
+  border-radius: 8px;
 }
 
-.chronicle-folios,
-.chronicle-craft-grid {
+/* Architecture */
+.architecture__toggle,
+.craft__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.25rem;
+}
+.architecture__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+.architecture__strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
 }
 
+/* Craftsmanship */
+.craft__feature {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  padding: 1.75rem;
+  align-items: center;
+}
+.craft__feature-media {
+  display: flex;
+  gap: 0.85rem;
+  min-width: 0;
+}
+.craft__feature-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+}
+
+/* Timeline + map */
 .chronicle-map-grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -1656,7 +1762,6 @@ h1, h2, h3, h4, .font-display {
   border-radius: 10px;
   background: #faf5ef;
 }
-
 .chronicle-pin {
   display: flex;
   align-items: center;
@@ -1676,18 +1781,26 @@ h1, h2, h3, h4, .font-display {
   line-height: 1;
 }
 
+@media (max-width: 1024px) {
+  .storyline__grid { grid-template-columns: 1fr; gap: 2rem; }
+  .storyline__frame-col { display: none; }
+  .storyline__card-photo { display: block; margin-bottom: 1.2rem; }
+}
+
 @media (max-width: 900px) {
-  .chronicle-act,
-  .chronicle-folios,
-  .chronicle-craft-grid,
+  .history-hero__grid,
+  .architecture__grid,
+  .craft__feature,
   .chronicle-map-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  .chronicle-act--reverse .chronicle-act__media {
-    order: 0;
-  }
-  .chronicle-map {
-    height: 380px;
-  }
+  .architecture__strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chronicle-map { height: 380px; }
+}
+
+@media (max-width: 560px) {
+  .history-hero__stats { grid-template-columns: 1fr; }
+  .architecture__strip { grid-template-columns: 1fr; }
+  .craft__feature-media { flex-direction: column; }
 }

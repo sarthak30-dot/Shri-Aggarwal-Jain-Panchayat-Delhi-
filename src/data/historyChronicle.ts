@@ -75,14 +75,24 @@ export interface FolioCallout {
   readonly temples: readonly TempleSlug[];
 }
 
+/** The four axes the two folios are compared along, side by side. */
+export interface FolioComparison {
+  readonly skyline: string;
+  readonly sanctumPlacement: string;
+  readonly craftsmanship: string;
+  readonly landmarkShrines: readonly TempleSlug[];
+}
+
 export interface ArchitecturalFolio {
   readonly id: 'haveli' | 'shikhara';
   readonly label: string;
   readonly period: string;
   readonly title: string;
+  readonly toggleLabel: string;
   readonly summary: string;
   readonly photos: readonly TemplePhoto[];
   readonly callouts: readonly FolioCallout[];
+  readonly comparison: FolioComparison;
 }
 
 export interface CraftsmanshipCard {
@@ -240,6 +250,7 @@ export const ARCHITECTURAL_EVOLUTION = [
     label: 'Folio A',
     period: 'Pre-1807',
     title: 'Haveli-Style Sanctums',
+    toggleLabel: 'Pre-1807 Haveli Shrines',
     summary:
       'Before a spire could legally be raised, the walled city’s Jain shrines were built inward — concealed behind the flat street fronts of Shahjahanabad’s merchant lanes, with their richness turned toward the courtyard rather than the road.',
     photos: [
@@ -282,12 +293,26 @@ export const ARCHITECTURAL_EVOLUTION = [
         temples: ['meru-jain-mandir', 'sabzi-mandi-baraf-khana-mandir'],
       },
     ],
+    comparison: {
+      skyline: 'A concealed flat street roofline — no exterior spire was permitted under Mughal rule.',
+      sanctumPlacement:
+        'Turned inward onto a courtyard, and at Meru Mandir lifted to the first storey rather than the ground floor.',
+      craftsmanship:
+        'Painted domes, the Nandishvara Dvipa ceiling, and mirror-work Sheesh Mahal interiors.',
+      landmarkShrines: [
+        'kucha-seth-bada-mandir',
+        'kucha-seth-chhota-mandir',
+        'meru-jain-mandir',
+        'sabzi-mandi-baraf-khana-mandir',
+      ],
+    },
   },
   {
     id: 'shikhara',
     label: 'Folio B',
     period: 'Post-1807',
     title: 'Open Shikhara & Pietra-Dura Sanctums',
+    toggleLabel: '1807+ Shikhara Shrines',
     summary:
       'Once Lala Harsukh Rai won permission for a spire in 1807, the sanctum could finally announce itself on the skyline — and the craft that had been confined to courtyards moved onto marble, stone, and the pillar in the open forecourt.',
     photos: [
@@ -330,6 +355,15 @@ export const ARCHITECTURAL_EVOLUTION = [
         temples: ['lal-mandir'],
       },
     ],
+    comparison: {
+      skyline:
+        'A 48-fluted Shikhara raised over the sanctum — the first formal temple spire in Delhi, 1807.',
+      sanctumPlacement:
+        'An open forecourt with a free-standing Manastambha standing before the shrine.',
+      craftsmanship:
+        'Pietra-dura semi-precious inlay in marble, and monumental red Kota sandstone.',
+      landmarkShrines: ['naya-mandir', 'raja-bazaar-mandir', 'lal-mandir'],
+    },
   },
 ] as const satisfies readonly ArchitecturalFolio[];
 
