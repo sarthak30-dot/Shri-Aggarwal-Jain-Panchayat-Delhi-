@@ -1,139 +1,187 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { templeHistoryMap } from '../data/templeHistory';
+import { useEffect, useRef } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+import {
+  HISTORY_HERO_STATS,
+  STORY_ACTS,
+  ARCHITECTURAL_EVOLUTION,
+  SANCTUM_CRAFTSMANSHIP,
+  CHRONOLOGICAL_TIMELINE,
+  TEMPLE_MAP_POINTS,
+} from '../data/historyChronicle';
 
-// Map history IDs → display metadata for cards
-const HISTORY_CARDS = [
-  {
-    slug: 'lal-mandir',
-    displayName: 'Shri Digambar Jain Lal Mandir Ji',
-    tagline: 'Oldest active Jain temple in Delhi — founded in a Mughal army camp, 1656 CE.',
-    badge: '1656 CE',
-    accent: '#C0392B',
-  },
-  {
-    slug: 'mori-gate-mandir',
-    displayName: 'Shri Adinath Digambar Jain Mandir, Mori Gate',
-    tagline: "Guardian at the northern gate, recorded in the Panchayat's own archive.",
-    badge: 'Mughal Era',
-    accent: '#34495E',
-  },
-  {
-    slug: 'delhi-gate-mandir',
-    displayName: 'Prachin Shree Digambar Jain Mandir, Delhi Gate',
-    tagline: "First temple through the southern gate — documented as 'a Jain Temple of Moghul times.'",
-    badge: 'Mughal Era',
-    accent: '#5C4B8A',
-  },
-  {
-    slug: 'naya-mandir',
-    displayName: 'Shri Digambar Jain Naya Mandir Ji',
-    tagline: "Delhi's first temple with a formal Shikhara — pietra-dura inlay rivalling the Taj Mahal.",
-    badge: '1807 CE',
-    accent: '#1A6B3A',
-  },
-  {
-    slug: 'raja-bazaar-mandir',
-    displayName: 'Shree Agrawal Digambar Jain Mandir, Raja Bazaar',
-    tagline: 'Spared when three villages gave way to Connaught Place.',
-    badge: 'Early 19th C.',
-    accent: '#4B6F44',
-  },
-  {
-    slug: 'kucha-seth-bada-mandir',
-    displayName: 'Shri Digambar Jain Bada Mandir Ji',
-    tagline: 'Born from a royal challenge — the treasurer\'s six-year vow, consecrated 1834 CE.',
-    badge: '1834 CE',
-    accent: '#7B5B2E',
-  },
-  {
-    slug: 'meru-jain-mandir',
-    displayName: 'Shri Digambar Jain Meru Mandir',
-    tagline: 'Named for the cosmic mountain — Nandishvara Dvipa painted on its ceiling.',
-    badge: '1845 CE',
-    accent: '#B8860B',
-  },
-  {
-    slug: 'kucha-seth-chhota-mandir',
-    displayName: 'Shri Digambar Jain Chhota Mandir Ji',
-    tagline: 'Built from a devotee\'s dream — Indraj sold his shop to rescue an idol, 1846 CE.',
-    badge: '1846 CE',
-    accent: '#2C5F8A',
-  },
-  {
-    slug: 'sitaram-bazaar-mandir',
-    displayName: 'Shree 1008 Neminath Digambar Jain Mandir, Sitaram Bazaar',
-    tagline: 'The only archivally dated founding year among the four newly researched temples — verified 1892.',
-    badge: '1892 CE',
-    accent: '#9C4A3C',
-  },
-  {
-    slug: 'panchayati-mandir',
-    displayName: 'Panchayati Mandir Ji',
-    tagline: 'Sanctuary for Multan Partition relics and rare Navgrah Tirthankara planetary altars.',
-    badge: 'Shahjahanabad Era',
-    accent: '#6B2C8A',
-  },
-  {
-    slug: 'patparganj-mandir',
-    displayName: 'Pracheen Shree Digambar Jain Mandir, Patparganj',
-    tagline: "Across the Yamuna since Shah Jahan's reign — survived the 1924 flood and a 1990s revival.",
-    badge: '~400 Years',
-    accent: '#A0522D',
-  },
-  {
-    slug: 'sabzi-mandi-baraf-khana-mandir',
-    displayName: 'Shree Digambar Jain Mandir, Sabzi Mandi Baraf Khana',
-    tagline: "A Sheesh Mahal sanctuary in Old Subzi Mandi, documented since the 1940s.",
-    badge: 'Pre-Independence',
-    accent: '#8E6C3A',
-  },
-];
+// Era colours are presentation, not archive — they live here rather than in
+// historyChronicle.ts so the data module stays purely about the temples.
+const ERA_META = {
+  'imperial-camp': { label: 'The Imperial Camp & The Walled City Gates', color: '#B03A2E' },
+  'shikhara-patrons': { label: 'The First Shikhara & The Merchant Patrons', color: '#1A6B3A' },
+  'living-lanes': { label: 'The Living Lanes & Imperial New Delhi', color: '#B8860B' },
+  'partition-sanctuary': { label: 'The Sheesh Mahal & Partition Sanctuary', color: '#5C4B8A' },
+  'living-stewardship': { label: 'Across the Yamuna & Living Stewardship', color: '#2C5F8A' },
+};
 
-const TIMELINE_EVENTS = [
-  { year: '1491 CE', label: 'Central idols of Lal Mandir consecrated (VS 1548)' },
-  { year: '1648 CE', label: 'Delhi Gate built by Shah Jahan — a temple soon rises beside it' },
-  { year: '1656 CE', label: 'Lashkari Mandir founded by soldier Ramchand' },
-  { year: '1658 CE', label: "Aurangzeb's drum-miracle — imperial protection granted" },
-  { year: '1807 CE', label: 'Naya Mandir erected — Delhi\'s first Shikhara temple' },
-  { year: '1828 CE', label: "Ishwari Prasad's vow — Bada Mandir construction begins" },
-  { year: '1834 CE', label: 'Bada Mandir consecrated after six years of labour' },
-  { year: '1840 CE', label: "Indraj's dream — Chhota Mandir construction begins" },
-  { year: '1845 CE', label: 'Meru Mandir built by Lala Mehar Chand Jain' },
-  { year: '1878 CE', label: 'Lal Mandir grand reconstruction by Lala Parasdas (₹8 lakh)' },
-  { year: '1892 CE', label: 'Sitaram Bazaar temple established — archivally verified date' },
-  { year: '1929–33', label: 'Raja Bazaar temple spared during the construction of Connaught Place' },
-  { year: '1947 CE', label: 'Multan Tirthankara icons evacuated, consecrated in Delhi' },
-];
+const TEMPLE_BY_SLUG = Object.fromEntries(TEMPLE_MAP_POINTS.map((t) => [t.slug, t]));
+
+const sectionLabel = {
+  fontSize: '0.7rem',
+  fontWeight: 700,
+  letterSpacing: '0.22em',
+  textTransform: 'uppercase',
+  color: '#B8860B',
+};
+
+const headingStyle = {
+  fontFamily: 'var(--font-display)',
+  fontSize: 'clamp(1.4rem, 2.5vw, 1.9rem)',
+  color: 'hsl(var(--charcoal))',
+};
+
+function TempleChip({ slug }) {
+  const temple = TEMPLE_BY_SLUG[slug];
+  if (!temple) return null;
+  return (
+    <Link
+      to={temple.href}
+      style={{
+        fontSize: '0.74rem',
+        fontWeight: 600,
+        color: '#7A5C12',
+        backgroundColor: 'rgba(184,134,11,0.1)',
+        border: '1px solid rgba(184,134,11,0.3)',
+        borderRadius: '20px',
+        padding: '0.22rem 0.7rem',
+        textDecoration: 'none',
+        whiteSpace: 'nowrap',
+      }}
+    >
+      {temple.name}
+    </Link>
+  );
+}
+
+function ChroniclePhoto({ photo, short = false }) {
+  return (
+    <figure style={{ margin: 0 }}>
+      <img
+        src={photo.src}
+        alt={photo.alt}
+        loading="lazy"
+        className={`chronicle-photo${short ? ' chronicle-photo--short' : ''}`}
+      />
+      <figcaption style={{ fontSize: '0.74rem', color: '#8A7B5C', marginTop: '0.5rem' }}>
+        {photo.caption}
+      </figcaption>
+    </figure>
+  );
+}
+
+// Leaflet map of all 12 temples, pinned and coloured by era band. Clicking a
+// pin opens that temple's full archival record.
+function ChronicleMap() {
+  const mapElRef = useRef(null);
+  const mapRef = useRef(null);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (mapRef.current || !mapElRef.current) return;
+
+    const map = L.map(mapElRef.current, { scrollWheelZoom: false, zoomControl: true });
+    mapRef.current = map;
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+    }).addTo(map);
+
+    const bounds = [];
+    TEMPLE_MAP_POINTS.forEach((t) => {
+      const color = ERA_META[t.eraGroup].color;
+      const icon = L.divIcon({
+        className: '',
+        html: `<div class="chronicle-pin" style="background:${color}"><span>${'✦'}</span></div>`,
+        iconSize: [26, 26],
+        iconAnchor: [13, 26],
+        popupAnchor: [0, -24],
+      });
+
+      L.marker(t.coordinates, { icon })
+        .addTo(map)
+        .bindPopup(
+          `<strong>${t.name}</strong><br/>${t.address}<br/><em>${t.mulnayak}</em><br/>
+           <a href="${t.href}" data-slug="${t.slug}" class="chronicle-popup-link">Read the archival record →</a>`,
+          { autoPan: true, keepInView: true }
+        );
+      bounds.push(t.coordinates);
+    });
+
+    // Intercept popup links so they route through React Router instead of a
+    // full page reload.
+    map.on('popupopen', (e) => {
+      const link = e.popup.getElement()?.querySelector('.chronicle-popup-link');
+      link?.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        navigate(link.getAttribute('href'));
+      });
+    });
+
+    // Leaflet computes a bogus zoom if fitBounds runs before the container has
+    // its final CSS size. The ref guard covers StrictMode's double-mount in dev.
+    requestAnimationFrame(() => {
+      if (mapRef.current !== map) return;
+      map.invalidateSize();
+      map.fitBounds(bounds, { padding: [40, 40] });
+    });
+
+    return () => {
+      map.remove();
+      mapRef.current = null;
+    };
+  }, [navigate]);
+
+  return (
+    <div
+      ref={mapElRef}
+      className="chronicle-map"
+      role="img"
+      aria-label="Map of all 12 Shri Digambar Jain Panchayat temples across Delhi, with pins coloured by historical era."
+    />
+  );
+}
 
 export default function HistoryPage() {
+  // Timeline milestones keep their chronological order but are banded by era.
+  const timelineByEra = CHRONOLOGICAL_TIMELINE.reduce((acc, milestone) => {
+    const last = acc[acc.length - 1];
+    if (last && last.eraGroup === milestone.eraGroup) last.milestones.push(milestone);
+    else acc.push({ eraGroup: milestone.eraGroup, milestones: [milestone] });
+    return acc;
+  }, []);
+
   return (
     <div style={{ minHeight: '100vh', paddingTop: '90px' }}>
 
       {/* Hero */}
       <div style={{ background: 'linear-gradient(135deg, hsl(var(--charcoal)) 0%, #2C1810 100%)', padding: '5rem 0 4rem', borderBottom: '3px solid hsl(var(--saffron))' }}>
         <div className="container-heritage">
-          <div style={{ maxWidth: '720px' }}>
-            <span style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', display: 'block', marginBottom: '1rem' }}>
+          <div style={{ maxWidth: '760px' }}>
+            <span style={{ ...sectionLabel, color: 'hsl(var(--saffron))', display: 'block', marginBottom: '1rem' }}>
               Shahjahanabad Archival Record
             </span>
             <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 4vw, 3.2rem)', color: 'hsl(var(--ivory))', lineHeight: 1.15, marginBottom: '1.5rem' }}>
               Historic Jain Temples of Old Delhi
             </h1>
-            <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.8, marginBottom: '2rem' }}>
-              For over three centuries, the Digambar Jain community of Shahjahanabad built, defended, and sustained
-              sanctuaries within the imperial city of the Mughals. These are their stories — translated from the
-              archival manuscript of the Shri Digambar Jain Panchayat, Old Delhi.
+            <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.72)', lineHeight: 1.8, marginBottom: '2rem' }}>
+              From three idols consecrated in 1491 to twelve shrines still opening their doors each
+              morning, this is the continuous record of the temples held by the Shri Digambar Jain
+              Panchayat, Old Delhi — told in five chapters.
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem' }}>
-              {[
-                { n: '12', label: 'Documented Temples' },
-                { n: '370+', label: 'Years of History' },
-                { n: '1491 CE', label: 'Earliest Record' },
-              ].map(({ n, label }) => (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '2rem' }}>
+              {HISTORY_HERO_STATS.map(({ value, label }) => (
                 <div key={label}>
-                  <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: 'hsl(var(--saffron))', lineHeight: 1 }}>{n}</p>
-                  <p style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.5)', letterSpacing: '0.1em', textTransform: 'uppercase', marginTop: '0.25rem' }}>{label}</p>
+                  <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.9rem', color: 'hsl(var(--saffron))', lineHeight: 1 }}>{value}</p>
+                  <p style={{ fontSize: '0.72rem', color: 'rgba(255,255,255,0.5)', letterSpacing: '0.1em', textTransform: 'uppercase', marginTop: '0.3rem' }}>{label}</p>
                 </div>
               ))}
             </div>
@@ -141,86 +189,229 @@ export default function HistoryPage() {
         </div>
       </div>
 
-      {/* Temple Chronicle Cards */}
+      {/* Five story acts */}
       <div style={{ backgroundColor: '#FAF5EF', padding: '5rem 0' }}>
         <div className="container-heritage">
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.4rem, 2.5vw, 1.9rem)', color: 'hsl(var(--charcoal))', marginBottom: '0.5rem' }}>
-            Temple Chronicles
-          </h2>
-          <p style={{ fontSize: '0.88rem', color: '#888', marginBottom: '3rem' }}>
-            Select a temple to read its full archival record with timeline, architectural highlights, and prominent figures.
+          <span style={{ ...sectionLabel, display: 'block', marginBottom: '0.6rem' }}>The Chronicle</span>
+          <h2 style={{ ...headingStyle, marginBottom: '0.5rem' }}>Five Chapters, Twelve Temples</h2>
+          <p style={{ fontSize: '0.9rem', color: '#777', marginBottom: '4rem', maxWidth: '640px', lineHeight: 1.7 }}>
+            Each chapter follows the shrines that were founded, rebuilt, or rescued within it.
           </p>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
-            {HISTORY_CARDS.map((card, i) => {
-              const h = templeHistoryMap[card.slug];
-              if (!h) return null;
-              return (
-                <Link
-                  key={card.slug}
-                  to={`/temples/${card.slug}#history`}
-                  style={{ textDecoration: 'none' }}
-                >
-                  <div
-                    className="heritage-card"
-                    style={{ padding: '2rem 2.25rem', display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: '1.5rem 2rem', alignItems: 'center', transition: 'transform 0.2s, box-shadow 0.2s', cursor: 'pointer' }}
-                    onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 8px 32px rgba(0,0,0,0.1)'; }}
-                    onMouseLeave={(e) => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = ''; }}
-                  >
-                    {/* Number */}
-                    <div style={{ width: '48px', height: '48px', borderRadius: '8px', backgroundColor: 'rgba(184,134,11,0.08)', border: '1.5px solid rgba(184,134,11,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                      <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', color: '#B8860B', fontWeight: 700 }}>{i + 1}</span>
-                    </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '5rem' }}>
+            {STORY_ACTS.map((act, i) => (
+              <section key={act.id} className={`chronicle-act${i % 2 === 1 ? ' chronicle-act--reverse' : ''}`}>
+                <div className="chronicle-act__media" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                  <ChroniclePhoto photo={act.photo} />
+                  {act.secondaryPhoto && <ChroniclePhoto photo={act.secondaryPhoto} short />}
+                </div>
 
-                    {/* Content */}
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.4rem' }}>
-                        <h3 style={{ fontSize: '1rem', fontWeight: 700, color: 'hsl(var(--charcoal))' }}>{card.displayName}</h3>
-                        <span style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#B8860B', backgroundColor: 'rgba(184,134,11,0.1)', border: '1px solid rgba(184,134,11,0.25)', borderRadius: '4px', padding: '0.15rem 0.5rem' }}>
-                          {card.badge}
-                        </span>
-                      </div>
-                      <p style={{ fontSize: '0.88rem', color: '#666', lineHeight: 1.6, marginBottom: '0.75rem' }}>{card.tagline}</p>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-                        {h.historicalEvents.slice(0, 3).map((ev) => (
-                          <span key={ev.title} style={{ fontSize: '0.72rem', color: '#888', backgroundColor: '#F5F0E8', borderRadius: '3px', padding: '0.15rem 0.5rem' }}>
-                            {ev.title.length > 38 ? ev.title.slice(0, 38) + '…' : ev.title}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Arrow */}
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8860B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                      <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
-                    </svg>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '0.8rem' }}>
+                    <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', color: ERA_META[act.eraGroup].color, fontWeight: 700 }}>
+                      {act.actLabel}
+                    </span>
+                    <span style={{ width: '18px', height: '1px', backgroundColor: 'rgba(0,0,0,0.2)' }} />
+                    <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#B8860B', backgroundColor: 'rgba(184,134,11,0.1)', border: '1px solid rgba(184,134,11,0.25)', borderRadius: '4px', padding: '0.18rem 0.55rem' }}>
+                      {act.era}
+                    </span>
                   </div>
-                </Link>
-              );
-            })}
+
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.25rem, 2.2vw, 1.6rem)', color: 'hsl(var(--charcoal))', lineHeight: 1.25, marginBottom: '1.2rem' }}>
+                    {act.title}
+                  </h3>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '1.5rem' }}>
+                    {act.narrative.map((para, p) => (
+                      <p key={p} style={{ fontSize: '0.95rem', color: '#4A4A4A', lineHeight: 1.85 }}>{para}</p>
+                    ))}
+                  </div>
+
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+                    {act.templesLinked.map((slug) => <TempleChip key={slug} slug={slug} />)}
+                  </div>
+                </div>
+              </section>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Condensed Timeline */}
-      <div style={{ backgroundColor: 'hsl(var(--charcoal))', padding: '5rem 0' }}>
+      {/* Architectural evolution */}
+      <div style={{ backgroundColor: '#fff', padding: '5rem 0', borderTop: '1px solid rgba(184,134,11,0.15)' }}>
         <div className="container-heritage">
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.4rem, 2.5vw, 1.9rem)', color: 'hsl(var(--ivory))', marginBottom: '0.5rem' }}>
-            Chronological Timeline
-          </h2>
-          <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.45)', marginBottom: '3rem' }}>
-            Key moments in the Shahjahanabad Jain heritage, 1491–1947
+          <span style={{ ...sectionLabel, display: 'block', marginBottom: '0.6rem' }}>Architectural Evolution</span>
+          <h2 style={{ ...headingStyle, marginBottom: '0.5rem' }}>Before and After the Spire</h2>
+          <p style={{ fontSize: '0.9rem', color: '#777', marginBottom: '3rem', maxWidth: '660px', lineHeight: 1.7 }}>
+            The 1807 permission to raise a shikhara splits the Panchayat&rsquo;s temples into two
+            building traditions — both still standing, a few lanes apart.
           </p>
 
-          <div style={{ position: 'relative', paddingLeft: '2.5rem' }}>
-            <div style={{ position: 'absolute', left: '10px', top: 0, bottom: 0, width: '2px', background: 'linear-gradient(to bottom, hsl(var(--saffron)), rgba(255,127,36,0.1))' }} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-              {TIMELINE_EVENTS.map((ev, i) => (
-                <div key={i} style={{ position: 'relative', display: 'flex', gap: '1.5rem', alignItems: 'flex-start' }}>
-                  <div style={{ position: 'absolute', left: '-2.5rem', top: '4px', width: '12px', height: '12px', borderRadius: '50%', backgroundColor: i === 0 ? 'hsl(var(--saffron))' : 'hsl(var(--charcoal))', border: '2px solid hsl(var(--saffron))' }} />
-                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'hsl(var(--saffron))', whiteSpace: 'nowrap', minWidth: '76px', paddingTop: '2px' }}>{ev.year}</span>
-                  <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.75)', lineHeight: 1.55 }}>{ev.label}</p>
+          <div className="chronicle-folios">
+            {ARCHITECTURAL_EVOLUTION.map((folio) => (
+              <div key={folio.id} className="heritage-card" style={{ padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
+                    <span style={{ ...sectionLabel, fontSize: '0.66rem' }}>{folio.label}</span>
+                    <span style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#fff', backgroundColor: 'hsl(var(--charcoal))', borderRadius: '4px', padding: '0.15rem 0.5rem' }}>
+                      {folio.period}
+                    </span>
+                  </div>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: 'hsl(var(--charcoal))', marginBottom: '0.6rem' }}>
+                    {folio.title}
+                  </h3>
+                  <p style={{ fontSize: '0.88rem', color: '#666', lineHeight: 1.7 }}>{folio.summary}</p>
                 </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+                  {folio.photos.map((photo) => (
+                    <figure key={photo.src} style={{ margin: 0 }}>
+                      <img src={photo.src} alt={photo.alt} loading="lazy" className="chronicle-photo" style={{ aspectRatio: '4 / 3' }} />
+                      <figcaption style={{ fontSize: '0.7rem', color: '#8A7B5C', marginTop: '0.4rem', lineHeight: 1.4 }}>
+                        {photo.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+
+                <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                  {folio.callouts.map((callout) => (
+                    <li key={callout.title}>
+                      <p style={{ fontSize: '0.85rem', fontWeight: 700, color: 'hsl(var(--charcoal))', marginBottom: '0.25rem' }}>
+                        {callout.title}
+                      </p>
+                      <p style={{ fontSize: '0.84rem', color: '#666', lineHeight: 1.65, marginBottom: '0.4rem' }}>
+                        {callout.detail}
+                      </p>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+                        {callout.temples.map((slug) => <TempleChip key={slug} slug={slug} />)}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Sanctum craftsmanship */}
+      <div style={{ backgroundColor: '#FAF5EF', padding: '5rem 0' }}>
+        <div className="container-heritage">
+          <span style={{ ...sectionLabel, display: 'block', marginBottom: '0.6rem' }}>Sanctum Craftsmanship</span>
+          <h2 style={{ ...headingStyle, marginBottom: '0.5rem' }}>Four Crafts of the Panchayat Sanctums</h2>
+          <p style={{ fontSize: '0.9rem', color: '#777', marginBottom: '3rem', maxWidth: '640px', lineHeight: 1.7 }}>
+            Photographed inside the temples themselves.
+          </p>
+
+          <div className="chronicle-craft-grid">
+            {SANCTUM_CRAFTSMANSHIP.map((card) => (
+              <div key={card.id} className="heritage-card" style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: card.photos.length > 1 ? '1fr 1fr' : '1fr', gap: '0.75rem' }}>
+                  {card.photos.map((photo) => (
+                    <figure key={photo.src} style={{ margin: 0 }}>
+                      <img src={photo.src} alt={photo.alt} loading="lazy" className="chronicle-photo" style={{ aspectRatio: '4 / 3' }} />
+                      <figcaption style={{ fontSize: '0.7rem', color: '#8A7B5C', marginTop: '0.4rem' }}>{photo.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+                <div>
+                  <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.08rem', color: 'hsl(var(--charcoal))', marginBottom: '0.5rem' }}>
+                    {card.title}
+                  </h3>
+                  <p style={{ fontSize: '0.88rem', color: '#666', lineHeight: 1.7, marginBottom: '0.75rem' }}>{card.description}</p>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
+                    {card.temples.map((slug) => <TempleChip key={slug} slug={slug} />)}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Chronological timeline */}
+      <div style={{ backgroundColor: 'hsl(var(--charcoal))', padding: '5rem 0' }}>
+        <div className="container-heritage">
+          <span style={{ ...sectionLabel, color: 'hsl(var(--saffron))', display: 'block', marginBottom: '0.6rem' }}>
+            Chronological Timeline
+          </span>
+          <h2 style={{ ...headingStyle, color: 'hsl(var(--ivory))', marginBottom: '0.5rem' }}>
+            Sixteen Milestones, 1491 to the Present
+          </h2>
+          <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.45)', marginBottom: '3rem' }}>
+            Every milestone links to the temple it belongs to.
+          </p>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '3rem' }}>
+            {timelineByEra.map((band) => (
+              <div key={band.eraGroup}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.7rem', marginBottom: '1.75rem' }}>
+                  <span style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: ERA_META[band.eraGroup].color, flexShrink: 0 }} />
+                  <span style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>
+                    {ERA_META[band.eraGroup].label}
+                  </span>
+                </div>
+
+                <div style={{ position: 'relative', paddingLeft: '2.5rem' }}>
+                  <div style={{ position: 'absolute', left: '10px', top: 0, bottom: 0, width: '2px', backgroundColor: ERA_META[band.eraGroup].color, opacity: 0.45 }} />
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+                    {band.milestones.map((m) => (
+                      <div key={`${m.year}-${m.title}`} style={{ position: 'relative' }}>
+                        <div style={{ position: 'absolute', left: '-2.5rem', top: '5px', width: '12px', height: '12px', borderRadius: '50%', backgroundColor: 'hsl(var(--charcoal))', border: `2px solid ${ERA_META[band.eraGroup].color}` }} />
+                        <p style={{ fontSize: '0.76rem', fontWeight: 700, color: 'hsl(var(--saffron))', letterSpacing: '0.06em', marginBottom: '0.3rem' }}>
+                          {m.year}
+                        </p>
+                        <h3 style={{ fontSize: '1rem', color: 'hsl(var(--ivory))', marginBottom: '0.45rem' }}>{m.title}</h3>
+                        <p style={{ fontSize: '0.89rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.7, marginBottom: '0.5rem', maxWidth: '680px' }}>
+                          {m.description}
+                        </p>
+                        <Link
+                          to={`/temples/${m.templeSlug}#history`}
+                          style={{ fontSize: '0.78rem', fontWeight: 600, color: 'hsl(var(--saffron))', textDecoration: 'none' }}
+                        >
+                          {m.templeName} →
+                        </Link>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Temple map + index */}
+      <div style={{ backgroundColor: '#fff', padding: '5rem 0' }}>
+        <div className="container-heritage">
+          <span style={{ ...sectionLabel, display: 'block', marginBottom: '0.6rem' }}>The Twelve Temples</span>
+          <h2 style={{ ...headingStyle, marginBottom: '0.5rem' }}>Mapped Across Delhi</h2>
+          <p style={{ fontSize: '0.9rem', color: '#777', marginBottom: '2.5rem', maxWidth: '660px', lineHeight: 1.7 }}>
+            Pins are coloured by the chapter each temple belongs to. Select any temple to read its
+            full archival record.
+          </p>
+
+          <div className="chronicle-map-grid">
+            <ChronicleMap />
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              {TEMPLE_MAP_POINTS.map((t) => (
+                <Link
+                  key={t.slug}
+                  to={t.href}
+                  style={{ display: 'flex', gap: '0.7rem', alignItems: 'flex-start', padding: '0.7rem 0.85rem', borderRadius: '8px', border: '1px solid rgba(184,134,11,0.18)', textDecoration: 'none', backgroundColor: '#FAF5EF' }}
+                >
+                  <span style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: ERA_META[t.eraGroup].color, flexShrink: 0, marginTop: '0.35rem' }} />
+                  <span>
+                    <span style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'hsl(var(--charcoal))', lineHeight: 1.35 }}>
+                      {t.name}
+                    </span>
+                    <span style={{ display: 'block', fontSize: '0.74rem', color: '#8A7B5C', marginTop: '0.15rem', lineHeight: 1.45 }}>
+                      {t.address}
+                    </span>
+                  </span>
+                </Link>
               ))}
             </div>
           </div>

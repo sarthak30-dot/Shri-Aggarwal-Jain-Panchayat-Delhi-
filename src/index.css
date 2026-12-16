@@ -1608,3 +1608,86 @@ h1, h2, h3, h4, .font-display {
 /* Birds Hospital hero now uses literal Tailwind utility classes directly in
    BirdsHospitalPage.jsx (bg-gradient-to-r, lg:grid-cols-12, lg:col-span-7/5,
    etc.) instead of custom classes here — see that file for the markup. */
+
+/* ── History chronicle (/history) ──────────────────────────────────
+   The chronicle page lays out five story acts, a two-folio architectural
+   comparison, a craftsmanship grid, and a temple map. Inline styles cover
+   the rest of that page; these classes exist only because grid collapse
+   and pin shapes need media queries and pseudo-element-free sizing. */
+.chronicle-act {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.chronicle-act--reverse .chronicle-act__media {
+  order: 2;
+}
+
+.chronicle-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.16);
+}
+.chronicle-photo--short {
+  aspect-ratio: 16 / 7;
+}
+
+.chronicle-folios,
+.chronicle-craft-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.chronicle-map-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.chronicle-map {
+  width: 100%;
+  height: 480px;
+  border-radius: 10px;
+  background: #faf5ef;
+}
+
+.chronicle-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 2px solid #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+.chronicle-pin span {
+  transform: rotate(45deg);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+
+@media (max-width: 900px) {
+  .chronicle-act,
+  .chronicle-folios,
+  .chronicle-craft-grid,
+  .chronicle-map-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .chronicle-act--reverse .chronicle-act__media {
+    order: 0;
+  }
+  .chronicle-map {
+    height: 380px;
+  }
+}
