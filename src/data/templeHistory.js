@@ -64,6 +64,38 @@ export const templeHistoryMap = {
     ],
   },
 
+  'mori-gate-mandir': {
+    name: 'Shri Adinath Digambar Jain Mandir, Mori Gate',
+    sourceNote: "Compiled from the Prachin Shree Agarwal Digambar Jain Panchayat publication 'Jhalak Ek Nazar Mein' (archived at jainsamaj.org/MoriGate) and Jain temple directory listings",
+    alternateNames: ['Shri Digambar Jain Tirth, Ram Bazar, Mori Gate'],
+    locality: 'Ram Bazar, Mori Gate',
+    city: 'Delhi – 110006',
+    eraEstablished: 'Mughal era (mid-17th century, reign of Emperor Shah Jahan) — exact founding year not yet verified',
+    moolnayakDeity: 'Shri 1008 Bhagwan Adinath — seated white marble idol, 1st Tirthankara',
+    architecturalHighlights: [
+      'Gilded, hand-painted altar housing the seated marble Adinath Mulnayak beneath an ornate canopy',
+      'Flanked by two further white marble Tirthankara idols seated at either side',
+      'A row of brass Tirthankara figures, standing and seated, set before the marble altar',
+    ],
+    historicalEvents: [
+      {
+        title: "Within Shahjahanabad's Northern Wall",
+        period: 'Mid-17th century CE',
+        description:
+          "Mori Gate was one of Emperor Shah Jahan's original defensive gateways in the northern wall of Shahjahanabad. Situated just inside it, this temple served as the spiritual anchor for Jain trading households settled in Old Delhi's northern quarters near the Ridge, Tis Hazari, and Sabzi Mandi.",
+      },
+      {
+        title: "Documented in Jhalak Ek Nazar Mein",
+        period: 'Historical',
+        description:
+          "Officially recorded by the Prachin Shree Agarwal Digambar Jain Panchayat in its publication Jhalak Ek Nazar Mein as 'Shri Digambar Jain Tirth, Ram Bazar, Mori Gate,' and separately listed in Jain temple directories as 'Shri Adinath Digambar Jain Mandir.'",
+      },
+    ],
+    uniqueFeatures: [
+      "Archival Note: the temple's Mughal-era northern-gate context and Panchayat lineage are well established, but the exact founding year and patron inscription are pending on-site marble plaque verification.",
+    ],
+  },
+
   'naya-mandir': {
     name: 'Shri Digambar Jain Naya Mandir Ji',
     alternateNames: ['New Temple Dharampura', "Delhi's First Shikhara Temple"],

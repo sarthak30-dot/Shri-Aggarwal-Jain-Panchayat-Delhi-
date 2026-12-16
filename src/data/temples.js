@@ -2,18 +2,21 @@ import imgLalMandirJhanki     from '../assets/lal_mandir_interior_real_web.jpg';
 import imgChotaMandir         from '../assets/chota_mandir_real_web.jpg';
 import imgChotaMandirDarshan  from '../assets/chota_mandir_darshan_web.jpg';
 import imgBadaMandir          from '../assets/bada_mandir_real_web.jpg';
-import imgBadaMandirDarshan   from '../assets/bada_mandir_darshan_web.jpg';
-import imgNayaMandir_interior from '../assets/temple_naya_mandir_interior_web.jpg';
 import imgNayaMandirDarshan   from '../assets/naya_mandir_darshan_web.jpg';
+import imgMoriGateMandirDarshan   from '../assets/mori_gate_mandir_darshan_web.jpg';
 import imgPanchayatiMandir        from '../assets/panchayati_mandir_real_web.jpg';
-import imgPanchayatiMandirDarshan from '../assets/panchayati_mandir_darshan_web.jpg';
 import imgMeruMandir              from '../assets/meru_mandir_real_web.jpg';
-import imgMeruMandirDarshan       from '../assets/meru_mandir_darshan_web.jpg';
 import imgRajaBazaarMandir        from '../assets/raja_bazaar_mandir_real_web.jpg';
-import imgRajaBazaarMandirDarshan from '../assets/raja_bazaar_mandir_darshan_web.jpg';
 import imgDelhiGateMandirDarshan  from '../assets/delhi_gate_mandir_darshan_web.jpg';
 import imgPatparganjMandirGate    from '../assets/patparganj_mandir_gate_web.jpg';
 import imgSabziMandiBarafKhanaFacade from '../assets/sabzi_mandi_baraf_khana_facade_web.jpg';
+// Hero-image audit swaps (2026-12) — landscape gallery shots that don't crop
+// off the presiding idols the way the old portrait "_darshan_web" heroes did.
+import imgBadaMandirHero       from '../assets/gallery/bada-mandir/20260920_111831.jpg';
+import imgPanchayatiMandirHero from '../assets/gallery/panchayati-mandir/20260920_114814.jpg';
+import imgMeruMandirHero       from '../assets/gallery/meru-mandir/20260920_120513.jpg';
+import imgRajaBazaarMandirHero from '../assets/gallery/raja-bazaar-mandir/raja-10.jpg';
+import imgPatparganjMandirHero from '../assets/gallery/patparganj-mandir/01.jpg';
 
 const galleryOf = (globResult) =>
   Object.keys(globResult).sort().map((key) => globResult[key]);
@@ -22,6 +25,7 @@ const lalMandirGallery  = galleryOf(import.meta.glob('../assets/gallery/lal-mand
 const badaMandirGallery = galleryOf(import.meta.glob('../assets/gallery/bada-mandir/*.jpg', { eager: true, import: 'default' }));
 const chotaMandirGallery = galleryOf(import.meta.glob('../assets/gallery/chota-mandir/*.jpg', { eager: true, import: 'default' }));
 const nayaMandirGallery = galleryOf(import.meta.glob('../assets/gallery/naya-mandir/*.jpg', { eager: true, import: 'default' }));
+const moriGateMandirGallery = galleryOf(import.meta.glob('../assets/gallery/mori-gate-mandir/*.jpg', { eager: true, import: 'default' }));
 const panchayatiMandirGallery = galleryOf(import.meta.glob('../assets/gallery/panchayati-mandir/*.jpg', { eager: true, import: 'default' }));
 const meruMandirGallery = galleryOf(import.meta.glob('../assets/gallery/meru-mandir/*.jpg', { eager: true, import: 'default' }));
 const rajaBazaarMandirGallery = galleryOf(import.meta.glob('../assets/gallery/raja-bazaar-mandir/*.jpg', { eager: true, import: 'default' }));
@@ -116,15 +120,16 @@ export const temples = [
     slug: 'mori-gate-mandir',
     name: 'Shree Digambar Jain Mandir, Mori Gate',
     established: 'Mughal era',
-    location: 'Mori Gate, North Delhi',
+    location: 'Ram Bazar, Mori Gate, Delhi – 110006',
     lat: 28.664203, lng: 77.223739, // locality-level — OSM "Mori Gate" neighbourhood centroid (no street address available)
     tagline: 'Guardian at the northern threshold.',
-    desc: "Positioned near Mori Gate — one of Shahjahanabad's original defensive gates in the northern wall of the walled city — this temple served as the spiritual anchor for Jain families settled in the northern quarters. The gate itself, near the present-day ISBT Kashmere Gate area, was a vital artery of Mughal Delhi's commerce and defence.",
-    highlights: ['Near an original Shahjahanabad gate', 'Northern-quarter community temple', 'Mughal-era establishment'],
-    moolnayak: 'Lord Adinatha (1st Tirthankara)',
+    desc: "Situated just inside Mori Gate — one of Emperor Shah Jahan's original mid-17th-century northern defensive gateways of Shahjahanabad — this temple served as the spiritual anchor for Jain trading households settled in Old Delhi's northern quarters near the Ridge, Tis Hazari, and Sabzi Mandi. It is officially documented in the Prachin Shree Agarwal Digambar Jain Panchayat publication Jhalak Ek Nazar Mein as Shri Digambar Jain Tirth, Ram Bazar, Mori Gate, and listed in Jain temple directories as Shri Adinath Digambar Jain Mandir.",
+    highlights: ['Just inside an original Shahjahanabad gate (mid-17th c.)', "Recorded in the Panchayat's Jhalak Ek Nazar Mein as Shri Digambar Jain Tirth, Ram Bazar", 'Northern-quarter community temple for Jain trading households'],
+    moolnayak: 'Shri 1008 Bhagwan Adinath (1st Tirthankara) — seated white marble idol',
     featured: false,
-    image: imgNayaMandir_interior,
+    image: imgMoriGateMandirDarshan,
     imageStatus: 'verified',
+    images: moriGateMandirGallery,
     videos: [],
     visitorInfo: {
       darshanTimings: '6:00 AM – 12:15 PM',
@@ -175,7 +180,7 @@ export const temples = [
     featured: true,
     image: imgBadaMandir,
     imageStatus: 'verified',
-    detailHeroImage: imgBadaMandirDarshan,
+    detailHeroImage: imgBadaMandirHero,
     images: badaMandirGallery,
     videos: [],
     visitorInfo: {
@@ -230,7 +235,7 @@ export const temples = [
     featured: false,
     image: imgPanchayatiMandir,
     imageStatus: 'verified',
-    detailHeroImage: imgPanchayatiMandirDarshan,
+    detailHeroImage: imgPanchayatiMandirHero,
     images: panchayatiMandirGallery,
     videos: [],
     visitorInfo: {
@@ -258,7 +263,7 @@ export const temples = [
     featured: false,
     image: imgMeruMandir,
     imageStatus: 'verified',
-    detailHeroImage: imgMeruMandirDarshan,
+    detailHeroImage: imgMeruMandirHero,
     images: meruMandirGallery,
     videos: [],
     visitorInfo: {
@@ -282,10 +287,9 @@ export const temples = [
     highlights: ['17th-century Shahjahanabad commercial lane', 'Community worship for generations', 'Integrated into the walled city fabric'],
     moolnayak: 'Lord Mahavira (24th Tirthankara)',
     featured: false,
-    // Previously reused imgNayaMandir_interior (the Mori Gate Mandir photo,
-    // temple #2 above) — a duplicate, not an actual photo of this temple.
-    // Removed until an authentic photo is sourced; TempleImageFallback
-    // renders in its place.
+    // Previously reused the Naya Mandir interior photo — a duplicate, not an
+    // actual photo of this temple. Removed until an authentic photo is
+    // sourced; TempleImageFallback renders in its place.
     image: null,
     imageStatus: 'needs_photo',
     videos: [],
@@ -312,7 +316,7 @@ export const temples = [
     featured: false,
     image: imgRajaBazaarMandir,
     imageStatus: 'verified',
-    detailHeroImage: imgRajaBazaarMandirDarshan,
+    detailHeroImage: imgRajaBazaarMandirHero,
     images: rajaBazaarMandirGallery,
     videos: [],
     visitorInfo: {
@@ -343,6 +347,7 @@ export const temples = [
     featured: false,
     image: imgPatparganjMandirGate,
     imageStatus: 'verified',
+    detailHeroImage: imgPatparganjMandirHero,
     images: patparganjMandirGallery,
     videos: [],
     visitorInfo: {
