@@ -430,6 +430,113 @@ export const templeHistoryMap = {
     ],
   },
 
+  'sitaram-bazaar-mandir': {
+    name: 'Shree 1008 Neminath Digambar Jain Mandir, Sitaram Bazaar',
+    sourceNote: "Compiled from Lala Pannalal Jain Aggarwal's 'Jain Institutions in Delhi' (The Jain Mitra Mandal, 1947; Digital Library of India Catalog AC 3574)",
+    locality: '608, Kucha Pati Ram (Gali Inderwali), Sitaram Bazaar',
+    city: 'Delhi – 110006',
+    eraEstablished: '1892 CE',
+    moolnayakDeity: 'Shri 1008 Bhagwan Neminath (22nd Tirthankara)',
+    architecturalHighlights: [
+      "Set within Kucha Pati Ram (Gali Inderwali) — one of Shahjahanabad's best-preserved lanes of carved haveli balconies and merchant dwellings",
+    ],
+    historicalEvents: [
+      {
+        title: 'A Lane of Merchant Havelis',
+        period: '17th century onward',
+        description:
+          "Sitaram Bazaar and its side lane, Kucha Pati Ram, grew as a residential quarter of Shahjahanabad's traders and merchants, celebrated by Old Delhi heritage chroniclers as one of the best-preserved stretches of carved haveli architecture in the walled city.",
+      },
+      {
+        title: 'Verified Founding in the 1947 Archival Survey',
+        period: '1892 CE',
+        description:
+          "Lala Pannalal Jain Aggarwal's pre-Independence survey 'Jain Institutions in Delhi' (Delhi: The Jain Mitra Mandal, 1947, Catalog AC 3574) records under Kucha Pati Ram (Gali Inderwali): '(1) A Jain Temple established in 1892 (6). (2) Jain Prem Sabha (6). (3) Neminath Keertan Mandal (6).' This is the only one of the four remaining temples with a precisely dated founding year in the archival record.",
+      },
+      {
+        title: 'A Hub for Keertan and Fellowship',
+        period: 'Mid-20th century',
+        description:
+          "By the mid-20th century the shrine functioned not only as a daily place of worship but also as an active cultural hub for devotional music (keertan) and community fellowship, home to both the Jain Prem Sabha and the Neminath Keertan Mandal recorded alongside it.",
+      },
+    ],
+    uniqueFeatures: [
+      "The only one of the four remaining temples with a precisely dated, archivally verified founding year (1892 CE).",
+    ],
+  },
+
+  'raja-bazaar-mandir': {
+    name: 'Shree Agrawal Digambar Jain Mandir, Raja Bazaar',
+    sourceNote: "Compiled from Lala Pannalal Jain Aggarwal's 'Jain Institutions in Delhi' (1947) and Hindustan Times, 'A village that made way for CP' (2 June 2013)",
+    alternateNames: ['Aggarwal Jain Temple, Jaisinghpura'],
+    locality: 'Jain Mandir Marg, Raja Bazaar Road, Jaisinghpura',
+    city: 'Connaught Place, New Delhi – 110001',
+    eraEstablished: 'Early 19th century CE',
+    prominentFigures: [
+      'Lala Harsukh Rai (imperial treasurer to Mughal Emperor Akbar II; also built Naya Mandir, 1807)',
+    ],
+    moolnayakDeity: 'Shri 1008 Parshvanath Bhagwan — black stone idol beneath a seven-hooded serpent canopy and gilded arch',
+    architecturalHighlights: [
+      'Black stone Parshvanath Mulnayak under a gilded arch, with white marble side altars',
+      'A dedicated Padmavati Devi shrine',
+      'Checkered marble flooring beneath a painted dome ceiling',
+      'A traditional Manastambha in the temple courtyard',
+    ],
+    historicalEvents: [
+      {
+        title: 'Jaisinghpura — A Mughal-Era Settlement',
+        period: 'Mughal era',
+        description:
+          "The temple occupies the historic heart of Jaisinghpura / Raja Ka Bazar, a settlement along the old Qutb Road connecting Shahjahanabad to Qutb Minar, named after Maharaja Sawai Jai Singh II of Jaipur.",
+      },
+      {
+        title: "Built by Lala Harsukh Rai",
+        period: 'Early 19th century',
+        description:
+          "Lala Pannalal Jain Aggarwal's 1947 survey 'Jain Institutions in Delhi' (Section X — New Delhi, Raja Ka Bazar) explicitly records it as the 'Aggarwal Jain Temple built by Lala Harsukh [Rai],' connecting its patronage to the same early-19th-century imperial treasurer to Mughal Emperor Akbar II who built Naya Mandir in Dharampura in 1807 CE.",
+      },
+      {
+        title: 'Spared for the Construction of Connaught Place',
+        period: '1929–1933',
+        description:
+          "In the 1920s, British planners evacuated the three historic villages of Madhoganj, Jaisinghpura, and Raja Ka Bazar — relocating residents to Karol Bagh — to build Connaught Place. As documented by Hindustan Times (2 June 2013), only three historic landmarks were spared and left untouched within New Delhi's master plan: the ancient Hanuman Mandir, Jantar Mantar, and this Jain temple in Jaisinghpura.",
+      },
+    ],
+    uniqueFeatures: [
+      "One of only three historic structures (alongside Hanuman Mandir and Jantar Mantar) left standing when Connaught Place was carved out of three evacuated villages.",
+    ],
+  },
+
+  'delhi-gate-mandir': {
+    name: 'Prachin Shree Digambar Jain Mandir, Delhi Gate',
+    sourceNote: "Compiled from Lala Pannalal Jain Aggarwal's 'Jain Institutions in Delhi' (1947, Section XIII — Delhi Gate)",
+    locality: '281, Delhi Gate',
+    city: 'New Delhi – 110002',
+    eraEstablished: 'Mughal era (archivally recorded by 1947)',
+    moolnayakDeity: 'Bhagwan Mahavira (24th Tirthankara) — central dark stone idol, flanked by white marble Bhagwan Parshvanatha and Bhagwan Adinatha',
+    architecturalHighlights: [
+      'Three-altar sanctum: a central dark stone Mahavira flanked by white marble Parshvanatha and Adinatha',
+      'Painted Jain narrative murals throughout the sanctum',
+    ],
+    historicalEvents: [
+      {
+        title: "Shahjahanabad's Southern Threshold",
+        period: '1648 CE',
+        description:
+          "Delhi Gate, built by Emperor Shah Jahan in 1648 CE, was the southern threshold of Shahjahanabad, leading toward Feroz Shah Kotla and the older medieval settlements of Delhi. Positioned at 281, Delhi Gate, this temple is among the walled city's earliest surviving Digambar Jain shrines.",
+      },
+      {
+        title: "'A Jain Temple of Moghul Times'",
+        period: 'Archivally recorded by 1947',
+        description:
+          "Lala Pannalal Jain Aggarwal's 'Jain Institutions in Delhi' (1947, Section XIII — Delhi Gate) explicitly attests to its antiquity as '(1) A Jain Temple of Moghul times (5),' placing it right beside the historic Daryaganj and Faiz Bazar Jain institutional corridor — which included the All India Digambar Jain Parishad and The Veer weekly, founded in 1923.",
+      },
+    ],
+    uniqueFeatures: [
+      "Among the walled city's earliest surviving Digambar Jain shrines, standing at Shahjahanabad's southern gate since the Mughal era.",
+    ],
+  },
+
 };
 
 // Convenience lookup — returns null if no history exists for a given temple slug

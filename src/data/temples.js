@@ -280,13 +280,13 @@ export const temples = [
   {
     slug: 'sitaram-bazaar-mandir',
     name: 'Shree Digambar Jain Mandir, Sitaram Bazaar',
-    established: 'Historical',
-    location: 'Sitaram Bazaar, Old Delhi',
+    established: '1892 CE',
+    location: '608, Kucha Pati Ram (Gali Inderwali), Sitaram Bazaar, Delhi – 110006',
     lat: 28.646232, lng: 77.230442, // OSM-geocoded — "Sitaram Bazar Road" centreline
     tagline: 'A sanctuary in the spice quarter.',
-    desc: "Sitaram Bazaar — a lane of Shahjahanabad dating to the 17th century, inhabited historically by merchants and traders — holds this Digambar Jain mandir that has served the local Jain community for generations. Tucked within the historic fabric of the walled city, it reflects how the Jain community was woven into every commercial quarter of Old Delhi.",
-    highlights: ['17th-century Shahjahanabad commercial lane', 'Community worship for generations', 'Integrated into the walled city fabric'],
-    moolnayak: 'Lord Mahavira (24th Tirthankara)',
+    desc: "Located at 608, Kucha Pati Ram (Gali Inderwali) off Sitaram Bazaar — one of Shahjahanabad's best-preserved lanes of carved havelis and merchant dwellings — this temple is dedicated to Shri 1008 Bhagwan Neminath. Its 1892 founding is verified in Lala Pannalal Jain Aggarwal's pre-Independence survey 'Jain Institutions in Delhi' (1947), and by the mid-20th century the shrine also served as a community hub for devotional keertan and fellowship under the Panchayat.",
+    highlights: ["Founding year verified in the 1947 'Jain Institutions in Delhi' archival survey", 'Dedicated to Shri 1008 Bhagwan Neminath, the 22nd Tirthankara', "On one of Shahjahanabad's best-preserved carved-haveli lanes"],
+    moolnayak: 'Shri 1008 Bhagwan Neminath (22nd Tirthankara)',
     featured: false,
     // Previously reused the Naya Mandir interior photo — a duplicate, not an
     // actual photo of this temple. Removed until an authentic photo is
@@ -307,13 +307,13 @@ export const temples = [
   {
     slug: 'raja-bazaar-mandir',
     name: 'Shree Agrawal Digambar Jain Mandir, Raja Bazaar',
-    established: 'Historical',
-    location: 'Raja Bazaar Road, Jaysinghpura, New Delhi — 110001',
+    established: 'Early 19th century CE',
+    location: 'Jain Mandir Marg, Raja Bazaar Road, Jaisinghpura, Connaught Place, New Delhi – 110001',
     lat: 28.632126, lng: 77.213793, // OSM-geocoded — "Jain Mandir Marg," literally the lane named after this temple
     tagline: 'Where Old Delhi meets New Delhi in faith.',
-    desc: "Located near Shivaji Stadium and Connaught Place, this Agrawal Digambar Jain Mandir sits in Jaysinghpura — historically named after Raja Jai Singh II of Jaipur, who was granted land here by the Mughals. The temple marks the extension of the Agrawal Jain community beyond the walled city into the newer quarters of Delhi.",
-    highlights: ['Near Shivaji Stadium, Connaught Place', 'Jain Mandir Marg — lane named after this temple', 'Community extension beyond Shahjahanabad'],
-    moolnayak: 'Lord Parshvanatha (23rd Tirthankara)',
+    desc: "Standing opposite Shivaji Stadium near Connaught Place, this temple occupies the historic heart of Jaisinghpura / Raja Ka Bazar, a Mughal-era settlement along the old Qutb Road. Lala Pannalal Jain Aggarwal's 1947 survey 'Jain Institutions in Delhi' records it as the 'Aggarwal Jain Temple built by Lala Harsukh Rai,' the early-19th-century imperial treasurer who also built Naya Mandir in 1807. When British planners cleared Jaisinghpura and Raja Ka Bazar in the 1920s to build Connaught Place, this temple was one of only three historic landmarks spared and left untouched in the new master plan.",
+    highlights: ['Built by Lala Harsukh Rai, the treasurer behind Naya Mandir (1807)', 'One of only 3 landmarks spared when Connaught Place was built (1929–33)', 'Black stone Parshvanath Mulnayak beneath a seven-hooded serpent canopy'],
+    moolnayak: 'Shri 1008 Parshvanath Bhagwan — black stone idol beneath a seven-hooded serpent canopy',
     featured: false,
     image: imgRajaBazaarMandir,
     imageStatus: 'verified',
@@ -394,13 +394,13 @@ export const temples = [
   {
     slug: 'delhi-gate-mandir',
     name: 'Shree Digambar Jain Mandir, Delhi Gate',
-    established: 'Historical',
-    location: '281, Delhi Gate, Old Delhi',
+    established: 'Mughal era',
+    location: '281, Delhi Gate, New Delhi – 110002',
     lat: 28.639221, lng: 77.240810, // OSM-geocoded — "Delhi Gate" (the historic gate itself)
     tagline: 'First temple through the ancient gate.',
-    desc: "Positioned at Delhi Gate — one of the original fourteen gates of Shahjahanabad, built by Shah Jahan in 1648 — this temple has stood at the southern threshold of the walled city for centuries. Every pilgrim and trader who entered through Delhi Gate passed it. It marks the Jain community's presence at the very boundary of the imperial city.",
-    highlights: ["At one of Shahjahanabad's 14 original gates (1648)", 'Southern threshold sentinel of the walled city', 'Centuries of arrivals and departures witnessed'],
-    moolnayak: 'Lord Mahavira (24th Tirthankara)',
+    desc: "Positioned at 281, Delhi Gate — the southern threshold of Shahjahanabad, built by Shah Jahan in 1648 CE — this temple is among the walled city's earliest surviving Digambar Jain shrines. Lala Pannalal Jain Aggarwal's 1947 survey 'Jain Institutions in Delhi' attests to its antiquity as 'a Jain Temple of Moghul times,' placing it beside the historic Daryaganj and Faiz Bazar Jain institutional corridor. Its three-altar sanctum houses a central dark stone Bhagwan Mahavira flanked by white marble idols of Bhagwan Parshvanatha and Bhagwan Adinatha, beneath painted Jain narrative murals.",
+    highlights: ["Documented as 'a Jain Temple of Moghul times' in the 1947 archival survey", 'Southern threshold sentinel of Shahjahanabad, built 1648 CE', 'Three-altar sanctum: Mahavira flanked by Parshvanatha and Adinatha'],
+    moolnayak: 'Bhagwan Mahavira (24th Tirthankara) — flanked by Bhagwan Parshvanatha and Bhagwan Adinatha',
     featured: false,
     image: imgDelhiGateMandirDarshan,
     imageStatus: 'verified',
