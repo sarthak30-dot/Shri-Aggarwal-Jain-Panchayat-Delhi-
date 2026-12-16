@@ -2,7 +2,6 @@ import imgLalMandirJhanki     from '../assets/lal_mandir_interior_real_web.jpg';
 import imgChotaMandir         from '../assets/chota_mandir_real_web.jpg';
 import imgChotaMandirDarshan  from '../assets/chota_mandir_darshan_web.jpg';
 import imgBadaMandir          from '../assets/bada_mandir_real_web.jpg';
-import imgNayaMandirDarshan   from '../assets/naya_mandir_darshan_web.jpg';
 import imgMoriGateMandirDarshan   from '../assets/mori_gate_mandir_darshan_web.jpg';
 import imgPanchayatiMandir        from '../assets/panchayati_mandir_real_web.jpg';
 import imgMeruMandir              from '../assets/meru_mandir_real_web.jpg';
@@ -17,6 +16,8 @@ import imgPanchayatiMandirHero from '../assets/gallery/panchayati-mandir/2026092
 import imgMeruMandirHero       from '../assets/gallery/meru-mandir/20260920_120513.jpg';
 import imgRajaBazaarMandirHero from '../assets/gallery/raja-bazaar-mandir/raja-10.jpg';
 import imgPatparganjMandirHero from '../assets/gallery/patparganj-mandir/01.jpg';
+// Requested swap — the Manastambha pillar shot from Naya Mandir's own gallery.
+import imgNayaMandirHero       from '../assets/gallery/naya-mandir/20260920_113642.jpg';
 
 const galleryOf = (globResult) =>
   Object.keys(globResult).sort().map((key) => globResult[key]);
@@ -207,7 +208,7 @@ export const temples = [
     featured: true,
     image: '/temple-photos/naya-mandir-exterior.jpg',
     imageStatus: 'verified',
-    detailHeroImage: imgNayaMandirDarshan,
+    detailHeroImage: imgNayaMandirHero,
     detailHeroPosition: 'center center',
     images: nayaMandirGallery,
     videos: [],
