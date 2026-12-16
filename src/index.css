@@ -1749,18 +1749,71 @@ h1, h2, h3, h4, .font-display {
   border-radius: 8px;
 }
 
-/* Timeline + map */
-.chronicle-map-grid {
+/* Heritage map (HeritageMapSection) */
+.heritage-map__pills,
+.spine__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2rem;
+}
+.heritage-map__grid {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
   gap: 2rem;
   align-items: start;
 }
-.chronicle-map {
+.heritage-map {
   width: 100%;
-  height: 480px;
+  height: 460px;
   border-radius: 10px;
   background: #faf5ef;
+  overflow: hidden;
+}
+/* Sepia applies to the basemap tiles only — markers sit in Leaflet's
+   separate marker pane, so era pin colours stay vivid against it. */
+.heritage-map .leaflet-tile-pane {
+  filter: sepia(0.55) saturate(1.15) contrast(0.95) brightness(1.02);
+}
+.heritage-map__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+.heritage-map__list-item {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(184, 134, 11, 0.18);
+  background-color: #faf5ef;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.heritage-map__list-item:hover {
+  border-color: rgba(184, 134, 11, 0.45);
+  background-color: #f3e9d7;
+}
+
+/* Leaflet popups render outside React, via raw HTML — style the link here
+   so it never falls back to the browser's default blue/underline. */
+.leaflet-popup-content a.chronicle-popup-link {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #B8860B;
+  text-decoration: none;
+}
+.leaflet-popup-content a.chronicle-popup-link:hover {
+  text-decoration: underline;
 }
 .chronicle-pin {
   display: flex;
@@ -1781,6 +1834,67 @@ h1, h2, h3, h4, .font-display {
   line-height: 1;
 }
 
+/* Chronological spine (ChronologicalSpine) — a centred vertical gradient
+   rail with milestone cards alternating left/right of it on desktop. */
+.spine {
+  position: relative;
+}
+.spine__line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #B8860B 0%, #F98015 100%);
+  border-radius: 2px;
+}
+.spine__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 3rem 1fr;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+.spine__side {
+  display: flex;
+  min-width: 0;
+}
+.spine__side--left { justify-content: flex-end; }
+.spine__side--right { justify-content: flex-start; }
+.spine__dot-col {
+  display: flex;
+  justify-content: center;
+  padding-top: 0.3rem;
+}
+.spine__dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: hsl(var(--charcoal));
+  border: 3px solid;
+  box-shadow: 0 0 0 4px hsl(var(--charcoal));
+}
+.spine__mobile-card { display: none; }
+
+.spine-card {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid;
+  border-radius: 10px;
+  padding: 1.1rem 1.3rem;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
+}
+.spine-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+.spine-card--left { margin-right: 1.25rem; }
+.spine-card--right { margin-left: 1.25rem; }
+
 @media (max-width: 1024px) {
   .storyline__grid { grid-template-columns: 1fr; gap: 2rem; }
   .storyline__frame-col { display: none; }
@@ -1791,12 +1905,22 @@ h1, h2, h3, h4, .font-display {
   .history-hero__grid,
   .architecture__grid,
   .craft__feature,
-  .chronicle-map-grid {
+  .heritage-map__grid {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
   .architecture__strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .chronicle-map { height: 380px; }
+  .heritage-map { height: 380px; }
+  .heritage-map__list { max-height: 320px; }
+
+  /* Spine collapses to a single left-aligned rail; the desktop left/right
+     cards are hidden and each row's dedicated mobile card takes over. */
+  .spine__line { left: 0.95rem; transform: none; }
+  .spine__row { grid-template-columns: 2rem 1fr; margin-bottom: 1.75rem; }
+  .spine__side { display: none; }
+  .spine__dot-col { justify-content: flex-start; padding-top: 0.2rem; }
+  .spine__mobile-card { display: block; }
+  .spine-card--mobile { max-width: none; }
 }
 
 @media (max-width: 560px) {

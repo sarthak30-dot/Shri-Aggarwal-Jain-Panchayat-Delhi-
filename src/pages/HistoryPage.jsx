@@ -3,8 +3,8 @@ import HistoryHero from '../components/history/HistoryHero';
 import StorylineSection from '../components/history/StorylineSection';
 import ArchitectureComparison from '../components/history/ArchitectureComparison';
 import CraftsmanshipSection from '../components/history/CraftsmanshipSection';
-import ChronicleTimeline from '../components/history/ChronicleTimeline';
-import ChronicleMapSection from '../components/history/ChronicleMapSection';
+import ChronologicalSpine from '../components/history/ChronologicalSpine';
+import HeritageMapSection from '../components/history/HeritageMapSection';
 
 // The site Header and Footer are rendered globally around the routes; the top
 // padding here clears the fixed Header.
@@ -15,10 +15,17 @@ export default function HistoryPage() {
       <StorylineSection />
       <ArchitectureComparison />
       <CraftsmanshipSection />
-      <ChronicleTimeline />
-      <ChronicleMapSection />
+      <ChronologicalSpine />
+      <HeritageMapSection />
 
-      <div style={{ backgroundColor: 'hsl(var(--cream))', padding: '4rem 0', textAlign: 'center', borderTop: '1px solid rgba(184,134,11,0.15)' }}>
+      <div
+        style={{
+          backgroundColor: 'hsl(var(--cream))',
+          padding: '4rem 0',
+          textAlign: 'center',
+          borderTop: '1px solid rgba(184,134,11,0.15)',
+        }}
+      >
         <div className="container-heritage">
           <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: 'hsl(var(--charcoal))', marginBottom: '0.75rem' }}>
             Visit All 12 Temples
