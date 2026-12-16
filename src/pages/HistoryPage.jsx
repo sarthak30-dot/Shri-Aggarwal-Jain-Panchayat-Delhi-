@@ -12,11 +12,32 @@ const HISTORY_CARDS = [
     accent: '#C0392B',
   },
   {
+    slug: 'mori-gate-mandir',
+    displayName: 'Shri Adinath Digambar Jain Mandir, Mori Gate',
+    tagline: "Guardian at the northern gate, recorded in the Panchayat's own archive.",
+    badge: 'Mughal Era',
+    accent: '#34495E',
+  },
+  {
+    slug: 'delhi-gate-mandir',
+    displayName: 'Prachin Shree Digambar Jain Mandir, Delhi Gate',
+    tagline: "First temple through the southern gate — documented as 'a Jain Temple of Moghul times.'",
+    badge: 'Mughal Era',
+    accent: '#5C4B8A',
+  },
+  {
     slug: 'naya-mandir',
     displayName: 'Shri Digambar Jain Naya Mandir Ji',
     tagline: "Delhi's first temple with a formal Shikhara — pietra-dura inlay rivalling the Taj Mahal.",
     badge: '1807 CE',
     accent: '#1A6B3A',
+  },
+  {
+    slug: 'raja-bazaar-mandir',
+    displayName: 'Shree Agrawal Digambar Jain Mandir, Raja Bazaar',
+    tagline: 'Spared when three villages gave way to Connaught Place.',
+    badge: 'Early 19th C.',
+    accent: '#4B6F44',
   },
   {
     slug: 'kucha-seth-bada-mandir',
@@ -26,11 +47,25 @@ const HISTORY_CARDS = [
     accent: '#7B5B2E',
   },
   {
+    slug: 'meru-jain-mandir',
+    displayName: 'Shri Digambar Jain Meru Mandir',
+    tagline: 'Named for the cosmic mountain — Nandishvara Dvipa painted on its ceiling.',
+    badge: '1845 CE',
+    accent: '#B8860B',
+  },
+  {
     slug: 'kucha-seth-chhota-mandir',
     displayName: 'Shri Digambar Jain Chhota Mandir Ji',
     tagline: 'Built from a devotee\'s dream — Indraj sold his shop to rescue an idol, 1846 CE.',
     badge: '1846 CE',
     accent: '#2C5F8A',
+  },
+  {
+    slug: 'sitaram-bazaar-mandir',
+    displayName: 'Shree 1008 Neminath Digambar Jain Mandir, Sitaram Bazaar',
+    tagline: 'The only archivally dated founding year among the four newly researched temples — verified 1892.',
+    badge: '1892 CE',
+    accent: '#9C4A3C',
   },
   {
     slug: 'panchayati-mandir',
@@ -57,13 +92,17 @@ const HISTORY_CARDS = [
 
 const TIMELINE_EVENTS = [
   { year: '1491 CE', label: 'Central idols of Lal Mandir consecrated (VS 1548)' },
+  { year: '1648 CE', label: 'Delhi Gate built by Shah Jahan — a temple soon rises beside it' },
   { year: '1656 CE', label: 'Lashkari Mandir founded by soldier Ramchand' },
   { year: '1658 CE', label: "Aurangzeb's drum-miracle — imperial protection granted" },
   { year: '1807 CE', label: 'Naya Mandir erected — Delhi\'s first Shikhara temple' },
   { year: '1828 CE', label: "Ishwari Prasad's vow — Bada Mandir construction begins" },
   { year: '1834 CE', label: 'Bada Mandir consecrated after six years of labour' },
   { year: '1840 CE', label: "Indraj's dream — Chhota Mandir construction begins" },
+  { year: '1845 CE', label: 'Meru Mandir built by Lala Mehar Chand Jain' },
   { year: '1878 CE', label: 'Lal Mandir grand reconstruction by Lala Parasdas (₹8 lakh)' },
+  { year: '1892 CE', label: 'Sitaram Bazaar temple established — archivally verified date' },
+  { year: '1929–33', label: 'Raja Bazaar temple spared during the construction of Connaught Place' },
   { year: '1947 CE', label: 'Multan Tirthankara icons evacuated, consecrated in Delhi' },
 ];
 
@@ -88,7 +127,7 @@ export default function HistoryPage() {
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.5rem' }}>
               {[
-                { n: '7', label: 'Documented Temples' },
+                { n: '12', label: 'Documented Temples' },
                 { n: '370+', label: 'Years of History' },
                 { n: '1491 CE', label: 'Earliest Record' },
               ].map(({ n, label }) => (
