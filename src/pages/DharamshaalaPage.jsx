@@ -257,7 +257,7 @@ export default function DharamshaalaPage() {
               type="button"
               onClick={() => setGuidelinesOpen((v) => !v)}
               aria-expanded={guidelinesOpen}
-              className="flex w-full items-center justify-between px-5 py-4 text-left"
+              className="flex w-full items-center justify-between bg-transparent px-5 py-4 text-left"
             >
               <span className="text-[0.95rem] font-bold text-zinc-900 dark:text-zinc-50">Yatri Stay Guidelines</span>
               <ChevronDownIcon
