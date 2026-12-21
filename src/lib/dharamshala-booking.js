@@ -97,11 +97,25 @@ export function validateBookingPayload(payload) {
     }
   }
 
+  const MAX_ROOMS = 15;
+  if (isRoomRequest && !isIntInRange(data.rooms, 1, MAX_ROOMS)) {
+    errors.rooms = `Enter between 1 and ${MAX_ROOMS} rooms.`;
+  }
+
   if (!isIntInRange(data.adults, 1, MAX_YATRIS)) {
     errors.adults = `Enter between 1 and ${MAX_YATRIS} adults.`;
   }
   if (!isIntInRange(data.children, 0, MAX_YATRIS)) {
     errors.children = `Enter between 0 and ${MAX_YATRIS} children.`;
+  }
+
+  // City and notes are both optional context for the Panchayat Office, not
+  // gating fields — only capped so a pasted essay can't blow out storage.
+  if (data.city && String(data.city).trim().length > 60) {
+    errors.city = 'Keep the city name under 60 characters.';
+  }
+  if (data.notes && String(data.notes).trim().length > 500) {
+    errors.notes = 'Keep special notes under 500 characters.';
   }
 
   const fullName = typeof data.fullName === 'string' ? data.fullName.trim() : '';
@@ -160,15 +174,20 @@ export function formatRequestSummary(payload, property, referenceId) {
       : `Dates: ${payload.checkIn} to ${payload.checkOut}`,
   ];
   if (payload.roomType) lines.push(`Room type: ${payload.roomType}`);
+  if (payload.rooms) lines.push(`Rooms requested: ${payload.rooms}`);
   lines.push(
     `Yatris: ${payload.adults} adult(s)${payload.children ? `, ${payload.children} child(ren)` : ''}`,
     `Primary guest: ${payload.fullName}`,
     `Mobile: ${payload.mobile}`,
   );
   if (payload.email) lines.push(`Email: ${payload.email}`);
+  if (payload.city) lines.push(`Travelling from: ${payload.city}`);
   lines.push(
     `Govt. ID at check-in: ${payload.govtIdType}`,
     `Bhojanshala: ${payload.mealPreference}`,
+  );
+  if (payload.notes) lines.push(`Special notes: ${payload.notes}`);
+  lines.push(
     '',
     'Maryada accepted by the guest. Confirmation subject to Panchayat Office availability.',
   );
