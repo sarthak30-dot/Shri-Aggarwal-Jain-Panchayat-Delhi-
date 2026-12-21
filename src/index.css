@@ -1,4 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap');
+/* Plus Jakarta Sans — scoped to the redesigned /dharamshala page only (see
+   .dh2-page below) rather than replacing the site-wide Cinzel/Outfit pair. */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* Preflight is off (see tailwind.config.js) — these three only contribute
    Tailwind's utility classes, layered on top of the hand-authored base
@@ -1927,4 +1930,37 @@ h1, h2, h3, h4, .font-display {
   .history-hero__stats { grid-template-columns: 1fr; }
   .architecture__strip { grid-template-columns: 1fr; }
   .craft__feature-media { flex-direction: column; }
+}
+
+/* ── Dharamshala redesign (/dharamshala) ───────────────────────────
+   Plus Jakarta Sans, scoped to this page only via .dh2-page so the rest
+   of the site keeps Cinzel/Outfit. Property cards, filter pills, and the
+   accordion are plain Tailwind in the component; what's here is what
+   Tailwind utilities alone can't express. */
+.dh2-page, .dh2-page input, .dh2-page select, .dh2-page textarea, .dh2-page button {
+  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+}
+
+.dh2-card-img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dh2-card:hover .dh2-card-img {
+  transform: scale(1.04);
+}
+
+.dh2-scrim {
+  background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%);
+}
+
+/* Booking drawer slide-in (DharamshalaBookingDrawer.jsx uses
+   animate-[bkd-slide-in_...] — Tailwind only emits the animation
+   shorthand for an arbitrary value; the keyframes still have to be
+   hand-defined). */
+@keyframes bkd-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dh2-card-img { transition: none; }
 }

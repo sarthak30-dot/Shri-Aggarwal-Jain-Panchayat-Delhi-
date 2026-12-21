@@ -36,11 +36,25 @@
  * @property {string} tagline
  * @property {string} desc
  * @property {string[]} facilities
+ * @property {string[]} amenities Short chip-friendly tags for the redesigned
+ *   card grid — a subset/rephrasing of `facilities`, written to fit a pill.
+ * @property {string|null} image A `public/`-folder path (plain string, never
+ *   a bundler import — see the file-level note above) to a verified photo of
+ *   this exact property, or null to render DharamshalaImageFallback. Null
+ *   for any property we could not positively identify from a real photo —
+ *   "Jain Bhavan" and "Udaseen Ashram" are both generic names shared by
+ *   unrelated buildings/trusts across Delhi and Rajasthan, so a web search
+ *   result can't be trusted to show *this* Panchayat's actual building.
+ * @property {string} mapUrl A Google Maps search URL built from the
+ *   property's own name/locality — not a fabricated precise pin, since we
+ *   don't have Panchayat-verified coordinates for any of these four.
  */
 
 // Shared across every property — the Maryada of a Jain dharamshala doesn't
 // vary between houses, so it's written once rather than repeated four times.
-const COMMON_HOUSE_RULES = [
+// Exported so the page's "Yatri Stay Guidelines" accordion can reuse this
+// verbatim instead of duplicating it — one Maryada text, not two to drift apart.
+export const COMMON_HOUSE_RULES = [
   'Pure vegetarian premises — no meat, fish, or eggs anywhere on site',
   'No alcohol, tobacco, or intoxicants',
   'Valid Government photo ID mandatory for every adult at check-in',
@@ -51,6 +65,10 @@ const COMMON_HOUSE_RULES = [
 // sahyog rashi (contribution) is deliberately never published — it is set and
 // confirmed by the Panchayat Office at the time of booking.
 const SAHYOG_NOTE = 'Sahyog rashi confirmed by Panchayat Office at the time of booking';
+
+// A text-query Maps search, not a precise pin — honest given we don't have
+// Panchayat-verified coordinates for any of these four properties.
+const mapSearchUrl = (query) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
 /** @type {DharamshalaProperty[]} */
 export const dharamshalaPlaces = [
@@ -82,6 +100,10 @@ export const dharamshalaPlaces = [
     tagline: 'Community home in the heart of the capital.',
     desc: 'A Jain community hall and rest house located in the heart of Old Delhi. Jain Bhavan serves as a gathering point for pilgrims, community meetings, and religious events organised by the Shri Digambar Jain Panchayat. Accommodation is available for visiting Jain devotees at nominal cost.',
     facilities: ['Pilgrim accommodation', 'Community hall', 'Prayer space', 'Jain kitchen (satvik meals)'],
+    amenities: ['AC & Non-AC rooms', 'Satvik kitchen', 'Community hall', 'Central Old Delhi'],
+    // No verified photo of this specific building — see the typedef note above.
+    image: null,
+    mapUrl: mapSearchUrl('Jain Bhavan, Chandni Chowk, Old Delhi'),
   },
   {
     id: 'jain-bhavan-mahaveerji',
@@ -106,6 +128,11 @@ export const dharamshalaPlaces = [
     tagline: "A pilgrim's home near the sacred shrine.",
     desc: 'Located near the revered Shri Mahaveerji temple complex in Rajasthan — one of the most important Digambara Jain pilgrimage destinations — this Jain Bhavan provides comfortable and affordable accommodation for pilgrims travelling from Delhi for darshan.',
     facilities: ['Pilgrim rooms', 'Dharamshala-style lodging', 'Proximity to main temple', 'Paryushana special arrangements'],
+    amenities: ['Non-AC & dormitory', 'Near Mahaveerji temple', 'Paryushana capacity'],
+    // No verified photo — "Jain Bhavan" / "Mahaveerji" turns up a dozen
+    // similarly named, differently run dharamshalas in this pilgrimage town.
+    image: null,
+    mapUrl: mapSearchUrl('Shri Mahaveerji temple, Rajasthan'),
   },
   {
     id: 'udaseen-ashram',
@@ -132,6 +159,11 @@ export const dharamshalaPlaces = [
     tagline: 'Detachment, discipline, and devotion.',
     desc: 'The Udaseen Ashram is connected to the Udaseen monastic tradition — a sect known for its emphasis on complete renunciation and detachment from worldly affairs. The ashram provides a place of spiritual retreat, meditation, and religious discourse. It is open to devotees seeking guidance in the path of liberation.',
     facilities: ['Meditation space', 'Religious discourse', 'Monastic guidance', 'Spiritual retreat'],
+    amenities: ['Peaceful premises', 'Visit by inquiry', 'Temple proximity'],
+    // No verified photo — "Udaseen Ashram" is a generic name for an entire
+    // separate (non-Jain) monastic tradition with unrelated ashrams across Delhi.
+    image: null,
+    mapUrl: mapSearchUrl('Udaseen Ashram, Old Delhi'),
   },
   {
     id: 'naya-mandir-dharamshala',
@@ -160,6 +192,11 @@ export const dharamshalaPlaces = [
     tagline: 'Rest, reflect, and return to practice.',
     desc: "Part of the Naya Mandir complex — Delhi's first shikhara temple — the Dharamshala offers accommodation directly within the temple premises. Pilgrims visiting for major festivals such as Paryushana, Mahavir Jayanti, or Diwali can stay on-site, waking to the morning bells and the scent of incense from the sanctum.",
     facilities: ['Temple-side accommodation', 'Festival season capacity', 'Satvik dining arrangements', 'Access to library and prayer hall'],
+    amenities: ['Heritage complex', 'Temple access', 'Satvik dining', 'Near Chandni Chowk Metro'],
+    // The real gateway of the Naya Mandir complex this dharamshala sits
+    // inside — already verified and in use elsewhere on this site.
+    image: '/temple-photos/naya-mandir-exterior.jpg',
+    mapUrl: mapSearchUrl('Naya Mandir, Dharampura, Chandni Chowk, Delhi 110006'),
   },
 ];
 

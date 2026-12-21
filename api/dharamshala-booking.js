@@ -35,13 +35,16 @@ async function notifyPanchayatOffice({ referenceId, payload, property, summary }
     checkIn: payload.checkIn,
     checkOut: payload.checkOut ?? null,
     roomType: payload.roomType ?? null,
+    rooms: payload.rooms ?? null,
     adults: payload.adults,
     children: payload.children,
     fullName: payload.fullName,
     mobile: payload.mobile,
     email: payload.email || null,
+    city: payload.city || null,
     govtIdType: payload.govtIdType,
     mealPreference: payload.mealPreference,
+    notes: payload.notes || null,
   };
 
   // TODO(Panchayat): set RESEND_API_KEY + PANCHAYAT_NOTIFY_EMAIL to email the
