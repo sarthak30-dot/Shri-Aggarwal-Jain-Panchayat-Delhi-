@@ -21,7 +21,6 @@ import {
   CalendarIcon,
   LandmarkIcon,
   CheckCircleIcon,
-  ArrowRightIcon,
 } from '../components/icons';
 
 const FILTERS = [
@@ -165,9 +164,9 @@ function PropertyCard({ place, onBook }) {
             href={place.mapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1 rounded-lg border border-zinc-300 px-3 py-2 text-[0.82rem] font-semibold text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            className="flex items-center rounded-lg border border-zinc-300 px-3 py-2 text-[0.82rem] font-semibold text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
-            Directions <ArrowRightIcon size={13} />
+            Directions
           </a>
         </div>
       </div>
