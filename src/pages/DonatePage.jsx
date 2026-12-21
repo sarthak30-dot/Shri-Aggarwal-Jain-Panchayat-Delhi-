@@ -4,6 +4,7 @@ import { templeCount } from '../lib/chatbotKnowledge';
 import { UPI_DONATION_ACCOUNTS, findDonationAccountBySeva } from '../lib/donationAccounts';
 import { panchayatConfig } from '../lib/panchayat-config';
 import DonationUpiCard from '../components/donate/DonationUpiCard';
+import causesBanner from '../assets/donate/where-your-donation-goes.webp';
 
 const causes = [
   { icon: '🏛️', title: 'Temple Restoration', desc: `Fund the preservation of Mughal-era stonework, frescoes, and sculptures in the ${templeCount} heritage temples.` },
@@ -38,20 +39,31 @@ export default function DonatePage() {
         </div>
       </div>
 
-      {/* Causes */}
+      {/* Causes — the illustrated banner carries its own heading and all four
+          captions as artwork. Its text is baked into the image, so below the
+          breakpoint where that text stops being legible the original cards
+          render instead; the banner's alt text covers screen readers. */}
       <section style={{ padding: '5rem 0', backgroundColor: '#FAF5EF' }}>
         <div className="container-heritage">
-          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-            <h2 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.25rem)', color: 'hsl(var(--charcoal))' }}>Where Your Donation Goes</h2>
-          </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.75rem' }}>
-            {causes.map((c) => (
-              <div key={c.title} className="heritage-card" style={{ padding: '2.25rem 2rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-                <div style={{ fontSize: '2rem' }}>{c.icon}</div>
-                <h3 style={{ fontSize: '1.1rem', color: 'hsl(var(--charcoal))' }}>{c.title}</h3>
-                <p style={{ fontSize: '0.875rem', color: '#555', lineHeight: 1.65 }}>{c.desc}</p>
-              </div>
-            ))}
+          <img
+            src={causesBanner}
+            alt="Where your donation goes — Shri Digambar Jain Panchayat, Old Delhi. Temple Restoration: preserving Mughal-era stonework, frescoes and 12 heritage temples. Birds Hospital: free medicines, surgeries, ambulances and 24/7 avian care. Schools & Pathshala: free Jain education, scripture, language and values. Dharamshala Upkeep: pilgrim rest houses for devotees travelling for darshan."
+            className="donate-causes-banner"
+          />
+
+          <div className="donate-causes-cards">
+            <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+              <h2 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.25rem)', color: 'hsl(var(--charcoal))' }}>Where Your Donation Goes</h2>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1.75rem' }}>
+              {causes.map((c) => (
+                <div key={c.title} className="heritage-card" style={{ padding: '2.25rem 2rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                  <div style={{ fontSize: '2rem' }}>{c.icon}</div>
+                  <h3 style={{ fontSize: '1.1rem', color: 'hsl(var(--charcoal))' }}>{c.title}</h3>
+                  <p style={{ fontSize: '0.875rem', color: '#555', lineHeight: 1.65 }}>{c.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
