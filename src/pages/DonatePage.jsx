@@ -1,5 +1,9 @@
-import React from 'react';
+import { useMemo } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { templeCount } from '../lib/chatbotKnowledge';
+import { UPI_DONATION_ACCOUNTS, findDonationAccountBySeva } from '../lib/donationAccounts';
+import { panchayatConfig } from '../lib/panchayat-config';
+import DonationUpiCard from '../components/donate/DonationUpiCard';
 
 const causes = [
   { icon: '🏛️', title: 'Temple Restoration', desc: `Fund the preservation of Mughal-era stonework, frescoes, and sculptures in the ${templeCount} heritage temples.` },
@@ -9,6 +13,12 @@ const causes = [
 ];
 
 export default function DonatePage() {
+  const [searchParams] = useSearchParams();
+  const highlightedId = useMemo(
+    () => findDonationAccountBySeva(searchParams.get('seva'))?.id ?? null,
+    [searchParams]
+  );
+
   return (
     <div style={{ paddingTop: '90px', minHeight: '100vh' }}>
 
@@ -46,25 +56,50 @@ export default function DonatePage() {
         </div>
       </section>
 
-      {/* Donation details placeholder */}
+      {/* Official UPI donation cards */}
       <section style={{ padding: '4rem 0 7rem', backgroundColor: '#fff' }}>
         <div className="container-heritage">
-          <div style={{ maxWidth: '540px', margin: '0 auto', textAlign: 'center' }}>
-            <div style={{ padding: '3rem', backgroundColor: 'rgba(184,134,11,0.05)', border: '1px solid rgba(184,134,11,0.2)', borderRadius: '12px', display: 'flex', flexDirection: 'column', gap: '1.25rem', alignItems: 'center' }}>
-              <div style={{ fontSize: '3rem' }}>🙏</div>
-              <h3 style={{ fontSize: '1.4rem', color: 'hsl(var(--charcoal))' }}>Bank & UPI Details Coming Soon</h3>
-              <p style={{ fontSize: '0.9rem', color: '#666', lineHeight: 1.65 }}>
-                Official bank account and UPI donation details will be added shortly. To make a donation now, please contact the Panchayat office directly.
+          <div style={{ textAlign: 'center', marginBottom: '3rem' }}>
+            <h2 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.25rem)', color: 'hsl(var(--charcoal))', marginBottom: '0.6rem' }}>
+              Donate Directly via UPI
+            </h2>
+            <p style={{ fontSize: '0.9rem', color: '#777', maxWidth: '520px', margin: '0 auto' }}>
+              Scan with any UPI app, or tap the ID to copy it. Both accounts are verified RBL Bank UPI merchants.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              gap: '2rem',
+              maxWidth: '820px',
+              margin: '0 auto',
+            }}
+          >
+            {UPI_DONATION_ACCOUNTS.map((account) => (
+              <DonationUpiCard key={account.id} account={account} highlighted={account.id === highlightedId} />
+            ))}
+          </div>
+
+          <div style={{ maxWidth: '540px', margin: '3rem auto 0', textAlign: 'center' }}>
+            <p style={{ fontSize: '0.85rem', color: '#777', lineHeight: 1.65, marginBottom: '1.5rem' }}>
+              Prefer a bank transfer, or donating toward schools, pathshala, or dharamshala upkeep? Contact the
+              Panchayat Office directly.
+            </p>
+            <div style={{ padding: '1.25rem 1.75rem', backgroundColor: 'hsl(var(--charcoal))', borderRadius: '8px' }}>
+              <p style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', marginBottom: '0.4rem' }}>
+                Contact Panchayat Office
               </p>
-              <div style={{ padding: '1.25rem 1.75rem', backgroundColor: 'hsl(var(--charcoal))', borderRadius: '8px', width: '100%' }}>
-                <p style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', marginBottom: '0.4rem' }}>
-                  Contact Panchayat Office
+              <p style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.7)' }}>
+                Shri Digambar Jain Panchayat<br />
+                2513-15, Dharampura, Chandni Chowk, Delhi 110006
+              </p>
+              {panchayatConfig.officePhone && (
+                <p style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.7)', marginTop: '0.4rem' }}>
+                  {panchayatConfig.officePhone}
                 </p>
-                <p style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.7)' }}>
-                  Shri Digambar Jain Panchayat<br />
-                  Old Delhi — 110 006
-                </p>
-              </div>
+              )}
             </div>
           </div>
         </div>
