@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B — श्वेत · Shwet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#9A2D24;
+  --maroon:#5E1A17;
+  --ivory:#FFFCF7;
+  --sand:#EADBC4;
+  --sand-soft:#F5EEE2;
+  --ink:#241A14;
+  --brown:#3A241B;
+  --muted:#7A6555;
+  --display:'Tiro Devanagari Hindi',Georgia,serif;
+  --text:'Mukta',system-ui,sans-serif;
+  --gut:clamp(1.25rem,5vw,3rem);
+  --ease:cubic-bezier(.2,.7,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--text);font-size:18px;line-height:1.75;color:var(--brown);
+  background:var(--ivory);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+.wrap{width:100%;max-width:1100px;margin-inline:auto;padding-inline:var(--gut)}
+.narrow{max-width:46rem;margin-inline:auto}
+.deva{font-family:var(--display)}
+h1,h2,h3{font-family:var(--display);font-weight:400;color:var(--ink);line-height:1.22}
+h1{font-size:clamp(2.6rem,6.5vw,5rem);line-height:1.1}
+h2{font-size:clamp(2rem,4vw,3.2rem)}
+h3{font-size:1.35rem}
+.label{font-size:.72rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--red)}
+.lede{font-size:1.15rem;color:var(--muted);line-height:1.8}
+a{color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;
+  padding:.9rem 2rem;font-size:1rem;font-weight:600;text-decoration:none;
+  border:1px solid var(--red);color:var(--red);background:transparent;border-radius:0;
+  transition:background .3s var(--ease),color .3s var(--ease)}
+.btn:hover{background:var(--red);color:#fff}
+.btn--fill{background:var(--red);color:#fff}
+.btn--fill:hover{background:var(--maroon);border-color:var(--maroon)}
+.btn:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+
+/* masthead — barely there */
+header{position:sticky;top:0;z-index:30;background:rgba(255,252,247,.94);
+  backdrop-filter:blur(8px);border-bottom:1px solid rgba(36,26,20,.08)}
+header .wrap{display:flex;align-items:center;gap:2rem;min-height:88px}
+.brand{text-decoration:none;display:block}
+.brand b{font-family:var(--display);font-weight:400;font-size:1.2rem;color:var(--ink);display:block;line-height:1.3}
+.brand span{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+nav{margin-left:auto;display:flex;gap:.3rem;align-items:center}
+nav a{padding:.75rem .9rem;min-height:48px;display:inline-flex;align-items:center;
+  font-size:.95rem;color:var(--brown);text-decoration:none}
+nav a:hover,nav a[aria-current]{color:var(--red)}
+.burger{display:none;margin-left:auto;width:48px;height:48px;border:1px solid rgba(36,26,20,.18);
+  background:none;cursor:pointer;color:var(--ink);align-items:center;justify-content:center}
+
+/* hero — centred, enormous air */
+.hero{text-align:center;padding-block:clamp(4rem,12vw,9rem)}
+.hero .label{display:block;margin-bottom:1.8rem}
+.hero h1{margin-bottom:1.4rem}
+.hero .lede{max-width:40rem;margin:0 auto 2.6rem}
+.hero__cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.hero__mark{width:52px;height:52px;margin:0 auto 2rem}
+
+/* inset framed photo — like a mounted print */
+.plate{padding-block:clamp(2rem,5vw,3rem)}
+.plate figure{background:var(--sand-soft);padding:clamp(1rem,3vw,2.2rem)}
+.plate img{width:100%;height:clamp(300px,46vw,560px);object-fit:cover}
+.plate figcaption{text-align:center;font-size:.85rem;color:var(--muted);padding-top:1rem;letter-spacing:.04em}
+
+section{padding-block:clamp(3.5rem,9vw,7rem)}
+.sec-head{text-align:center;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.sec-head .label{display:block;margin-bottom:1rem}
+.sec-head h2{margin-bottom:1rem}
+.sec-head .lede{max-width:38rem;margin-inline:auto}
+
+/* darshan — a single, very large statement */
+.darshan{background:var(--sand-soft);text-align:center}
+.darshan__time{font-family:var(--text);font-weight:600;font-size:clamp(2.2rem,6vw,3.8rem);
+  color:var(--maroon);line-height:1.2;font-variant-numeric:tabular-nums;margin-block:.6rem 1rem}
+.darshan__sub{font-size:1.05rem;color:var(--muted)}
+
+/* temple list — minimal rules */
+.tlist{border-top:1px solid rgba(36,26,20,.12);max-width:52rem;margin-inline:auto}
+.trow{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;flex-wrap:wrap;
+  padding-block:1.4rem;border-bottom:1px solid rgba(36,26,20,.12);text-decoration:none;color:inherit}
+.trow:hover .tn{color:var(--red)}
+.tn{font-family:var(--display);font-size:1.3rem;color:var(--ink);transition:color .25s}
+.tm{font-size:.9rem;color:var(--muted)}
+.tt{font-weight:600;color:var(--maroon);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* quiet service rows */
+.srow{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center;
+  padding-block:clamp(2rem,4vw,3.5rem);border-bottom:1px solid rgba(36,26,20,.1)}
+.srow:nth-child(even) .srow__m{order:-1}
+.srow img{width:100%;height:clamp(240px,30vw,340px);object-fit:cover}
+.srow h3{margin-bottom:.6rem;color:var(--maroon)}
+
+footer{background:var(--sand-soft);border-top:1px solid rgba(36,26,20,.1);
+  padding-block:clamp(3rem,6vw,4.5rem) 2rem;text-align:center}
+footer h4{font-family:var(--display);font-weight:400;font-size:1.3rem;color:var(--ink);margin-bottom:.6rem;line-height:1.4}
+footer .foot__reg{font-size:.92rem;color:var(--muted);margin-bottom:2rem;line-height:1.7}
+.fnav{display:flex;gap:.4rem 2rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.fnav a{min-height:44px;display:inline-flex;align-items:center;font-size:.95rem;color:var(--brown);text-decoration:none}
+.fnav a:hover{color:var(--red)}
+.fbot{padding-top:1.5rem;border-top:1px solid rgba(36,26,20,.1);font-size:.84rem;color:var(--muted)}
+
+@media (max-width:860px){
+  nav{display:none}.burger{display:inline-flex}
+  .srow{grid-template-columns:1fr}
+  .srow:nth-child(even) .srow__m{order:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#">
+      <b class="deva">श्री दिगम्बर जैन लाल मंदिर</b>
+      <span>Chandni Chowk · Delhi-06</span>
+    </a>
+    <nav>
+      <a href="#" aria-current="page">मुख्य पृष्ठ</a>
+      <a href="#">मंदिर</a>
+      <a href="#">इतिहास</a>
+      <a href="#">पक्षी चिकित्सालय</a>
+      <a href="#">धर्मशाला</a>
+      <a class="btn" style="min-height:44px;padding:.5rem 1.2rem;margin-left:.8rem" href="#">दान</a>
+    </nav>
+    <button class="burger" aria-label="मेनू"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <svg class="hero__mark" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="23" fill="none" stroke="#9A2D24" stroke-width=".8" opacity=".5"/>
+      <path d="M24 9 L37 21 L32 39 L16 39 L11 21 Z" fill="none" stroke="#9A2D24" stroke-width="1.2"/>
+    </svg>
+    <span class="label">स्थापित १६५६ · Established 1656</span>
+    <h1 class="deva">दिल्ली का सबसे<br>प्राचीन जैन मंदिर</h1>
+    <p class="lede">लाल किले के सामने खड़ी लाल पत्थर की तीन शिखरें — ३७० वर्षों से अविचल।</p>
+    <div class="hero__cta">
+      <a class="btn btn--fill" href="#">दर्शन का समय</a>
+      <a class="btn" href="#">सभी १२ मंदिर</a>
+    </div>
+  </div>
+</section>
+
+<div class="plate">
+  <div class="wrap">
+    <figure>
+      <img src="img/hero-lal-mandir.webp" width="1440" height="1017" alt="लाल मंदिर की तीन शिखरें">
+      <figcaption>श्री दिगम्बर जैन लाल मंदिर, चाँदनी चौक</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section class="darshan">
+  <div class="wrap">
+    <span class="label">आज के दर्शन · Darshan today</span>
+    <p class="darshan__time">6:00 AM – 9:30 PM</p>
+    <p class="darshan__sub">चाँदनी चौक मेट्रो से ५ मिनट पैदल · 5 minute walk from Chandni Chowk Metro</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow" style="text-align:center">
+    <span class="label" style="display:block;margin-bottom:1rem">पंचायत · The Panchayat</span>
+    <h2 class="deva" style="margin-bottom:1.5rem">साढ़े तीन सौ वर्षों की सेवा</h2>
+    <p class="lede">प्राचीन श्री अग्रवाल दिगम्बर जैन पंचायत (रजि.), धर्मपुरा, दिल्ली-06 — पुरानी दिल्ली की जैन धरोहर की संरक्षक संस्था। बारह मंदिर, धर्मशालाएँ, विद्यालय और विश्वप्रसिद्ध जैन पक्षी चिकित्सालय इसी पंचायत की देखरेख में हैं।</p>
+    <p class="deva" style="font-size:1.5rem;color:var(--red);margin-block:2.2rem">“अहिंसा परमो धर्मः”</p>
+    <a class="btn" href="#">पंचायत का इतिहास</a>
+  </div>
+</section>
+
+<section style="background:var(--sand-soft)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="label">बारह मंदिर</span>
+      <h2 class="deva">शाहजहाँनाबाद की जैन धरोहर</h2>
+    </div>
+    <div class="tlist">
+      <a class="trow" href="#"><span><span class="tn deva">श्री दिगम्बर जैन लाल मंदिर</span><br><span class="tm">Chandni Chowk · 1656 CE</span></span><span class="tt">6:00 AM – 9:30 PM</span></a>
+      <a class="trow" href="#"><span><span class="tn deva">श्री दिगम्बर जैन बड़ा मंदिर</span><br><span class="tm">Kucha Seth · 1828–1834 CE</span></span><span class="tt">6:00 AM – 12:00 PM</span></a>
+      <a class="trow" href="#"><span><span class="tn deva">श्री दिगम्बर जैन नया मंदिर</span><br><span class="tm">Dharampura · 1807 CE</span></span><span class="tt">6:00 AM – 12:00 PM</span></a>
+      <a class="trow" href="#"><span><span class="tn deva">श्री अग्रवाल दिगम्बर जैन पंचायती मंदिर</span><br><span class="tm">Dharampura · Mughal era</span></span><span class="tt">Morning &amp; Evening</span></a>
+      <a class="trow" href="#"><span><span class="tn deva">श्री दिगम्बर जैन मेरु मंदिर</span><br><span class="tm">Old Delhi · 1845 CE</span></span><span class="tt">5:00 AM – 12:00 PM</span></a>
+    </div>
+    <p style="text-align:center;margin-top:2.5rem"><a class="btn" href="#">सभी १२ मंदिर देखें</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="srow">
+      <div><span class="label">स्थापित १९२९</span><h3 class="deva" style="margin-top:.6rem">जैन पक्षी चिकित्सालय</h3>
+        <p>विश्व का एकमात्र समर्पित पक्षी चिकित्सालय — २४ घंटे खुला, हर वर्ष सोलह हज़ार पक्षियों का निःशुल्क उपचार।</p>
+        <p style="margin-top:1.2rem"><a class="btn" href="#">पूरी कहानी</a></p></div>
+      <figure class="srow__m"><img src="img/birds.jpg" alt="जैन पक्षी चिकित्सालय" loading="lazy"></figure>
+    </div>
+    <div class="srow">
+      <div><span class="label">साहित्य साधन</span><h3 class="deva" style="margin-top:.6rem">पुस्तकालय</h3>
+        <p>दुर्लभ जैन पांडुलिपियों और शास्त्रों का संग्रह — शोधार्थियों और साधकों के लिए खुला।</p>
+        <p style="margin-top:1.2rem"><a class="btn" href="#">पुस्तकालय देखें</a></p></div>
+      <figure class="srow__m"><img src="img/library.jpg" alt="साहित्य साधन पुस्तकालय" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h4 class="deva">प्राचीन श्री अग्रवाल दिगम्बर जैन पंचायत (रजि.)</h4>
+    <p class="foot__reg">धर्मपुरा, दिल्ली-06 · श्री दिगम्बर जैन लाल मंदिर, चाँदनी चौक, दिल्ली-06</p>
+    <div class="fnav">
+      <a href="#">मंदिर</a><a href="#">इतिहास</a><a href="#">पक्षी चिकित्सालय</a>
+      <a href="#">धर्मशाला</a><a href="#">पुस्तकालय</a><a href="#">विद्यालय</a><a href="#">दान</a>
+    </div>
+    <p class="fbot">© 2026 प्राचीन श्री अग्रवाल दिगम्बर जैन पंचायत (रजि.) · <span class="deva" style="color:var(--red)">जय जिनेन्द्र</span></p>
+  </div>
+</footer>
+
+</body>
+</html>
