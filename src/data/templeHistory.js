@@ -42,7 +42,7 @@ export const templeHistoryMap = {
         title: 'Historic Consecration of the Central Idols (1491 CE)',
         period: '1491 CE (VS 1548)',
         description:
-          'The three sacred statues at the central altar were originally consecrated in 1491 CE (Vikram Samvat 1548) — predating the temple walls by 165 years. This date was independently corroborated by British historian Gordon Sanderson.',
+          'The three sacred statues at the central altar were originally consecrated in 1491 CE (Vikram Samvat 1548), predating the temple walls by 165 years. This date was independently corroborated by British historian Gordon Sanderson.',
       },
       {
         title: 'Grand Reconstruction by Lala Parasdas (1878 CE)',
@@ -58,8 +58,8 @@ export const templeHistoryMap = {
       },
     ],
     uniqueFeatures: [
-      "Houses Delhi's renowned Charity Birds Hospital (Pakshi Aspatal) — free veterinary surgery, treatment, and sanctuary for injured birds",
-      'Welcomed Acharya Shantisagar Ji Maharaj during his historic arrival in North India — a revered centre for monk gatherings and Chaturmas',
+      "Houses Delhi's renowned Charity Birds Hospital (Pakshi Aspatal): free veterinary surgery, treatment, and sanctuary for injured birds",
+      'Welcomed Acharya Shantisagar Ji Maharaj during his historic arrival in North India, a revered centre for monk gatherings and Chaturmas',
       'Manuscript source: Pages 1 & 3 of the Shahjahanabad archival record',
     ],
   },
@@ -103,16 +103,16 @@ export const templeHistoryMap = {
     city: 'Delhi-6',
     eraEstablished: '1807 CE',
     prominentFigures: [
-      'Lala Harsukh Rai Ji (Royal Treasurer — builder of 53 Jain temples)',
+      'Lala Harsukh Rai Ji (Royal Treasurer, builder of 53 Jain temples)',
       'Pandit Daulatram Ji (Author of Chhahdhala)',
     ],
     moolnayakDeity: 'Shri 1008 Adinath Bhagwan — White Marble in Samavasarana Pavilion',
     architecturalHighlights: [
-      'Exquisite floral and avian pietra-dura semi-precious stone inlay — individual micro-feather textures sculpted directly into stone, comparable to the Taj Mahal',
-      'Central 48-fluted Shikhara inscribed with Acharya Manatunga\'s Bhaktamar Stotra verses in pure gold ink — Delhi\'s first formal temple spire under Mughal rule',
+      'Exquisite floral and avian pietra-dura semi-precious stone inlay: individual micro-feather textures sculpted directly into stone, comparable to the Taj Mahal',
+      'Central 48-fluted Shikhara inscribed with Acharya Manatunga\'s Bhaktamar Stotra verses in pure gold ink: Delhi\'s first formal temple spire under Mughal rule',
       'Vault ceiling murals rendered in natural organic vegetable pigments and plant-juice extracts',
       'Outer doorways framed in solid silver engraved with the Namokar Mantra and the 24 Tirthankaras',
-      'No electric lighting in the sanctum — all rituals conducted solely under natural daylight (Shuddha Terapanth tradition)',
+      'No electric lighting in the sanctum: all rituals conducted solely under natural daylight (Shuddha Terapanth tradition)',
     ],
     historicalEvents: [
       {
@@ -125,12 +125,12 @@ export const templeHistoryMap = {
         title: "Delhi's First Raised Spire (Shikhara)",
         period: '1807 CE',
         description:
-          "Following Lal Mandir — which bore no exterior spire during Mughal rule — Naya Mandir became the first Jain shrine in Delhi built with a formal raised Shikhara, earning the name 'Naya Mandir' (New Temple).",
+          "Following Lal Mandir, which bore no exterior spire during Mughal rule, Naya Mandir became the first Jain shrine in Delhi built with a formal raised Shikhara, earning the name 'Naya Mandir' (New Temple).",
       },
       {
         title: 'Samadhi Marana of Pandit Daulatram Ji',
         description:
-          'The revered philosopher, scholar, and poet who authored Chhahdhala attained his final ascetic demise (Samadhi Marana) at this sanctum — one of the most distinguished spiritual events in Old Delhi Jain history.',
+          'The revered philosopher, scholar, and poet who authored Chhahdhala attained his final ascetic demise (Samadhi Marana) at this sanctum, one of the most distinguished spiritual events in Old Delhi Jain history.',
       },
       {
         title: 'Hastinapur Idol Relocation',
@@ -138,10 +138,10 @@ export const templeHistoryMap = {
           'The prominent idol of Shri 1008 Shantinath Bhagwan currently venerated at the great pilgrimage centre of Hastinapur was originally relocated from Naya Mandir.',
       },
       {
-        title: 'Bicentennial Vidhan Milestone (December 2024)',
+        title: '200th Monthly Vidhan (December 2024)',
         period: 'December 2024',
         description:
-          'The temple community completed its 200th consecutive monthly Vidhan ritual — a testament to unbroken liturgical continuity spanning two centuries.',
+          'The temple community completed its 200th consecutive monthly Vidhan ritual.',
       },
     ],
     uniqueFeatures: [
@@ -167,7 +167,7 @@ export const templeHistoryMap = {
     ],
     moolnayakDeity: 'Shri 1008 Adinath Bhagwan — Rare Kasauti (Touchstone) Stone',
     architecturalHighlights: [
-      "Moolnayak sculpted from pure Kasauti (touchstone) — one of only three such icons in all of India; the mineral is exceptionally hard and requires extraordinary skill to carve",
+      "Moolnayak sculpted from pure Kasauti (touchstone), one of only three such icons in all of India; the mineral is exceptionally hard and requires extraordinary skill to carve",
       'Vault ceilings decorated with gold-embossed murals depicting the Panch Kalyanaks and biographies of celebrated Digambar ascetics',
       '270 consecrated idols across five extensive altars — collections exceeding many stand-alone temples',
     ],
@@ -187,12 +187,12 @@ export const templeHistoryMap = {
         title: 'Construction & Consecration (1828–1834 CE)',
         period: '1828–1834 CE',
         description:
-          "Foundation work began in 1828 in Kucha Seth — the historic cul-de-sac of jewellers in Dariba Kalan, populated by wealthy Jain merchant families since the reign of Shah Jahan. After six years of labour, the temple was consecrated in 1834 as 'Bada Mandir.'",
+          "Foundation work began in 1828 in Kucha Seth, the historic cul-de-sac of jewellers in Dariba Kalan, populated by wealthy Jain merchant families since the reign of Shah Jahan. After six years of labour, the temple was consecrated in 1834 as 'Bada Mandir.'",
       },
     ],
     uniqueFeatures: [
       '2,000-year-old Parshvanatha statue with Panchbalyati figures; a 700-year-old Tirthankara statue',
-      "Standing (Khadgasana) Bhagwan Shreyansanatha idol — recovered from an ancient orchard well before consecration",
+      "Standing (Khadgasana) Bhagwan Shreyansanatha idol, recovered from an ancient orchard well before consecration",
       'Historic intellectual seat (Gaddi) for scholastic philosophical debate and textual analysis across North India',
       'Manuscript source: Pages 4 & 5 of the Shahjahanabad archival record',
     ],
@@ -207,41 +207,41 @@ export const templeHistoryMap = {
     prominentFigures: [
       'Indraj (jeweller\'s employee & devotee)',
       'Lala Ishwari Prasad (co-patron)',
-      'Gordon Sanderson (British historian — documented the rescue)',
+      'Gordon Sanderson (British historian, documented the rescue)',
     ],
     moolnayakDeity: 'Shri 1008 Chandraprabhu Bhagwan — 8th Tirthankara',
     architecturalHighlights: [
-      'Erected directly opposite Bada Mandir on residential land donated by Indraj — built without prior planning, inspired entirely by devotion',
+      'Erected directly opposite Bada Mandir on residential land donated by Indraj, built without prior planning, inspired entirely by devotion',
       'Six altars: the miraculous Chandraprabhu idol, five altars of ancient stone and metallic figures, and a shrine to Goddess Padmavati',
-      'Classic Shahjahanabad haveli style — an unassuming street face typical of Old Delhi homes conceals an interior of polished white marble, arched niches, and intricate carving, built inward-facing to keep the sanctum quiet and sheltered from the bazaar outside',
+      'Classic Shahjahanabad haveli style: an unassuming street face typical of Old Delhi homes conceals an interior of polished white marble, arched niches, and intricate carving, built inward-facing to keep the sanctum quiet and sheltered from the bazaar outside',
     ],
     historicalEvents: [
       {
         title: 'Twin Shrines of Kucha Seth',
         period: 'c. 1824–1840 CE',
         description:
-          "Kucha Seth — 'the lane of the wealthy merchants' — was home to affluent Agrawal Digambar Jain financiers, court jewellers, and sarrafs (money changers) who worked the Dariba Kalan jewellery market. Shri Digambar Jain Bada Mandir rose first, around 1824, as the neighbourhood's larger congregational complex. Chhota Mandir followed in 1840, in the twilight decades of the Mughal Empire under Bahadur Shah Zafar, built as a smaller, more intimate sanctuary for the immediate neighbourhood's daily puja and abhisheka — a quieter counterpart just across the lane from its larger neighbour.",
+          "Kucha Seth, 'the lane of the wealthy merchants', was home to affluent Agrawal Digambar Jain financiers, court jewellers, and sarrafs (money changers) who worked the Dariba Kalan jewellery market. Shri Digambar Jain Bada Mandir rose first, around 1824, as the neighbourhood's larger congregational complex. Chhota Mandir followed in 1840, in the twilight decades of the Mughal Empire under Bahadur Shah Zafar, built as a smaller, more intimate sanctuary for the immediate neighbourhood's daily puja and abhisheka, a quieter counterpart just across the lane from its larger neighbour.",
       },
       {
         title: 'The Dream of Indraj & The Afghan Merchant',
         period: '~1840 CE',
         description:
-          "An Afghan merchant arrived in Dariba Kalan attempting to sell a confiscated ancient Jain idol. Negotiations failed for two days. That night, Bhagwan Chandraprabhu appeared in Indraj's dream — bound in ropes, imploring rescue. The next morning, Indraj liquidated his savings, mortgaged his family ornaments, and sold the lease rights to his jeweller's shop to raise 500 rupees. He purchased the statue and presented it — along with his own home as the building site — to the Jain community.",
+          "An Afghan merchant arrived in Dariba Kalan attempting to sell a confiscated ancient Jain idol. Negotiations failed for two days. That night, Bhagwan Chandraprabhu appeared in Indraj's dream (bound in ropes, imploring rescue. The next morning, Indraj liquidated his savings, mortgaged his family ornaments, and sold the lease rights to his jeweller's shop to raise 500 rupees. He purchased the statue and presented it) along with his own home as the building site, to the Jain community.",
       },
       {
         title: 'British Historical Documentation',
         description:
-          "This act of devotion was recorded by British architectural historian Gordon Sanderson in his official government documentation — making it one of the few Old Delhi temple origin stories with independent colonial-era corroboration.",
+          "This act of devotion was recorded by British architectural historian Gordon Sanderson in his official government documentation, making it one of the few Old Delhi temple origin stories with independent colonial-era corroboration.",
       },
       {
         title: 'Construction & Dedication (1840–1846 CE)',
         period: '1840–1846 CE',
         description:
-          "Construction began in 1840, supported by Lala Ishwari Prasad. Six years later the temple was dedicated as 'Chhota Mandir' — situated directly opposite Bada Mandir in Kucha Seth.",
+          "Construction began in 1840, supported by Lala Ishwari Prasad. Six years later the temple was dedicated as 'Chhota Mandir', situated directly opposite Bada Mandir in Kucha Seth.",
       },
     ],
     uniqueFeatures: [
-      'Built without prior planning — an entirely spontaneous act of faith and sacrifice',
+      'Built without prior planning, an entirely spontaneous act of faith and sacrifice',
       'One of the few Old Delhi temples whose miraculous origin is corroborated by British archival records',
       'Manuscript source: Page 6 of the Shahjahanabad archival record',
     ],
@@ -259,7 +259,7 @@ export const templeHistoryMap = {
     ],
     moolnayakDeity: 'Shri 1008 Munisuvrata Nath & Shri 1008 Neminath Bhagwan',
     architecturalHighlights: [
-      'Navgrah Tirthankar Vedi — a dedicated altar for the Nine Planetary Tirthankaras with nine planetary idols for astrological peace (Grah Shanti)',
+      'Navgrah Tirthankar Vedi, a dedicated altar for the Nine Planetary Tirthankaras with nine planetary idols for astrological peace (Grah Shanti)',
       'Sandstone Parshvanatha icon enthroned upon an intricate multi-coiled serpent',
       'Rare idol seated on a closed Kamandalu-shaped lotus pedestal',
       'Ground-floor shrine dedicated to Kshetrapal Baba featuring detailed gold-leaf artwork',
@@ -269,21 +269,21 @@ export const templeHistoryMap = {
         title: 'Partition Sanctuary — Multan Evacuation (1947)',
         period: '1947',
         description:
-          'Served as the primary sacred repository for ancient Tirthankara icons evacuated from Multan (now Pakistan) during the 1947 Partition of India — preserving relics that would otherwise have been lost forever.',
+          'Served as the primary sacred repository for ancient Tirthankara icons evacuated from Multan (now Pakistan) during the 1947 Partition of India, preserving relics that would otherwise have been lost forever.',
       },
       {
         title: '12-Year Bahubali Mahamastakabhisheka Tradition',
         description:
-          'Observes the sacred grand Panchamrit bathing ritual of Bhagwan Bahubali once every 12 years — mirroring the great Shravanabelagola ceremony in miniature.',
+          'Observes the sacred grand Panchamrit bathing ritual of Bhagwan Bahubali once every 12 years, mirroring the great Shravanabelagola ceremony in miniature.',
       },
       {
         title: 'Rare Iconographic Emblems (Chinha Parivartan)',
         description:
-          'Houses rare idols documenting historical modifications to sectarian iconographic emblems (Chinha Parivartan) — an invaluable visual record of intra-Jain sectarian history.',
+          'Houses rare idols documenting historical modifications to sectarian iconographic emblems (Chinha Parivartan), an invaluable visual record of intra-Jain sectarian history.',
       },
     ],
     uniqueFeatures: [
-      "Rare depiction of Goddess Padmavati seated on a swan — 'Hansvahini Ma Padmavati' — an iconographic form found in very few temples nationally",
+      "Rare depiction of Goddess Padmavati seated on a swan, 'Hansvahini Ma Padmavati', an iconographic form found in very few temples nationally",
       'Manuscript source: Page 11 of the Shahjahanabad archival record',
     ],
   },
@@ -300,7 +300,7 @@ export const templeHistoryMap = {
     moolnayakDeity: 'Lord Parshvanatha (23rd Tirthankara)',
     architecturalHighlights: [
       'Entered through a buff-coloured sandstone gateway with intricately painted wooden doors',
-      'Two-storeyed structure — the main shrine sits on the first floor, not the ground floor',
+      'Two-storeyed structure: the main shrine sits on the first floor, not the ground floor',
       'First-floor shrine ringed by a forest of fluted marble columns, each crowned with its own miniature carved spire',
     ],
     historicalEvents: [
@@ -308,16 +308,16 @@ export const templeHistoryMap = {
         title: 'Built by Lala Mehar Chand Jain (1845 CE)',
         period: '1845 CE',
         description:
-          "Lala Mehar Chand Jain built the temple in 1845, in the Dharampura cluster where Old Delhi's Jain merchant and financier families had been settling since Shahjahanabad's earliest decades. Rather than a ground-floor sanctum, he raised the shrine to the first storey — reached through a carved sandstone gateway — and surrounded it with a dense colonnade of fluted marble pillars, each one topped with its own small carved spire, so the shrine itself appears to stand inside a stone forest.",
+          "Lala Mehar Chand Jain built the temple in 1845, in the Dharampura cluster where Old Delhi's Jain merchant and financier families had been settling since Shahjahanabad's earliest decades. Rather than a ground-floor sanctum, he raised the shrine to the first storey, reached through a carved sandstone gateway, and surrounded it with a dense colonnade of fluted marble pillars, each one topped with its own small carved spire, so the shrine itself appears to stand inside a stone forest.",
       },
       {
         title: 'Nandishvara Dvipa on the Ceiling',
         description:
-          "The temple takes its popular name, Meru Mandir, from the ceiling and wall paintings above the shrine, which depict Nandishvara Dvipa — the 8th island-continent of Jain cosmology, a realm of celebration where all heavenly beings are believed to gather for eternal festivity. The imagery evokes the same cosmic symbolism as Mount Meru itself, the mountain at the axis of the universe around which Jain cosmology's 14 realms revolve.",
+          "The temple takes its popular name, Meru Mandir, from the ceiling and wall paintings above the shrine, which depict Nandishvara Dvipa, the 8th island-continent of Jain cosmology, a realm of celebration where all heavenly beings are believed to gather for eternal festivity. The imagery evokes the same cosmic symbolism as Mount Meru itself, the mountain at the axis of the universe around which Jain cosmology's 14 realms revolve.",
       },
     ],
     uniqueFeatures: [
-      'Shrine raised to the first floor rather than ground level — unusual among Old Delhi\'s Jain temples',
+      'Shrine raised to the first floor rather than ground level, unusual among Old Delhi\'s Jain temples',
       'Documented by an on-site INTACH Delhi Chapter / Municipal Corporation of Delhi / Delhi Tourism heritage plaque, and independently by Delhi heritage historian Rana Safvi',
     ],
   },
@@ -372,12 +372,12 @@ export const templeHistoryMap = {
         title: 'The Grand Jeernoddhar',
         period: '1992–1998',
         description:
-          "Having sunk 5 to 6 feet below rising street levels over nearly four centuries of road-raising in the surrounding village, the sanctum was elevated and rebuilt by the local Jain samaj — raised above road level and adorned with carved sandstone pillars, a decorative torana archway, and marble steps.",
+          "Having sunk 5 to 6 feet below rising street levels over nearly four centuries of road-raising in the surrounding village, the sanctum was elevated and rebuilt by the local Jain samaj, raised above road level and adorned with carved sandstone pillars, a decorative torana archway, and marble steps.",
       },
       {
         title: 'The Atishay of the Chhatra & Nag Devta',
         description:
-          "Longtime resident Mukesh Kumar Jain recounts a family experience from his parents' shop behind the temple: after a ceremonial chhatra (canopy) above Bhagwan Parshvanath was stolen, his father vowed to offer a replacement, but a temporary plastic chhatra was placed instead on an elder's practical advice. That same evening, a black serpent — revered as Nag Devta, guardian Kshetrapal of Parshvanath Bhagwan — emerged beneath the family's almirah and sat calmly before his parents. Once they folded their hands and pledged to offer the promised chhatra the next morning, the serpent vanished without harming anyone.",
+          "Longtime resident Mukesh Kumar Jain recounts a family experience from his parents' shop behind the temple: after a ceremonial chhatra (canopy) above Bhagwan Parshvanath was stolen, his father vowed to offer a replacement, but a temporary plastic chhatra was placed instead on an elder's practical advice. That same evening, a black serpent (revered as Nag Devta, guardian Kshetrapal of Parshvanath Bhagwan) emerged beneath the family's almirah and sat calmly before his parents. Once they folded their hands and pledged to offer the promised chhatra the next morning, the serpent vanished without harming anyone.",
       },
     ],
     uniqueFeatures: [
@@ -395,7 +395,7 @@ export const templeHistoryMap = {
     moolnayakDeity: 'Shri 1008 Parshvanath Bhagwan — Atishaykari black stone idol beneath a seven-hooded serpent canopy',
     architecturalHighlights: [
       'Red sandstone street facade with a polychrome arched pediment inscribed in Hindi',
-      'Sheesh Mahal prayer hall — a glass-mosaic ceiling above hand-painted pilgrimage murals',
+      'Sheesh Mahal prayer hall, a glass-mosaic ceiling above hand-painted pilgrimage murals',
       'Main Garbhagriha framed by a carved marble torana, with mirror-work walls',
       'U-shaped marble offering tables flanking the central sanctum',
     ],
@@ -438,7 +438,7 @@ export const templeHistoryMap = {
     eraEstablished: '1892 CE',
     moolnayakDeity: 'Shri 1008 Bhagwan Neminath (22nd Tirthankara)',
     architecturalHighlights: [
-      "Set within Kucha Pati Ram (Gali Inderwali) — one of Shahjahanabad's best-preserved lanes of carved haveli balconies and merchant dwellings",
+      "Set within Kucha Pati Ram (Gali Inderwali), one of Shahjahanabad's best-preserved lanes of carved haveli balconies and merchant dwellings",
     ],
     historicalEvents: [
       {
@@ -499,7 +499,7 @@ export const templeHistoryMap = {
         title: 'Spared for the Construction of Connaught Place',
         period: '1929–1933',
         description:
-          "In the 1920s, British planners evacuated the three historic villages of Madhoganj, Jaisinghpura, and Raja Ka Bazar — relocating residents to Karol Bagh — to build Connaught Place. As documented by Hindustan Times (2 June 2013), only three historic landmarks were spared and left untouched within New Delhi's master plan: the ancient Hanuman Mandir, Jantar Mantar, and this Jain temple in Jaisinghpura.",
+          "In the 1920s, British planners evacuated the three historic villages of Madhoganj, Jaisinghpura, and Raja Ka Bazar, relocating residents to Karol Bagh, to build Connaught Place. As documented by Hindustan Times (2 June 2013), only three historic landmarks were spared and left untouched within New Delhi's master plan: the ancient Hanuman Mandir, Jantar Mantar, and this Jain temple in Jaisinghpura.",
       },
     ],
     uniqueFeatures: [
@@ -529,7 +529,7 @@ export const templeHistoryMap = {
         title: "'A Jain Temple of Moghul Times'",
         period: 'Archivally recorded by 1947',
         description:
-          "Lala Pannalal Jain Aggarwal's 'Jain Institutions in Delhi' (1947, Section XIII — Delhi Gate) explicitly attests to its antiquity as '(1) A Jain Temple of Moghul times (5),' placing it right beside the historic Daryaganj and Faiz Bazar Jain institutional corridor — which included the All India Digambar Jain Parishad and The Veer weekly, founded in 1923.",
+          "Lala Pannalal Jain Aggarwal's 'Jain Institutions in Delhi' (1947, Section XIII — Delhi Gate) explicitly attests to its antiquity as '(1) A Jain Temple of Moghul times (5),' placing it right beside the historic Daryaganj and Faiz Bazar Jain institutional corridor, which included the All India Digambar Jain Parishad and The Veer weekly, founded in 1923.",
       },
     ],
     uniqueFeatures: [

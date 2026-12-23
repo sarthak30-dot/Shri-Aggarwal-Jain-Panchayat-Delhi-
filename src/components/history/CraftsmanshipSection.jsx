@@ -42,7 +42,7 @@ export default function CraftsmanshipSection() {
             marginBottom: '0.6rem',
           }}
         >
-          Four Crafts of the Panchayat Sanctums
+          Crafts of the Panchayat Sanctums
         </h2>
         <p style={{ fontSize: '0.92rem', color: '#777', lineHeight: 1.7, maxWidth: '40rem', marginBottom: '1.75rem' }}>
           Each photographed inside the temple it belongs to.

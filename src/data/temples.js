@@ -77,8 +77,8 @@ const sabziMandiBarafKhanaMandirGallery = galleryOf(import.meta.glob('../assets/
 // temple to temple, so this is defined once rather than repeated 12 times.
 const STANDARD_TEMPLE_ETIQUETTE = [
   'Remove footwear before entering the sanctum',
-  'No leather items inside — belts, wallets, bags',
-  'Dress modestly — cover shoulders and legs',
+  'No leather items inside: belts, wallets, bags',
+  'Dress modestly: cover shoulders and legs',
   'Maintain respectful silence near the shrine',
 ];
 
@@ -92,7 +92,7 @@ export const temples = [
     location: 'Chandni Chowk, opposite Red Fort',
     lat: 28.655778, lng: 77.236278, // exact — Wikipedia infobox, en.wikipedia.org/wiki/Sri_Digambar_Jain_Lal_Mandir
     tagline: "Delhi's oldest. History's witness.",
-    desc: "Born from a soldier's tent in Shah Jahan's army, this 370-year-old red sandstone temple stands directly opposite the Red Fort — the only Jain sanctuary built at the gates of Mughal power. Its marble idols were installed in 1491 CE, predating the temple's walls by 165 years. The principal deity is Lord Parshvanatha, the 23rd Tirthankara.",
+    desc: "Born from a soldier's tent in Shah Jahan's army, this 370-year-old red sandstone temple stands directly opposite the Red Fort. It is the only Jain sanctuary built at the gates of Mughal power. Its marble idols were installed in 1491 CE, predating the temple's walls by 165 years. The principal deity is Lord Parshvanatha, the 23rd Tirthankara.",
     highlights: ['Idols from 1491 CE — pre-date the walls', "Survived Aurangzeb's reign intact", 'Republic Day tableau landmark', 'Adjacent Charitable Birds Hospital (est. 1929)'],
     moolnayak: 'Lord Parshvanatha (23rd Tirthankara)',
     featured: true,
@@ -124,7 +124,7 @@ export const temples = [
     location: 'Ram Bazar, Mori Gate, Delhi – 110006',
     lat: 28.664203, lng: 77.223739, // locality-level — OSM "Mori Gate" neighbourhood centroid (no street address available)
     tagline: 'Guardian at the northern threshold.',
-    desc: "Situated just inside Mori Gate — one of Emperor Shah Jahan's original mid-17th-century northern defensive gateways of Shahjahanabad — this temple served as the spiritual anchor for Jain trading households settled in Old Delhi's northern quarters near the Ridge, Tis Hazari, and Sabzi Mandi. It is officially documented in the Prachin Shree Agarwal Digambar Jain Panchayat publication Jhalak Ek Nazar Mein as Shri Digambar Jain Tirth, Ram Bazar, Mori Gate, and listed in Jain temple directories as Shri Adinath Digambar Jain Mandir.",
+    desc: "Situated just inside Mori Gate, one of Emperor Shah Jahan's original mid-17th-century northern defensive gateways of Shahjahanabad, this temple served as the spiritual anchor for Jain trading households settled in Old Delhi's northern quarters near the Ridge, Tis Hazari, and Sabzi Mandi. It is officially documented in the Prachin Shree Agarwal Digambar Jain Panchayat publication Jhalak Ek Nazar Mein as Shri Digambar Jain Tirth, Ram Bazar, Mori Gate, and listed in Jain temple directories as Shri Adinath Digambar Jain Mandir.",
     highlights: ['Just inside an original Shahjahanabad gate (mid-17th c.)', "Recorded in the Panchayat's Jhalak Ek Nazar Mein as Shri Digambar Jain Tirth, Ram Bazar", 'Northern-quarter community temple for Jain trading households'],
     moolnayak: 'Shri 1008 Bhagwan Adinath (1st Tirthankara) — seated white marble idol',
     featured: false,
@@ -149,7 +149,7 @@ export const temples = [
     location: 'Kucha Seth, Dariba Kalan, Old Delhi',
     lat: 28.65370, lng: 77.23280, // on the real Kucha Seth lane (OSM-geocoded), offset from Bada Mandir — exact building not individually addressed
     tagline: 'Where merchants kept the flame alive.',
-    desc: "Kucha Seth — 'Lane of the Banker' — is the oldest continuously inhabited merchant quarter of Shahjahanabad. This Chhota (smaller) Mandir served the Jain banking and trading families of Dariba Kalan, one of Asia's oldest silver jewellery markets. The lane's Jain residents were among the most influential financiers of the Mughal court.",
+    desc: "Kucha Seth, 'Lane of the Banker', is the oldest continuously inhabited merchant quarter of Shahjahanabad. This Chhota (smaller) Mandir served the Jain banking and trading families of Dariba Kalan, one of Asia's oldest silver jewellery markets. The lane's Jain residents were among the most influential financiers of the Mughal court.",
     highlights: ['In Asia\'s oldest silver market lane', 'Financed by Mughal-era Jain bankers', 'Chhota Mandir of the Seth community'],
     moolnayak: 'Lord Shantinatha (16th Tirthankara)',
     featured: false,
@@ -175,7 +175,7 @@ export const temples = [
     location: 'Kucha Seth, Dariba Kalan, Old Delhi',
     lat: 28.65375, lng: 77.23330, // on the real Kucha Seth lane (OSM-geocoded: 28.6537,77.2330), offset from Chhota Mandir — exact building not individually addressed
     tagline: 'Where an 800-year silence ended.',
-    desc: "The grand sanctuary of the Kucha Seth merchant community. This Bada (larger) Mandir was the neighbourhood shrine of the Jain traders who financed an empire. In 1931, Acharya Shantisagar — the first fully initiated Digambara monk in eight centuries — visited this temple, marking the end of a profound spiritual exile that had lasted since the medieval period.",
+    desc: "The grand sanctuary of the Kucha Seth merchant community. This Bada (larger) Mandir was the neighbourhood shrine of the Jain traders who financed an empire. In 1931, Acharya Shantisagar, the first fully initiated Digambara monk in eight centuries, visited this temple, marking the end of a profound spiritual exile that had lasted since the medieval period.",
     highlights: ['First Digambara monk in 800 years visited (1931)', "Inside Asia's oldest jewellery market", 'Mughal-era foundation stones'],
     moolnayak: 'Lord Parshvanatha (23rd Tirthankara)',
     featured: true,
@@ -202,7 +202,7 @@ export const temples = [
     location: 'Dharampura, Old Delhi',
     lat: 28.652778, lng: 77.231778, // exact — Wikipedia infobox, en.wikipedia.org/wiki/Naya_Mandir
     tagline: 'The temple that broke Mughal law.',
-    desc: "Raja Harsukh Rai, imperial treasurer to Mughal Emperor Akbar II, spent ₹8 lakh and years lobbying the court for a single permission: to build a shikhara. He became the first in Delhi to erect a temple spire under Mughal rule. The temple's interior is among the best-preserved Mughal-era Jain interiors anywhere — intricate jali screens, carved marble pillars, and a 600-year-old illuminated manuscript kept inside.",
+    desc: "Raja Harsukh Rai, imperial treasurer to Mughal Emperor Akbar II, spent ₹8 lakh and years lobbying the court for a single permission: to build a shikhara. He became the first in Delhi to erect a temple spire under Mughal rule. The temple's interior is among the best-preserved Mughal-era Jain interiors anywhere: intricate jali screens, carved marble pillars, and a 600-year-old illuminated manuscript kept inside.",
     highlights: ['First shikhara in Mughal Delhi', '1420 CE illuminated manuscript on site', 'Best-preserved Mughal-era Jain interior in Delhi'],
     moolnayak: 'Lord Adinatha (1st Tirthankara)',
     featured: true,
@@ -230,7 +230,7 @@ export const temples = [
     location: 'Dharampura, Old Delhi',
     lat: 28.65330, lng: 77.23140, // in the real Dharampura lane cluster (OSM neighbourhood-geocoded, near Naya Mandir) — exact building not individually addressed
     tagline: 'The seat of the Panchayat.',
-    desc: "Administrative and spiritual nerve centre of the Agrawal Digambar Jain Samaj Panchayat — the governing body that has protected and managed all 12 temples for centuries. Every festival, every restoration, every charitable act of the community flows from this courtyard. Listed by the National Monuments Authority of India.",
+    desc: "Administrative and spiritual nerve centre of the Agrawal Digambar Jain Samaj Panchayat, the governing body that has protected and managed all 12 temples for centuries. Every festival, every restoration, every charitable act of the community flows from this courtyard. Listed by the National Monuments Authority of India.",
     highlights: ['Seat of Panchayat governance', 'Listed — National Monuments Authority of India', 'Commands all 12 temples & institutions'],
     moolnayak: 'Lord Mahavira (24th Tirthankara)',
     featured: false,
@@ -258,7 +258,7 @@ export const temples = [
     tagline: 'Named for the cosmic mountain.',
     // Date and architectural details from the on-site INTACH Delhi Chapter /
     // Municipal Corporation of Delhi / Delhi Tourism heritage plaque.
-    desc: "Built in 1845 by Lala Mehar Chand Jain, this two-storeyed temple is entered through a buff-coloured sandstone gateway. Its main shrine sits on the first floor, ringed by a forest of fluted marble columns, each crowned with its own miniature carved spire — a striking architectural signature rarely seen elsewhere in Old Delhi. The ceiling carries wall paintings depicting Nandishvara Dvipa, the 8th island-continent of Jain cosmology, evoking the same cosmic symbolism as Mount Meru itself, the axis of the universe around which the 14 realms revolve.",
+    desc: "Built in 1845 by Lala Mehar Chand Jain, this two-storeyed temple is entered through a buff-coloured sandstone gateway. Its main shrine sits on the first floor, ringed by a forest of fluted marble columns, each crowned with its own miniature carved spire, a striking architectural signature rarely seen elsewhere in Old Delhi. The ceiling carries wall paintings depicting Nandishvara Dvipa, the 8th island-continent of Jain cosmology, evoking the same cosmic symbolism as Mount Meru itself, the axis of the universe around which the 14 realms revolve.",
     highlights: ['Built 1845 CE by Lala Mehar Chand Jain', 'Forest of fluted marble pillar-shrines on the first floor', 'Ceiling paintings depict Nandishvara Dvipa'],
     moolnayak: 'Lord Parshvanatha (23rd Tirthankara)',
     featured: false,
@@ -284,7 +284,7 @@ export const temples = [
     location: '608, Kucha Pati Ram (Gali Inderwali), Sitaram Bazaar, Delhi – 110006',
     lat: 28.646232, lng: 77.230442, // OSM-geocoded — "Sitaram Bazar Road" centreline
     tagline: 'A sanctuary in the spice quarter.',
-    desc: "Located at 608, Kucha Pati Ram (Gali Inderwali) off Sitaram Bazaar — one of Shahjahanabad's best-preserved lanes of carved havelis and merchant dwellings — this temple is dedicated to Shri 1008 Bhagwan Neminath. Its 1892 founding is verified in Lala Pannalal Jain Aggarwal's pre-Independence survey 'Jain Institutions in Delhi' (1947), and by the mid-20th century the shrine also served as a community hub for devotional keertan and fellowship under the Panchayat.",
+    desc: "Located at 608, Kucha Pati Ram (Gali Inderwali) off Sitaram Bazaar, one of Shahjahanabad's best-preserved lanes of carved havelis and merchant dwellings, this temple is dedicated to Shri 1008 Bhagwan Neminath. Its 1892 founding is verified in Lala Pannalal Jain Aggarwal's pre-Independence survey 'Jain Institutions in Delhi' (1947), and by the mid-20th century the shrine also served as a community hub for devotional keertan and fellowship under the Panchayat.",
     highlights: ["Founding year verified in the 1947 'Jain Institutions in Delhi' archival survey", 'Dedicated to Shri 1008 Bhagwan Neminath, the 22nd Tirthankara', "On one of Shahjahanabad's best-preserved carved-haveli lanes"],
     moolnayak: 'Shri 1008 Bhagwan Neminath (22nd Tirthankara)',
     featured: false,
@@ -337,7 +337,7 @@ export const temples = [
     location: 'Patparganj Village, East Delhi',
     lat: 28.611592, lng: 77.290564, // locality-level — OSM "Patparganj" administrative-area centroid (no street address available)
     tagline: "Hidden across the Yamuna since Shah Jahan's Delhi.",
-    desc: "Pracheen Shree Digambar Jain Mandir stands in historic Patparganj village, across the Yamuna, and is documented as roughly 350 to 400 years old — dating to the Mughal era of Emperor Shah Jahan, when Delhi itself was being raised as Shahjahanabad. The surrounding locality was once known as 'Jain Nagar' for its thriving Jain community, a chapter nearly erased by the catastrophic 1924 Yamuna flood. Sunk 5–6 feet below the rising street over the centuries, the sanctum was elevated and rebuilt by the local Jain samaj during a 1992–1998 Jeernoddhar, and today houses the Atishaykari black stone Mulnayak of Shri 1008 Parshvanath Bhagwan.",
+    desc: "Pracheen Shree Digambar Jain Mandir stands in historic Patparganj village, across the Yamuna, and is documented as roughly 350 to 400 years old, dating to the Mughal era of Emperor Shah Jahan, when Delhi itself was being raised as Shahjahanabad. The surrounding locality was once known as 'Jain Nagar' for its thriving Jain community, a chapter nearly erased by the catastrophic 1924 Yamuna flood. Sunk 5–6 feet below the rising street over the centuries, the sanctum was elevated and rebuilt by the local Jain samaj during a 1992–1998 Jeernoddhar, and today houses the Atishaykari black stone Mulnayak of Shri 1008 Parshvanath Bhagwan.",
     highlights: [
       "~350–400 years old — dates to Emperor Shah Jahan's Shahjahanabad era",
       "Once the heart of 'Jain Nagar,' the pre-1924 Jain quarter of Patparganj",
@@ -368,7 +368,7 @@ export const temples = [
     location: 'Bagichi Babaji, Baraf Khana, 3711–3962 Roshanara Road, Arya Pura, Old Subzi Mandi, North Delhi — 110007',
     lat: 28.669170, lng: 77.204430, // locality-level estimate — "Sabzi Mandi" itself isn't in OSM's index; cross-referenced against Roshanara Road/Pul Bangash, the nearest confirmed landmarks
     tagline: "A historic Sheesh Mahal sanctuary of Bhagwan Parshvanath in Old Subzi Mandi's trading heart.",
-    desc: "Tucked inside Bagichi Babaji in the old Subzi Mandi quarter of North Delhi — once the city's largest wholesale vegetable market outside the walled city, anchored by the colonial-era Baraf Khana (ice house) and the estates of trader Lala Chunnamal — this Digambar Jain mandir has served the neighbourhood's Jain trading families for generations under the Bhattarakji lineage. A 1940s archival survey, 'Jain Institutions in Delhi' (catalog AC 3574, Section XXVIV), formally listed it alongside six companion Jain institutions of the capital, placing its documented history firmly in the pre-Independence era. Its sanctum today is a striking Sheesh Mahal — a glass-mosaic prayer hall whose mirrored ceiling and pilgrimage murals surround the Atishaykari black stone Mulnayak, Shri 1008 Parshvanath Bhagwan, seated beneath a carved seven-hooded serpent canopy.",
+    desc: "Tucked inside Bagichi Babaji in the old Subzi Mandi quarter of North Delhi (once the city's largest wholesale vegetable market outside the walled city, anchored by the colonial-era Baraf Khana (ice house) and the estates of trader Lala Chunnamal) this Digambar Jain mandir has served the neighbourhood's Jain trading families for generations under the Bhattarakji lineage. A 1940s archival survey, 'Jain Institutions in Delhi' (catalog AC 3574, Section XXVIV), formally listed it alongside six companion Jain institutions of the capital, placing its documented history firmly in the pre-Independence era. Its sanctum today is a striking Sheesh Mahal, a glass-mosaic prayer hall whose mirrored ceiling and pilgrimage murals surround the Atishaykari black stone Mulnayak, Shri 1008 Parshvanath Bhagwan, seated beneath a carved seven-hooded serpent canopy.",
     highlights: [
       "Listed in 'Jhalak Ek Nazar Mein' and the 1940s 'Jain Institutions in Delhi' archival survey (catalog AC 3574)",
       'Named for Bagichi Babaji under the historic Bhattarakji lineage',
@@ -398,7 +398,7 @@ export const temples = [
     location: '281, Delhi Gate, New Delhi – 110002',
     lat: 28.639221, lng: 77.240810, // OSM-geocoded — "Delhi Gate" (the historic gate itself)
     tagline: 'First temple through the ancient gate.',
-    desc: "Positioned at 281, Delhi Gate — the southern threshold of Shahjahanabad, built by Shah Jahan in 1648 CE — this temple is among the walled city's earliest surviving Digambar Jain shrines. Lala Pannalal Jain Aggarwal's 1947 survey 'Jain Institutions in Delhi' attests to its antiquity as 'a Jain Temple of Moghul times,' placing it beside the historic Daryaganj and Faiz Bazar Jain institutional corridor. Its three-altar sanctum houses a central dark stone Bhagwan Mahavira flanked by white marble idols of Bhagwan Parshvanatha and Bhagwan Adinatha, beneath painted Jain narrative murals.",
+    desc: "Positioned at 281, Delhi Gate (the southern threshold of Shahjahanabad, built by Shah Jahan in 1648 CE) this temple is among the walled city's earliest surviving Digambar Jain shrines. Lala Pannalal Jain Aggarwal's 1947 survey 'Jain Institutions in Delhi' attests to its antiquity as 'a Jain Temple of Moghul times,' placing it beside the historic Daryaganj and Faiz Bazar Jain institutional corridor. Its three-altar sanctum houses a central dark stone Bhagwan Mahavira flanked by white marble idols of Bhagwan Parshvanatha and Bhagwan Adinatha, beneath painted Jain narrative murals.",
     highlights: ["Documented as 'a Jain Temple of Moghul times' in the 1947 archival survey", 'Southern threshold sentinel of Shahjahanabad, built 1648 CE', 'Three-altar sanctum: Mahavira flanked by Parshvanatha and Adinatha'],
     moolnayak: 'Bhagwan Mahavira (24th Tirthankara) — flanked by Bhagwan Parshvanatha and Bhagwan Adinatha',
     featured: false,

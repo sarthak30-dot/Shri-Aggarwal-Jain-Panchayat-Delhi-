@@ -201,7 +201,7 @@ export default function DharamshalaBookingDrawer({ propertyId, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
+            className="rounded-md bg-transparent p-1.5 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
           >
             <CloseIcon size={20} />
           </button>
@@ -248,7 +248,7 @@ export default function DharamshalaBookingDrawer({ propertyId, onClose }) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="rounded-lg border border-zinc-300 px-4 py-2.5 text-[0.84rem] font-semibold text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="rounded-lg border border-zinc-300 bg-transparent px-4 py-2.5 text-[0.84rem] font-semibold text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 Print / Save Slip
               </button>
@@ -494,7 +494,7 @@ export default function DharamshalaBookingDrawer({ propertyId, onClose }) {
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-zinc-300 px-4 py-2.5 text-[0.88rem] font-semibold text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="rounded-lg border border-zinc-300 bg-transparent px-4 py-2.5 text-[0.88rem] font-semibold text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 Cancel
               </button>
