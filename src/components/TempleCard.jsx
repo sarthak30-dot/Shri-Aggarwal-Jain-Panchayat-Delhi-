@@ -5,6 +5,7 @@ import TempleImageFallback from './TempleImageFallback';
 import TempleLightboxModal from './TempleLightboxModal';
 import { MaximizeIcon, MapPinIcon } from './icons';
 import { TRAIL_ORDER } from '../data/temples';
+import { thumbUrl } from '../data/thumbManifest';
 
 function TempleCard({ temple, onShowOnMap }) {
   const navigate = useNavigate();
@@ -31,6 +32,8 @@ function TempleCard({ temple, onShowOnMap }) {
     onShowOnMap?.(temple.slug);
   };
 
+  const thumbSrc = thumbUrl(temple.image);
+
   return (
     <div
       className="heritage-card"
@@ -43,7 +46,23 @@ function TempleCard({ temple, onShowOnMap }) {
           it, split into three scannable cells instead of one run-on line. */}
       <div className="temple-card-media">
         {hasPhoto ? (
-          <img src={temple.image} alt={temple.name} className="temple-card-img" />
+          <img
+            src={temple.image}
+            /* The card renders at roughly 370px wide but the source files are
+               1200-1600px, because the same photographs serve the detail
+               pages and the lightbox. The 640w companion covers the card; the
+               full file stays the large-viewport candidate. thumbUrl returns
+               null when no companion was generated, and srcset is then
+               omitted entirely rather than pointing at a missing file. */
+            srcSet={thumbSrc ? `${thumbSrc} 640w, ${temple.image} 1300w` : undefined}
+            sizes={thumbSrc ? '(max-width: 700px) 100vw, 400px' : undefined}
+            alt={temple.nameHi || temple.name}
+            className="temple-card-img"
+            width="1200"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
         ) : (
           <TempleImageFallback compact googleMapsUrl={temple.visitorInfo.googleMapsUrl} />
         )}
@@ -54,11 +73,11 @@ function TempleCard({ temple, onShowOnMap }) {
 
         <div className="temple-card-actions">
           {hasPhoto && (
-            <button className="temple-card-icon-btn" onClick={openLightbox} aria-label="Expand photo">
+            <button className="temple-card-icon-btn" onClick={openLightbox} aria-label="फ़ोटो बड़ा करें (Expand photo)">
               <MaximizeIcon size={14} color="#fff" />
             </button>
           )}
-          <button className="temple-card-icon-btn" onClick={openMaps} aria-label="Open in Google Maps">
+          <button className="temple-card-icon-btn" onClick={openMaps} aria-label="गूगल मैप्स में खोलें (Open in Google Maps)">
             <MapPinIcon size={14} color="#fff" />
           </button>
         </div>
@@ -72,7 +91,7 @@ function TempleCard({ temple, onShowOnMap }) {
               color: '#fff',
               padding: '0.25rem 0.55rem',
               borderRadius: '4px',
-              fontSize: '0.65rem',
+              fontSize: '0.78rem',
               fontWeight: 600,
               display: 'flex',
               alignItems: 'center',
@@ -87,67 +106,56 @@ function TempleCard({ temple, onShowOnMap }) {
         )}
       </div>
 
-      <div className="temple-card-placard">
-        <div className="temple-card-placard-cell">
-          <span className="temple-card-placard-label">Established</span>
-          <span className="temple-card-placard-value">{temple.established}</span>
-        </div>
-        <div className="temple-card-placard-cell">
-          <span className="temple-card-placard-label">Darshan</span>
-          <span className="temple-card-placard-value">{temple.visitorInfo.darshanTimings}</span>
-        </div>
-        <div className="temple-card-placard-cell">
-          <span className="temple-card-placard-label">Metro</span>
-          <span className="temple-card-placard-value">{temple.visitorInfo.walkingFromMetro}</span>
-        </div>
-      </div>
-
-      <div style={{ padding: '1.5rem 1.75rem 1.75rem', display: 'flex', flexDirection: 'column', flex: 1, gap: '0.5rem' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.78rem', color: '#B8860B', fontWeight: 500 }}>
-            <MapPinIcon size={11} />
+      {/* The placard now sits BELOW the temple's name. It used to sit above
+          it, so the card read "1656 CE / 6:00 AM – 9:30 PM / 5 minute walk"
+          before you learned which temple you were looking at. Its labels
+          were also set at 9.6px — the smallest type on the site, for the
+          information visitors most need. */}
+      <div className="tcard-body">
+        <div className="tcard-topline">
+          <span className="tcard-loc">
+            <MapPinIcon size={12} />
             {temple.location}
-          </div>
+          </span>
           {temple.featured && (
-            <span
-              style={{
-                backgroundColor: 'hsl(var(--saffron))',
-                color: '#fff',
-                padding: '0.2rem 0.55rem',
-                borderRadius: '4px',
-                fontSize: '0.62rem',
-                fontWeight: 700,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                flexShrink: 0,
-              }}
-            >
-              Featured
-            </span>
+            <span className="tcard-featured deva">प्रमुख</span>
           )}
         </div>
 
-        <h3 style={{ fontSize: '1.15rem', color: 'hsl(var(--charcoal))', lineHeight: 1.25 }}>{temple.name}</h3>
+        <h3 className="tcard-name deva">{temple.nameHi || temple.name}</h3>
+        {temple.nameHi && <p className="tcard-name-en">{temple.name}</p>}
 
-        <p style={{ fontSize: '0.82rem', fontStyle: 'italic', color: '#B8860B', fontWeight: 500, flex: 1 }}>
-          "{temple.tagline}"
-        </p>
+        <p className="tcard-tagline">&ldquo;{temple.tagline}&rdquo;</p>
 
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.75rem', marginTop: '0.5rem', flexWrap: 'wrap' }}>
-          <span
-            style={{
-              fontSize: '0.8rem', fontWeight: 600,
-              color: 'hsl(var(--saffron))', textTransform: 'uppercase',
-              letterSpacing: '0.06em',
-            }}
-          >
-            View Temple
-          </span>
+        <dl className="temple-card-placard">
+          <div className="temple-card-placard-cell temple-card-placard-cell--darshan">
+            <dt className="temple-card-placard-label">
+              <span className="deva">दर्शन</span> · Darshan
+            </dt>
+            <dd className="temple-card-placard-value temple-card-placard-value--lg">
+              {temple.visitorInfo.darshanTimings}
+            </dd>
+          </div>
+          <div className="temple-card-placard-cell">
+            <dt className="temple-card-placard-label">
+              <span className="deva">स्थापना</span> · Established
+            </dt>
+            <dd className="temple-card-placard-value">{temple.established}</dd>
+          </div>
+          <div className="temple-card-placard-cell">
+            <dt className="temple-card-placard-label">
+              <span className="deva">मेट्रो</span> · Metro
+            </dt>
+            <dd className="temple-card-placard-value">{temple.visitorInfo.walkingFromMetro}</dd>
+          </div>
+        </dl>
 
+        <div className="tcard-actions">
+          <span className="tcard-view deva">मंदिर देखें →</span>
           {isOnTrail && onShowOnMap && (
             <button className="temple-card-show-on-map" onClick={showOnMap}>
               <MapPinIcon size={12} />
-              Show on Map
+              <span className="deva">नक़्शे पर देखें</span>
             </button>
           )}
         </div>

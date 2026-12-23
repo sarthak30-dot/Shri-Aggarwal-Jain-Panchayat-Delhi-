@@ -13,11 +13,20 @@ export const templeHref = (slug) => TEMPLE_BY_SLUG[slug]?.href ?? `/temples/${sl
 // Era bands shared by the storyline, the timeline and the map. Presentation
 // only — the chronicle data module stays purely about the temples.
 export const ERA_META = {
-  'imperial-camp': { label: 'The Imperial Camp & The Walled City Gates', color: '#B03A2E' },
-  'shikhara-patrons': { label: 'The First Shikhara & The Merchant Patrons', color: '#1A6B3A' },
-  'living-lanes': { label: 'The Living Lanes & Imperial New Delhi', color: '#B8860B' },
-  'partition-sanctuary': { label: 'The Sheesh Mahal & Partition Sanctuary', color: '#5C4B8A' },
-  'living-stewardship': { label: 'Across the Yamuna & Living Stewardship', color: '#2C5F8A' },
+  // Each era carries two values because the same colour is used in three
+  // roles: as text on the ivory sections, as a solid chip/pin fill behind
+  // white, and as text on the dark maroon timeline cards. One value cannot
+  // clear 4.5:1 in all three. `color` is the dark variant (light surfaces and
+  // fills); `colorLight` is for text on the dark band. Measured ratios:
+  //   color on #FFF9EF   6.1 – 8.6 : 1      white on color   6.4 – 9.0 : 1
+  //   colorLight on card 6.9 – 7.8 : 1
+  // The hues are muted towards the heritage palette but kept distinguishable,
+  // because the era legend depends on telling five bands apart.
+  'imperial-camp':       { label: 'The Imperial Camp & The Walled City Gates', color: '#9E3326', colorLight: '#E9A594' },
+  'shikhara-patrons':    { label: 'The First Shikhara & The Merchant Patrons', color: '#1F5E38', colorLight: '#8FC3A3' },
+  'living-lanes':        { label: 'The Living Lanes & Imperial New Delhi',     color: '#7A5A1C', colorLight: '#D9BC7C' },
+  'partition-sanctuary': { label: 'The Sheesh Mahal & Partition Sanctuary',    color: '#4F3F7A', colorLight: '#B9ADDC' },
+  'living-stewardship':  { label: 'Across the Yamuna & Living Stewardship',    color: '#24536F', colorLight: '#9BC0D8' },
 };
 
 // Shared era-filter pills for the map and the timeline, so both filter the

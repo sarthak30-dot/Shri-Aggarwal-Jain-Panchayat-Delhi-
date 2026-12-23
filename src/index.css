@@ -1,7 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap');
-/* Plus Jakarta Sans — scoped to the redesigned /dharamshala page only (see
-   .dh2-page below) rather than replacing the site-wide Cinzel/Outfit pair. */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Mukta:wght@300;400;500;600;700&display=swap');
 
 /* Preflight is off (see tailwind.config.js) — these three only contribute
    Tailwind's utility classes, layered on top of the hand-authored base
@@ -11,78 +8,294 @@
 @tailwind utilities;
 
 /* One specific rule restored from Preflight (not the rest of it): Tailwind's
-   border utilities (`border`, `border-t`, `border-l`, …) only ever set
-   border-WIDTH, on the assumption that Preflight has already given every
-   element `border-style: solid` as a baseline — CSS's own initial value for
-   border-style is `none`, under which any width is invisible. Without this,
-   every bare `border*` utility anywhere on the site renders at 0px. This is
-   the one line of Preflight that utility classes actually depend on; nothing
-   else it resets (margins, font sizes, headings…) is touched. */
+   border utilities only ever set border-WIDTH, assuming Preflight has given
+   every element `border-style: solid`. CSS's initial value is `none`, under
+   which any width is invisible. */
 *, ::before, ::after {
   border-width: 0;
   border-style: solid;
   border-color: currentColor;
 }
 
+/* ══════════════════════════════════════════════════════════════════════
+   DESIGN SYSTEM — "Lal Patthar" (लाल पत्थर)
+   ──────────────────────────────────────────────────────────────────────
+   The palette is taken from the building itself. Shri Digambar Jain Lal
+   Mandir is red Mughal-era sandstone — three red shikharas facing the Red
+   Fort. "Lal Mandir" means "the Red Temple". So red sandstone, antique
+   gold and warm ivory are not a style preference; they are the subject.
+
+   Gold is an ACCENT ONLY — hairlines, small caps, rules. It is never a
+   fill and never body text (at 3.1:1 on ivory it would fail WCAG AA).
+
+   Two typefaces, each covering BOTH Devanagari and Latin, so a bilingual
+   heading is one typeface in two scripts rather than two fighting:
+     · Tiro Devanagari Hindi — display. Regular + italic only, no bold, so
+       headings are set at 400 and hierarchy comes from size, not weight.
+       Never set a heading above 400 or the browser will synthesise a
+       fake bold and wreck the Devanagari conjuncts.
+     · Mukta — all text and UI, 300–700.
+   ══════════════════════════════════════════════════════════════════════ */
+
 :root {
-  --saffron: 28 95% 53%;
-  --saffron-glow: 32 98% 62%;
-  --gold: 43 90% 55%;
-  --gold-glow: 43 98% 68%;
-  --cream: 35 25% 96%;
-  --cream-dark: 35 20% 92%;
-  --charcoal: 220 20% 11%;
-  --charcoal-light: 220 15% 16%;
-  --ivory: 40 25% 98%;
-  --border-gold: 43 50% 75% / 0.3;
+  /* ── Named palette (hex) — prefer these in new code ── */
+  --c-lal:         #9A2D24;   /* Lal Mandir sandstone red — primary action */
+  --c-lal-bright:  #B2392E;   /* hover only */
+  --c-maroon:      #5E1A17;   /* deep maroon — strong surfaces, headings on light */
+  --c-maroon-deep: #431110;   /* darkest surface — masthead strip, footer, bands */
+  --c-gold:        #B58B39;   /* antique gold — hairlines + small caps */
+  --c-gold-deep:   #8A6420;   /* gold that passes AA as small text on ivory */
+  --c-gold-light:  #D4B16A;   /* gold for use on dark surfaces only */
+  --c-ivory:       #FFF9EF;   /* page ground */
+  --c-ivory-pure:  #FFFCF7;   /* raised surface */
+  --c-sand:        #EADBC4;   /* alternating band */
+  --c-sand-dim:    #DFCCB0;
+  --c-brown:       #3A241B;   /* body text — 11.4:1 on ivory */
+  --c-ink:         #241A14;   /* headings — 15.3:1 on ivory */
+  --c-muted:       #6B5547;   /* secondary text — 6.4:1 on ivory */
+  --surface-dark:  var(--c-maroon-deep);
 
-  --font-display: 'Cinzel', Georgia, serif;
-  --font-body: 'Outfit', sans-serif;
+  /* ── Legacy HSL triplets ──
+     Kept so the ~150 existing `hsl(var(--x))` call sites across the pages
+     pick up the new palette without each one being rewritten. New code
+     should use the --c-* hex tokens above. */
+  --saffron:       4.6 62% 37%;    /* → Lal red (was orange #F97316) */
+  --saffron-glow:  5 59% 44%;
+  --gold:          40 52% 47%;
+  --gold-glow:     40 55% 62%;
+  --cream:         37 100% 97%;
+  --cream-dark:    36 40% 92%;
+  --charcoal:      22 29% 11%;     /* → ink. TEXT only; dark surfaces use --surface-dark */
+  --charcoal-light: 17 36% 17%;
+  --ivory:         38 100% 98%;
+  --border-gold:   40 52% 47% / 0.35;
 
-  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  /* ── Type ── */
+  --font-display: 'Tiro Devanagari Hindi', Georgia, 'Noto Serif Devanagari', serif;
+  --font-body: 'Mukta', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* ── Header / nav theming ──
-     Light mode (default): charcoal text on pure white, brand gold reserved
-     strictly for accents — the active-tab underline and the Donate button.
-     The old pale #FFD27A text vanished against white; every nav text role
-     now resolves to a charcoal/off-white pair and never carries the accent
-     color itself. */
-  --nav-bg:        #ffffff;
-  --nav-border:    rgba(17, 24, 39, 0.10);   /* thin gray-100-ish rule */
-  --nav-shadow:    0 1px 2px rgba(17, 24, 39, 0.06);
-  --nav-shadow-lg: 0 4px 16px -6px rgba(17, 24, 39, 0.12);
-  --nav-text:      #27272a;   /* zinc-800 charcoal */
-  --nav-logo:      #18181b;   /* zinc-900 for the wordmark */
-  --nav-subtitle:  #3f3f46;   /* zinc-700 charcoal — was pale amber, unreadable on white */
-  --nav-accent:    #d97706;   /* amber-600 — underline + Donate only, reads on white */
+  /* ── Scale & rhythm ── */
+  --step--1: 0.9rem;
+  --step-0:  1.0625rem;                      /* 17px floor for elderly readers */
+  --step-1:  1.1875rem;
+  --step-2:  clamp(1.2rem, 1.8vw, 1.45rem);
+  --step-3:  clamp(1.5rem, 2.4vw, 1.9rem);
+  --step-4:  clamp(1.9rem, 3.6vw, 2.9rem);
+  --step-5:  clamp(2.4rem, 5.4vw, 4.1rem);
+  --measure: 34rem;
+  --section-y: clamp(3.5rem, 7vw, 6.5rem);
+  --tap: 48px;                               /* WCAG 2.2 AA target floor */
+
+  --radius: 3px;
+  --hairline: 1px solid rgba(181, 139, 57, 0.38);
+
+  --transition-smooth: all 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+  --transition-fast: all 0.22s cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* ── Header / nav ──
+     Ivory ground, ink text, Lal red reserved for the active indicator and
+     the Donate action. Colour is never the sole signal — the active tab
+     also carries an underline and aria-current. */
+  --nav-bg:        #FFFCF7;
+  --nav-border:    rgba(58, 36, 27, 0.12);
+  --nav-shadow:    none;
+  --nav-shadow-lg: 0 4px 18px -8px rgba(67, 17, 16, 0.18);
+  --nav-text:      #3A241B;
+  --nav-logo:      #5E1A17;
+  --nav-subtitle:  #6B5547;
+  --nav-accent:    #9A2D24;
 }
 
-/* Dark mode: elevated gray (not pure black), off-white text, brand gold kept
-   for the logo, active underline, and Donate — all of which pop on the dark bg.
-   Class-free — follows the viewer's OS preference. */
+/* Dark mode: the maroon deepens rather than going neutral grey, so the
+   institution's colour survives the switch. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --nav-bg:        #18181b;   /* zinc-900 elevated gray */
-    --nav-border:    rgba(255, 255, 255, 0.10);
+    --nav-bg:        #2A1210;
+    --nav-border:    rgba(234, 219, 196, 0.14);
     --nav-shadow:    none;
-    --nav-shadow-lg: 0 6px 20px -8px rgba(0, 0, 0, 0.6);
-    --nav-text:      #f9fafb;   /* gray-50 off-white */
-    --nav-logo:      #FFD27A;   /* brand gold wordmark */
-    --nav-subtitle:  #FFD27A;
-    --nav-accent:    #FFD27A;
+    --nav-shadow-lg: 0 6px 22px -10px rgba(0, 0, 0, 0.7);
+    --nav-text:      #F6EEE2;
+    --nav-logo:      #EADBC4;
+    --nav-subtitle:  #D4B16A;
+    --nav-accent:    #D4B16A;
   }
 }
 
-/* Flat solid header — replaces the transparent-over-hero overlay so the nav is
-   legible on every page, not just over the dark home hero. */
+/* ── Masthead ──
+   Sticky rather than fixed, so it occupies flow and no page needs to guess
+   its height. Every page used to carry `paddingTop: '90px'` to clear a
+   fixed header; those are all gone. */
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   background: var(--nav-bg);
   border-bottom: 1px solid var(--nav-border);
   box-shadow: var(--nav-shadow);
+  transition: box-shadow var(--transition-fast);
 }
 .site-header.scrolled {
   box-shadow: var(--nav-shadow-lg);
+}
+
+/* Utility strip: registered name + today's darshan window. */
+.nav-strip {
+  background: var(--c-maroon-deep);
+  color: rgba(255, 249, 239, 0.82);
+  font-size: 0.84rem;
+}
+.nav-strip__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 38px;
+  padding-block: 0.3rem;
+  flex-wrap: wrap;
+}
+.nav-strip__org {
+  color: rgba(255, 249, 239, 0.9);
+}
+.nav-strip__darshan {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+.nav-strip__darshan b {
+  color: var(--c-sand);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 78px;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.nav-brand__mark { width: 44px; height: 44px; flex: 0 0 auto; }
+.nav-brand__text { display: flex; flex-direction: column; min-width: 0; }
+.nav-brand__hi {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.25;
+  color: var(--nav-logo);
+}
+.nav-brand__en {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--nav-subtitle);
+}
+
+.desktop-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+.nav-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.05rem;
+  min-height: var(--tap);
+  padding: 0.5rem 0.7rem 0.7rem;
+  text-decoration: none;
+  color: var(--nav-text);
+  border-radius: var(--radius);
+  transition: color var(--transition-fast);
+}
+.nav-link__hi { font-size: 0.98rem; line-height: 1.2; }
+.nav-link__en {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--nav-subtitle);
+}
+/* The active tab carries an underline AND aria-current, so colour is never
+   the only signal. */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 0.25rem;
+  height: 2px;
+  background: var(--nav-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition-fast);
+}
+.nav-link:hover::after,
+.nav-link--active::after { transform: scaleX(1); }
+.nav-link--active .nav-link__hi { color: var(--nav-accent); }
+
+.nav-donate { margin-left: 0.7rem; min-height: 44px; padding: 0.5rem 1.2rem; font-size: 0.95rem; }
+
+.mobile-toggle {
+  display: none;
+  margin-left: auto;
+  width: var(--tap);
+  height: var(--tap);
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid var(--nav-border);
+  border-radius: var(--radius);
+  color: var(--nav-logo);
+  cursor: pointer;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  background: var(--nav-bg);
+  border-top: 1px solid var(--nav-border);
+  padding: 0.5rem 1.25rem 1.5rem;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+.mobile-nav__link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-height: 54px;
+  padding: 0.6rem 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--nav-text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--nav-border);
+}
+.mobile-nav__link--active { color: var(--nav-accent); }
+.mobile-nav__en {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--nav-subtitle);
+}
+.mobile-nav__donate { margin-top: 1.25rem; width: 100%; }
+
+@media (max-width: 520px) {
+  .nav-strip__org { display: none; }
+  .nav-strip__inner { justify-content: center; }
+  .nav-brand__hi { font-size: 1.05rem; }
 }
 
 * {
@@ -93,15 +306,45 @@
 
 body {
   font-family: var(--font-body);
-  background-color: hsl(var(--cream));
-  color: hsl(var(--charcoal));
+  font-size: var(--step-0);
+  line-height: 1.65;
+  background-color: var(--c-ivory);
+  color: var(--c-brown);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Keyboard users land here first; it is the first focusable thing in the
+   DOM and is only visible once focused. */
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  background: var(--c-maroon-deep);
+  color: var(--c-ivory);
+  padding: 0.85rem 1.4rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  left: 0.5rem;
+  top: 0.5rem;
 }
 
 .container-heritage {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0 2rem;
 }
@@ -112,135 +355,174 @@ body {
   }
 }
 
-h1, h2, h3, h4, .font-display {
+/* Tiro has no bold weight. Headings are 400 and hierarchy comes from size.
+   h4–h6 fall to Mukta semibold, which does have real weights. */
+h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  color: var(--c-ink);
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+/* Font only — never colour. A colour here would outrank any utility class
+   on the same element (equal specificity, later in the cascade). */
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+h1 { font-size: var(--step-5); line-height: 1.12; }
+h2 { font-size: var(--step-4); }
+h3 { font-size: var(--step-2); }
+h4, h5, h6 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--c-ink);
+  line-height: 1.35;
 }
 
-.text-gradient-gold {
-  background: linear-gradient(135deg, hsl(var(--gold-glow)) 0%, hsl(var(--gold)) 50%, #B8860B 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Devanagari helper — applies the display face to a Hindi string inline. */
+/* Devanagari must never be tracked out or uppercased. Letter-spacing pulls a
+   matra or the second half of a conjunct away from its base glyph, and
+   text-transform does nothing in Devanagari except break any Latin or digit
+   run sharing the element. Both are reset here rather than at each call
+   site, because .deva is frequently nested inside an uppercased, tracked
+   Latin label (eyebrows, the utility strip, button pairs) and inherits from
+   it. Only the Devanagari run is affected; the Latin around it keeps its
+   tracking. */
+.deva {
+  font-family: var(--font-display);
+  letter-spacing: normal;
+  text-transform: none;
+  font-variant: normal;
 }
 
-.text-gradient-saffron {
-  background: linear-gradient(135deg, hsl(var(--saffron-glow)) 0%, hsl(var(--saffron)) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Small-caps label. Uses --c-gold-deep, not --c-gold, so it clears AA on the
+   ivory surfaces. On the sand band it needs the darker --c-gold-on-sand,
+   applied in the override just below. */
+.label-caps {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-gold-deep);
 }
 
+/* The one decorative device on the site: a gold hairline. */
+.rule-gold {
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, var(--c-gold) 0%, rgba(181,139,57,0.25) 55%, transparent 100%);
+}
+
+/* Replaces the old gradient-filled text. Gradient text is unreadable at
+   small sizes and reads as generic; these are now solid. */
+.text-gradient-gold { color: var(--c-gold-light); }
+.text-gradient-saffron { color: var(--c-lal); }
+
+/* ── Buttons ──
+   One effect, not four. The previous treatment stacked a gradient, an
+   animated sheen sweep, a drop shadow and a translate. */
 .btn-saffron {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.875rem 2rem;
+  gap: 0.55rem;
+  min-height: var(--tap);
+  padding: 0.8rem 1.7rem;
   font-family: var(--font-body);
   font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: #fff;
-  background: linear-gradient(135deg, hsl(var(--saffron-glow)) 0%, hsl(var(--saffron)) 100%);
-  border: none;
-  border-radius: 4px;
+  background: var(--c-lal);
+  border: 1px solid var(--c-lal);
+  border-radius: var(--radius);
   cursor: pointer;
-  box-shadow: 0 10px 25px -5px hsla(var(--saffron) / 0.4);
-  transition: var(--transition-smooth);
-  overflow: hidden;
+  box-shadow: none;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
   text-decoration: none;
 }
 
-.btn-saffron::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  transform: skewX(-25deg);
-  transition: 0.75s;
-}
-
 .btn-saffron:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 15px 30px -5px hsla(var(--saffron) / 0.5);
+  background: var(--c-maroon);
+  border-color: var(--c-maroon);
 }
 
-.btn-saffron:hover::before {
-  left: 150%;
+.btn-saffron:focus-visible,
+.btn-outline:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--c-gold);
+  outline-offset: 3px;
 }
 
 .btn-outline {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.85rem 2rem;
+  gap: 0.55rem;
+  min-height: var(--tap);
+  padding: 0.8rem 1.7rem;
   font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 0.95rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: hsl(var(--ivory));
-  background: rgba(23, 27, 33, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 4px;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--c-maroon);
+  background: transparent;
+  border: 1px solid rgba(94, 26, 23, 0.35);
+  border-radius: var(--radius);
   cursor: pointer;
-  backdrop-filter: blur(8px);
-  transition: var(--transition-smooth);
+  transition: var(--transition-fast);
   text-decoration: none;
 }
 
 .btn-outline:hover {
-  background: hsl(var(--ivory));
-  color: hsl(var(--charcoal));
-  border-color: hsl(var(--ivory));
-  transform: translateY(-2px);
+  background: rgba(94, 26, 23, 0.06);
+  border-color: var(--c-maroon);
+  color: var(--c-maroon);
+  transform: none;
+}
+
+/* On dark surfaces the outline button inverts. */
+.on-dark .btn-outline,
+.btn-outline--invert {
+  color: var(--c-ivory);
+  border-color: rgba(234, 219, 196, 0.45);
+  background: transparent;
+}
+.on-dark .btn-outline:hover,
+.btn-outline--invert:hover {
+  background: rgba(234, 219, 196, 0.12);
+  border-color: var(--c-sand);
+  color: var(--c-ivory);
 }
 
 .heritage-card {
   position: relative;
-  background: hsla(var(--ivory) / 0.95);
-  border: 1px solid hsla(var(--charcoal) / 0.06);
-  border-radius: 8px;
+  background: var(--c-ivory-pure);
+  border: var(--hairline);
+  border-radius: var(--radius);
   overflow: hidden;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
-  transition: var(--transition-smooth);
-}
-
-.heritage-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  background: linear-gradient(135deg, hsl(var(--gold-glow)) 0%, transparent 60%) border-box;
-  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: destination-out;
-  mask-composite: exclude;
-  pointer-events: none;
-  opacity: 0;
-  transition: var(--transition-smooth);
+  box-shadow: none;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .heritage-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.12);
+  transform: translateY(-3px);
+  border-color: var(--c-gold);
+  box-shadow: 0 14px 30px -18px rgba(67, 17, 16, 0.3);
 }
 
-.heritage-card:hover::after {
-  opacity: 1;
-}
-
-@media (max-width: 992px) {
+@media (max-width: 1080px) {
   .desktop-nav {
     display: none !important;
   }
   .mobile-toggle {
-    display: block !important;
+    display: flex !important;
   }
 }
 
@@ -391,21 +673,21 @@ h1, h2, h3, h4, .font-display {
 }
 
 .chat-header {
-  background: hsl(var(--charcoal));
+  background: var(--surface-dark);
   padding: 1rem 1.25rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-shrink: 0;
-  border-bottom: 1px solid rgba(255, 210, 122, 0.15);
+  border-bottom: 1px solid rgba(212, 177, 106, 0.15);
 }
 
 .chat-avatar {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: linear-gradient(135deg, hsl(var(--gold-glow)), hsl(var(--gold)));
-  color: hsl(var(--charcoal));
+  background: var(--c-gold-light);
+  color: var(--c-maroon-deep);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.85rem;
@@ -443,7 +725,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 .chat-messages::-webkit-scrollbar-thumb {
-  background: rgba(184, 134, 11, 0.25);
+  background: rgba(181, 139, 57, 0.25);
   border-radius: 4px;
 }
 
@@ -458,13 +740,13 @@ h1, h2, h3, h4, .font-display {
 }
 
 .chat-suggestion-btn {
-  background: rgba(184, 134, 11, 0.07);
-  border: 1px solid rgba(184, 134, 11, 0.25);
+  background: rgba(181, 139, 57, 0.07);
+  border: 1px solid rgba(181, 139, 57, 0.25);
   border-radius: 20px;
   padding: 0.35rem 0.85rem;
   font-size: 0.78rem;
   font-family: var(--font-body);
-  color: #7a5a00;
+  color: #8A6420;
   cursor: pointer;
   transition: var(--transition-fast);
   font-weight: 500;
@@ -473,13 +755,13 @@ h1, h2, h3, h4, .font-display {
 }
 
 .chat-suggestion-btn:hover {
-  background: rgba(184, 134, 11, 0.15);
-  border-color: rgba(184, 134, 11, 0.45);
+  background: rgba(181, 139, 57, 0.15);
+  border-color: rgba(181, 139, 57, 0.45);
   color: hsl(var(--charcoal));
 }
 
 .chat-suggestion-btn--sm {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   padding: 0.3rem 0.7rem;
 }
 
@@ -502,7 +784,7 @@ h1, h2, h3, h4, .font-display {
   color: #92400e;
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(184, 134, 11, 0.45);
+  text-decoration-color: rgba(181, 139, 57, 0.45);
   text-underline-offset: 2px;
 }
 .chat-temple-link:hover {
@@ -528,9 +810,9 @@ h1, h2, h3, h4, .font-display {
 
 .chat-bubble--model {
   align-self: flex-start;
-  background: #FAF5EF;
+  background: #FFFCF7;
   color: hsl(var(--charcoal));
-  border: 1px solid rgba(184, 134, 11, 0.12);
+  border: 1px solid rgba(181, 139, 57, 0.12);
   border-bottom-left-radius: 4px;
 }
 
@@ -545,7 +827,7 @@ h1, h2, h3, h4, .font-display {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #B8860B;
+  background: #8A6420;
   opacity: 0.5;
   animation: typingBounce 1.2s infinite ease-in-out;
 }
@@ -577,17 +859,18 @@ h1, h2, h3, h4, .font-display {
   font-family: var(--font-body);
   color: hsl(var(--charcoal));
   background: #FAFAFA;
-  outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.chat-input:focus {
-  border-color: hsl(var(--saffron));
+.chat-input:focus-visible {
+  border-color: var(--c-lal);
   background: #fff;
+  outline: 2px solid var(--c-lal);
+  outline-offset: 2px;
 }
 
 .chat-input::placeholder {
-  color: #aaa;
+  color: #6B5547;
 }
 
 .chat-send-btn {
@@ -633,7 +916,7 @@ h1, h2, h3, h4, .font-display {
 .trail-map-wrap {
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid rgba(184, 134, 11, 0.18);
+  border: 1px solid rgba(181, 139, 57, 0.18);
   box-shadow: 0 10px 30px -12px rgba(17, 24, 39, 0.18);
   background: #fff;
 }
@@ -641,7 +924,7 @@ h1, h2, h3, h4, .font-display {
 .trail-map {
   width: 100%;
   height: 460px;
-  background: #FAF5EF;
+  background: #FFFCF7;
 }
 
 .trail-legend {
@@ -649,9 +932,9 @@ h1, h2, h3, h4, .font-display {
   flex-wrap: wrap;
   gap: 1.5rem;
   padding: 0.9rem 1.25rem;
-  border-top: 1px solid rgba(184, 134, 11, 0.15);
+  border-top: 1px solid rgba(181, 139, 57, 0.15);
   font-size: 0.8rem;
-  color: #52525b;
+  color: #6B5547;
 }
 
 .trail-legend__item {
@@ -668,7 +951,7 @@ h1, h2, h3, h4, .font-display {
   height: 30px;
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
-  background: hsl(var(--charcoal));
+  background: var(--surface-dark);
   border: 2px solid #fff;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
 }
@@ -676,7 +959,7 @@ h1, h2, h3, h4, .font-display {
   display: block;
   transform: rotate(45deg);
   color: #fff;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
 }
 .trail-pin--accent {
@@ -688,22 +971,25 @@ h1, h2, h3, h4, .font-display {
   flex-shrink: 0;
 }
 .trail-pin--sm span {
-  font-size: 0.55rem;
+  font-size: 0.72rem;
 }
 
 /* Delhi Metro station markers — a plain circular badge rather than the
    teardrop temple-pin shape, so stations never get mistaken for a numbered
    trail stop at a glance. */
+/* 22px failed WCAG 2.2 AA 2.5.8, which sets a 24px minimum for a target.
+   The blue stays: it is map iconography separating a metro station from a
+   temple pin, not decoration. */
 .trail-pin--metro {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: #2B4C7E;
   transform: none;
 }
 .trail-pin--metro span {
   transform: none;
-  font-size: 0.64rem;
+  font-size: 0.78rem;
 }
 
 .trail-popup {
@@ -712,7 +998,7 @@ h1, h2, h3, h4, .font-display {
 }
 .trail-popup__est {
   display: block;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -722,7 +1008,7 @@ h1, h2, h3, h4, .font-display {
 .trail-popup h4 {
   font-family: var(--font-display);
   font-size: 0.98rem;
-  color: #18181b;
+  color: #431110;
   line-height: 1.25;
   margin: 0 0 0.3rem;
 }
@@ -733,9 +1019,9 @@ h1, h2, h3, h4, .font-display {
   line-height: 1.4;
 }
 .trail-popup__link {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #d97706;
+  color: #9A2D24;
   background: none;
   border: none;
   padding: 0;
@@ -752,13 +1038,13 @@ h1, h2, h3, h4, .font-display {
   gap: 0.35rem;
 }
 .trail-popup__maps-link {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #52525b;
+  color: #6B5547;
   text-decoration: none;
 }
 .trail-popup__maps-link:hover {
-  color: #d97706;
+  color: #9A2D24;
   text-decoration: underline;
 }
 .trail-popup__next {
@@ -771,7 +1057,7 @@ h1, h2, h3, h4, .font-display {
   line-height: 1.45 !important;
 }
 .trail-popup__next strong {
-  color: #18181b;
+  color: #431110;
 }
 
 .leaflet-popup-content-wrapper {
@@ -784,7 +1070,7 @@ h1, h2, h3, h4, .font-display {
 
 .trail-itinerary {
   padding: 1.1rem 1.25rem 0.9rem;
-  border-top: 1px solid rgba(184, 134, 11, 0.15);
+  border-top: 1px solid rgba(181, 139, 57, 0.15);
 }
 
 .trail-itinerary__row {
@@ -813,7 +1099,7 @@ h1, h2, h3, h4, .font-display {
   transition: var(--transition-fast);
 }
 .trail-itinerary__stop:hover {
-  background: rgba(184, 134, 11, 0.06);
+  background: rgba(181, 139, 57, 0.06);
 }
 /* Clicking a stop flies the map to it and opens its popup (see
    TempleTrailMap.jsx handleStopClick) — the saffron-gold wash marks which
@@ -826,7 +1112,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 .trail-itinerary__name {
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: #27272a;
   line-height: 1.25;
@@ -837,12 +1123,12 @@ h1, h2, h3, h4, .font-display {
   align-items: center;
   justify-content: center;
   gap: 0.2rem;
-  flex-shrink: 0;
-  min-width: 68px;
+  flex-shrink: 1;
+  min-width: 0;
   margin-top: 9px;
-  font-size: 0.66rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  color: #d97706;
+  color: #9A2D24;
   white-space: nowrap;
   position: relative;
 }
@@ -853,23 +1139,23 @@ h1, h2, h3, h4, .font-display {
   left: 0;
   right: 0;
   height: 1px;
-  background: repeating-linear-gradient(to right, #d97706 0 4px, transparent 4px 8px);
+  background: repeating-linear-gradient(to right, #9A2D24 0 4px, transparent 4px 8px);
 }
 .trail-itinerary__dot {
-  color: rgba(217, 119, 6, 0.5);
+  color: rgba(138, 100, 32, 0.85);
 }
 
 .trail-itinerary__total {
   font-size: 0.8rem;
-  color: #52525b;
+  color: #6B5547;
   margin: 0;
 }
 .trail-itinerary__total strong {
-  color: #18181b;
+  color: #431110;
 }
 .trail-itinerary__caveat {
-  font-size: 0.72rem;
-  color: #a1a1aa;
+  font-size: 0.8rem;
+  color: var(--c-muted);
   font-style: italic;
 }
 
@@ -883,7 +1169,7 @@ h1, h2, h3, h4, .font-display {
   margin-top: 0.9rem;
   padding: 0.75rem 0.9rem;
   background: #FFFBEB;
-  border: 1px solid rgba(184, 134, 11, 0.25);
+  border: 1px solid rgba(181, 139, 57, 0.25);
   border-left: 3px solid hsl(var(--saffron));
   border-radius: 6px;
 }
@@ -913,12 +1199,12 @@ h1, h2, h3, h4, .font-display {
 }
 .trail-basemap-btn {
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 600;
   padding: 0.4rem 0.65rem;
   border: none;
   background: #fff;
-  color: #52525b;
+  color: #6B5547;
   cursor: pointer;
   line-height: 1;
 }
@@ -926,7 +1212,7 @@ h1, h2, h3, h4, .font-display {
   border-right: 1px solid rgba(17, 24, 39, 0.1);
 }
 .trail-basemap-btn.active {
-  background: hsl(var(--charcoal));
+  background: var(--surface-dark);
   color: #fff;
 }
 .trail-basemap-btn:hover:not(.active) {
@@ -939,26 +1225,26 @@ h1, h2, h3, h4, .font-display {
    default fit that their pins are hard to tap individually. */
 .trail-quickzoom__btn {
   font-family: var(--font-body);
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   padding: 0.45rem 0.85rem;
-  border: 1px solid rgba(184, 134, 11, 0.3);
+  border: 1px solid rgba(181, 139, 57, 0.3);
   border-radius: 999px;
   background: #fff;
-  color: #7a5a00;
+  color: #8A6420;
   cursor: pointer;
   box-shadow: 0 2px 8px rgba(17, 24, 39, 0.18);
   white-space: nowrap;
 }
 .trail-quickzoom__btn:hover {
-  background: rgba(184, 134, 11, 0.1);
-  border-color: rgba(184, 134, 11, 0.5);
+  background: rgba(181, 139, 57, 0.1);
+  border-color: rgba(181, 139, 57, 0.5);
 }
 
 @media (max-width: 640px) {
   .trail-quickzoom__btn {
-    font-size: 0.6rem;
+    font-size: 0.78rem;
     padding: 0.4rem 0.6rem;
     white-space: normal;
     max-width: 140px;
@@ -972,7 +1258,7 @@ h1, h2, h3, h4, .font-display {
 }
 .trail-beyond__label {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: #71717a;
   margin-bottom: 0.6rem;
@@ -995,8 +1281,8 @@ h1, h2, h3, h4, .font-display {
 }
 .trail-beyond__km {
   font-weight: 400;
-  color: #a1a1aa;
-  font-size: 0.76rem;
+  color: var(--c-muted);
+  font-size: 0.8rem;
 }
 
 @media (max-width: 640px) {
@@ -1005,75 +1291,10 @@ h1, h2, h3, h4, .font-display {
   .trail-beyond__list li { flex-wrap: wrap; }
 }
 
-/* ── Welcome gate ──
-   Full-screen "Enter Mandir" threshold shown on every fresh page load —
-   the click it requires is also what unlocks the Namokar Mantra audio, since
-   browsers block unprompted autoplay but allow playback started from a
-   genuine user gesture. z-index 2000 sits above the chat FAB (1000) so
-   nothing behind the gate is reachable until it's dismissed. */
-.mandir-gate {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: mandirGateIn 0.6s ease both;
-}
-@keyframes mandirGateIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.mandir-gate__bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center 30%;
-}
-.mandir-gate__scrim {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 40%, hsla(220, 20%, 8%, 0.82) 0%, hsla(220, 20%, 6%, 0.96) 100%);
-}
-.mandir-gate__inner {
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  max-width: 480px;
-  padding: 2rem 1.5rem;
-}
-.mandir-gate__logo {
-  width: 56px;
-  height: 56px;
-  margin-bottom: 1.25rem;
-  filter: drop-shadow(0 0 18px hsla(43, 90%, 55%, 0.5));
-}
-.mandir-gate__eyebrow {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: hsl(var(--saffron));
-  margin-bottom: 0.85rem;
-}
-.mandir-gate__title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 6vw, 2.75rem);
-  color: hsl(var(--ivory));
-  margin-bottom: 1rem;
-  line-height: 1.15;
-}
-.mandir-gate__line {
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.72);
-  line-height: 1.7;
-  margin-bottom: 2rem;
-}
-.mandir-gate__btn {
-  font-size: 0.95rem;
-  padding: 0.85rem 2.25rem;
-}
+/* The full-screen "Begin Darshan" gate that used to live here has been
+   removed — it covered every route on load, locked body scroll, blocked
+   deep links and stranded keyboard users. The mantra is now an opt-in
+   control (see below) and the page is never hidden behind it. */
 
 /* ── Sticky Namokar Mantra control ──
    Bottom-left, mirroring the chat FAB's bottom-right placement so neither
@@ -1088,30 +1309,30 @@ h1, h2, h3, h4, .font-display {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  background: hsl(var(--charcoal));
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-dark);
+  border: 1px solid rgba(181, 139, 57, 0.4);
   border-radius: 999px;
-  padding: 0.4rem 0.9rem 0.4rem 0.4rem;
+  padding: 0.35rem 1rem 0.35rem 0.35rem;
   box-shadow: 0 6px 20px -6px rgba(0, 0, 0, 0.5);
 }
 .mandir-audio-bar__btn {
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: none;
-  background: linear-gradient(135deg, hsl(var(--gold-glow)), hsl(var(--gold)));
-  color: hsl(var(--charcoal));
+  background: var(--c-gold-light);
+  color: var(--c-maroon-deep);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
 }
 .mandir-audio-bar__label {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 249, 239, 0.86);
   white-space: nowrap;
 }
 
@@ -1122,17 +1343,17 @@ h1, h2, h3, h4, .font-display {
 
 /* ── Dharamshala property details ── */
 .dh-chip {
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #7a5a00;
-  background: rgba(184, 134, 11, 0.08);
-  border: 1px solid rgba(184, 134, 11, 0.25);
+  color: #8A6420;
+  background: rgba(181, 139, 57, 0.08);
+  border: 1px solid rgba(181, 139, 57, 0.25);
   border-radius: 999px;
   padding: 0.22rem 0.7rem;
 }
 .dh-badge {
   display: inline-block;
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1180,10 +1401,10 @@ h1, h2, h3, h4, .font-display {
   justify-content: space-between;
   gap: 1rem;
   padding: 1.4rem 1.75rem;
-  background: hsl(var(--charcoal));
+  background: var(--surface-dark);
 }
 .bk-eyebrow {
-  font-size: 0.64rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1223,7 +1444,7 @@ h1, h2, h3, h4, .font-display {
   gap: 0.3rem;
 }
 .bk-label {
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1244,8 +1465,8 @@ h1, h2, h3, h4, .font-display {
   border-color: hsl(var(--saffron));
   box-shadow: 0 0 0 3px hsla(var(--saffron) / 0.15);
 }
-.bk-hint { font-size: 0.73rem; color: #999; }
-.bk-error { font-size: 0.75rem; color: #B91C1C; font-weight: 500; }
+.bk-hint { font-size: 0.8rem; color: #6B5547; }
+.bk-error { font-size: 0.8rem; color: #B91C1C; font-weight: 500; }
 .bk-inline-note {
   font-size: 0.8rem;
   color: #7C2D12;
@@ -1260,11 +1481,11 @@ h1, h2, h3, h4, .font-display {
   gap: 0.6rem;
   align-items: flex-start;
   font-size: 0.82rem;
-  color: #444;
+  color: #3A241B;
   line-height: 1.55;
   cursor: pointer;
-  background: rgba(184, 134, 11, 0.05);
-  border: 1px solid rgba(184, 134, 11, 0.2);
+  background: rgba(181, 139, 57, 0.05);
+  border: 1px solid rgba(181, 139, 57, 0.2);
   border-radius: 6px;
   padding: 0.8rem 0.9rem;
 }
@@ -1304,16 +1525,16 @@ h1, h2, h3, h4, .font-display {
 .bk-btn--whatsapp { background: #25D366; color: #fff; }
 .bk-btn--ghost {
   background: none;
-  color: #555;
+  color: #3A241B;
   border: 1px solid rgba(17, 24, 39, 0.18);
 }
 .bk-btn--ghost:hover { background: #f4f4f5; }
 .bk-ref-label {
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #B8860B;
+  color: #8A6420;
 }
 .bk-ref {
   font-family: var(--font-display);
@@ -1335,11 +1556,11 @@ h1, h2, h3, h4, .font-display {
 }
 .bk-summary {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.76rem;
+  font-size: 0.8rem;
   line-height: 1.6;
   color: #333;
-  background: #FAF5EF;
-  border: 1px solid rgba(184, 134, 11, 0.2);
+  background: #FFFCF7;
+  border: 1px solid rgba(181, 139, 57, 0.2);
   border-radius: 6px;
   padding: 0.9rem 1rem;
   white-space: pre-wrap;
@@ -1347,7 +1568,7 @@ h1, h2, h3, h4, .font-display {
 }
 .bk-pending-note {
   font-size: 0.8rem;
-  color: #666;
+  color: #6B5547;
   font-style: italic;
   line-height: 1.55;
 }
@@ -1400,7 +1621,7 @@ h1, h2, h3, h4, .font-display {
   position: absolute;
   top: 0.75rem;
   left: 0.75rem;
-  font-size: 0.65rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1418,36 +1639,11 @@ h1, h2, h3, h4, .font-display {
 /* Museum-placard strip beneath the (now caption-free) photo — established /
    darshan / metro as three scannable cells, like an interpretive panel,
    rather than one run-on caption overlaid on the image itself. */
-.temple-card-placard {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: #FBF6EC;
-  border-bottom: 1px solid rgba(184, 134, 11, 0.15);
-}
-.temple-card-placard-cell {
-  padding: 0.65rem 0.5rem;
-  text-align: center;
-  border-right: 1px solid rgba(184, 134, 11, 0.15);
-}
-.temple-card-placard-cell:last-child {
-  border-right: none;
-}
-.temple-card-placard-label {
-  display: block;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #B8860B;
-  margin-bottom: 0.25rem;
-}
-.temple-card-placard-value {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: hsl(var(--charcoal));
-  line-height: 1.3;
-}
+
+
+
+
+
 .temple-card-actions {
   position: absolute;
   top: 0.65rem;
@@ -1476,19 +1672,19 @@ h1, h2, h3, h4, .font-display {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: #7a5a00;
-  background: rgba(184, 134, 11, 0.08);
-  border: 1px solid rgba(184, 134, 11, 0.25);
+  color: #8A6420;
+  background: rgba(181, 139, 57, 0.08);
+  border: 1px solid rgba(181, 139, 57, 0.25);
   border-radius: 999px;
   padding: 0.3rem 0.75rem;
   cursor: pointer;
   transition: var(--transition-fast);
 }
 .temple-card-show-on-map:hover {
-  background: rgba(184, 134, 11, 0.16);
-  border-color: rgba(184, 134, 11, 0.45);
+  background: rgba(181, 139, 57, 0.16);
+  border-color: rgba(181, 139, 57, 0.45);
 }
 
 /* ── /temples filter pills ── */
@@ -1502,14 +1698,14 @@ h1, h2, h3, h4, .font-display {
   font-weight: 600;
   padding: 0.5rem 1.1rem;
   border-radius: 999px;
-  border: 1px solid rgba(184, 134, 11, 0.25);
+  border: 1px solid rgba(181, 139, 57, 0.25);
   background: #fff;
-  color: #7a5a00;
+  color: #8A6420;
   cursor: pointer;
   transition: var(--transition-fast);
 }
 .temple-filter-pill:hover:not(.temple-filter-pill--active) {
-  background: rgba(184, 134, 11, 0.08);
+  background: rgba(181, 139, 57, 0.08);
 }
 .temple-filter-pill--active {
   background: linear-gradient(135deg, hsl(var(--saffron-glow)), hsl(var(--saffron)));
@@ -1573,7 +1769,7 @@ h1, h2, h3, h4, .font-display {
 }
 .temple-lightbox-caption {
   padding: 1.25rem 1.5rem;
-  background: #FAF5EF;
+  background: #FFFCF7;
 }
 .temple-lightbox-caption h3 {
   font-size: 1.15rem;
@@ -1582,12 +1778,12 @@ h1, h2, h3, h4, .font-display {
 }
 .temple-lightbox-location {
   font-size: 0.85rem;
-  color: #777;
+  color: #6B5547;
   margin-bottom: 0.3rem;
 }
 .temple-lightbox-hours {
   font-size: 0.82rem;
-  color: #B8860B;
+  color: #8A6420;
   font-weight: 600;
 }
 .temple-lightbox-counter {
@@ -1596,7 +1792,7 @@ h1, h2, h3, h4, .font-display {
   right: 0.85rem;
   background: rgba(0,0,0,0.55);
   color: #fff;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   padding: 0.2rem 0.55rem;
   border-radius: 4px;
 }
@@ -1682,18 +1878,18 @@ h1, h2, h3, h4, .font-display {
 .storyline__nav-btn {
   flex: 1;
   font-family: var(--font-body);
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: hsl(var(--gold));
   background: transparent;
-  border: 1px solid rgba(212, 175, 55, 0.4);
+  border: 1px solid rgba(181, 139, 57, 0.4);
   border-radius: 6px;
   padding: 0.45rem 0.5rem;
   cursor: pointer;
   transition: background-color 0.2s;
 }
-.storyline__nav-btn:hover:not(:disabled) { background: rgba(212, 175, 55, 0.12); }
+.storyline__nav-btn:hover:not(:disabled) { background: rgba(181, 139, 57, 0.12); }
 .storyline__nav-btn:disabled { cursor: default; }
 
 /* The act photograph lives in the sticky frame on desktop. Below the
@@ -1770,7 +1966,7 @@ h1, h2, h3, h4, .font-display {
   width: 100%;
   height: 460px;
   border-radius: 10px;
-  background: #faf5ef;
+  background: #FFFCF7;
   overflow: hidden;
 }
 /* Sepia applies to the basemap tiles only — markers sit in Leaflet's
@@ -1793,14 +1989,14 @@ h1, h2, h3, h4, .font-display {
   width: 100%;
   padding: 0.7rem 0.85rem;
   border-radius: 8px;
-  border: 1px solid rgba(184, 134, 11, 0.18);
-  background-color: #faf5ef;
+  border: 1px solid rgba(181, 139, 57, 0.18);
+  background-color: #FFFCF7;
   font: inherit;
   cursor: pointer;
   transition: border-color 0.2s, background-color 0.2s;
 }
 .heritage-map__list-item:hover {
-  border-color: rgba(184, 134, 11, 0.45);
+  border-color: rgba(181, 139, 57, 0.45);
   background-color: #f3e9d7;
 }
 
@@ -1812,7 +2008,7 @@ h1, h2, h3, h4, .font-display {
   font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 600;
-  color: #B8860B;
+  color: #8A6420;
   text-decoration: none;
 }
 .leaflet-popup-content a.chronicle-popup-link:hover {
@@ -1831,7 +2027,7 @@ h1, h2, h3, h4, .font-display {
 }
 .chronicle-pin span {
   transform: rotate(45deg);
-  font-size: 0.62rem;
+  font-size: 0.78rem;
   font-weight: 700;
   color: #fff;
   line-height: 1;
@@ -1849,7 +2045,7 @@ h1, h2, h3, h4, .font-display {
   bottom: 0;
   width: 3px;
   transform: translateX(-50%);
-  background: linear-gradient(180deg, #B8860B 0%, #F98015 100%);
+  background: linear-gradient(180deg, #8A6420 0%, #F98015 100%);
   border-radius: 2px;
 }
 .spine__row {
@@ -1874,7 +2070,7 @@ h1, h2, h3, h4, .font-display {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: hsl(var(--charcoal));
+  background: var(--surface-dark);
   border: 3px solid;
   box-shadow: 0 0 0 4px hsl(var(--charcoal));
 }
@@ -1938,7 +2134,7 @@ h1, h2, h3, h4, .font-display {
    accordion are plain Tailwind in the component; what's here is what
    Tailwind utilities alone can't express. */
 .dh2-page, .dh2-page input, .dh2-page select, .dh2-page textarea, .dh2-page button {
-  font-family: 'Plus Jakarta Sans', 'Outfit', sans-serif;
+  font-family: var(--font-body);
 }
 
 .dh2-card-img {
@@ -1949,7 +2145,10 @@ h1, h2, h3, h4, .font-display {
 }
 
 .dh2-scrim {
-  background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.55) 100%);
+  /* Reaches higher and darker than before: the card title is white, and on a
+     property with no verified photograph it sits over the pale sand
+     placeholder, where the old scrim left it at about 1.1:1. */
+  background: linear-gradient(180deg, rgba(36,26,20,0) 30%, rgba(36,26,20,0.45) 62%, rgba(36,26,20,0.88) 100%);
 }
 
 /* Booking drawer slide-in (DharamshalaBookingDrawer.jsx uses
@@ -1986,5 +2185,688 @@ h1, h2, h3, h4, .font-display {
   }
   .donate-causes-cards {
     display: block;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   HERO — asymmetric, photo beside the text rather than under it
+   ══════════════════════════════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  background: var(--c-ivory);
+  overflow: hidden;
+}
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+  padding-block: clamp(2.25rem, 4.5vw, 4rem);
+}
+.hero__copy { max-width: 38rem; }
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+.hero__eyebrow-rule { flex: 0 0 56px; }
+.hero__en {
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--c-lal);
+  margin: 0.4rem 0 1.2rem;
+}
+.hero__lede {
+  font-size: var(--step-1);
+  line-height: 1.75;
+  color: var(--c-muted);
+  max-width: var(--measure);
+}
+.hero__cta {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-top: 1.9rem;
+}
+.hero__media {
+  position: relative;
+  /* Bleeds to the right edge of the viewport — the container gutter is
+     cancelled on that side only. */
+  margin-right: calc(-1 * 2rem);
+}
+.hero__media img {
+  display: block;
+  width: 100%;
+  height: clamp(340px, 50vw, 600px);
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+.hero__frame {
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(255, 249, 239, 0.4);
+  pointer-events: none;
+}
+.hero__cap {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: rgba(67, 17, 16, 0.88);
+  color: var(--c-sand);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  padding: 0.5rem 1rem;
+}
+
+/* ── Darshan card ──
+   The single most-wanted piece of information on a temple site. It was
+   previously 9.6px inside a card placard; it is now the largest thing in
+   the hero after the headline. */
+.darshan-card {
+  margin-top: 2.2rem;
+  background: var(--c-ivory-pure);
+  border: var(--hairline);
+  border-left: 3px solid var(--c-lal);
+  padding: 1.15rem 1.35rem;
+  max-width: 31rem;
+}
+.darshan-card__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.4rem;
+}
+.darshan-card__head .deva { font-size: 1.05rem; color: var(--c-maroon); }
+.darshan-card__time {
+  font-family: var(--font-body);
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--c-ink);
+  font-variant-numeric: tabular-nums;
+}
+.darshan-card__meta {
+  font-size: 0.92rem;
+  color: var(--c-muted);
+  margin-top: 0.3rem;
+}
+
+@media (max-width: 1040px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .hero__media {
+    margin-inline: -2rem;
+    order: -1;
+  }
+  .hero__media img { height: clamp(250px, 46vw, 380px); }
+  .hero__copy { max-width: none; }
+}
+@media (max-width: 768px) {
+  .hero__media { margin-inline: -1.25rem; }
+  .hero__media img { object-position: 50% 38%; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   SECTION SYSTEM
+   The old homepage repeated one shape four times: centred eyebrow →
+   centred heading → centred 580px subtitle → grid → centred button. These
+   primitives exist so sections can differ from one another.
+   ══════════════════════════════════════════════════════════════════════ */
+.section { padding-block: var(--section-y); }
+.section--ivory { background: var(--c-ivory); }
+.section--raised { background: var(--c-ivory-pure); }
+.section--sand { background: var(--c-sand); }
+.section--dark { background: var(--surface-dark); color: rgba(255, 249, 239, 0.82); }
+.section--dark h1, .section--dark h2, .section--dark h3 { color: var(--c-ivory); }
+.section--dark .label-caps { color: var(--c-gold-light); }
+
+.sec-head { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
+.sec-head .label-caps { display: block; margin-bottom: 0.7rem; }
+.sec-head h2 { margin-bottom: 0.9rem; }
+.sec-head p {
+  font-size: var(--step-1);
+  line-height: 1.75;
+  color: var(--c-muted);
+  max-width: var(--measure);
+}
+.section--dark .sec-head p { color: rgba(255, 249, 239, 0.78); }
+
+/* ── Facts band ── */
+.facts {
+  background: var(--c-sand);
+  border-block: 1px solid rgba(181, 139, 57, 0.45);
+}
+.facts__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(138, 100, 32, 0.22);
+}
+.fact { background: var(--c-sand); padding: 1.5rem 1.1rem; text-align: center; }
+.fact dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-gold-on-sand);
+  margin-bottom: 0.35rem;
+}
+.fact dd {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--c-maroon);
+  line-height: 1.1;
+}
+.fact dd small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--c-brown);
+  margin-top: 0.25rem;
+}
+
+/* ── Split section (text + figure), either order ── */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+.split--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+.split__media img { width: 100%; height: clamp(300px, 36vw, 450px); object-fit: cover; }
+.split__media figcaption {
+  font-size: 0.82rem;
+  color: var(--c-muted);
+  padding-top: 0.6rem;
+  margin-top: 0.7rem;
+  border-top: 1px solid rgba(181, 139, 57, 0.4);
+}
+.section--dark .split__media figcaption { color: rgba(255, 249, 239, 0.6); }
+.pull-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  line-height: 1.5;
+  color: var(--c-maroon);
+  border-left: 2px solid var(--c-gold);
+  padding-left: 1.4rem;
+  margin: 1.7rem 0;
+}
+.prose p + p { margin-top: 1rem; }
+.prose { max-width: 38rem; }
+
+/* ── Stat row (dark bands) ── */
+.statrow { display: flex; gap: 2.2rem; flex-wrap: wrap; margin: 1.7rem 0; }
+.statrow div strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  color: var(--c-sand);
+  line-height: 1.1;
+}
+.statrow div span {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 249, 239, 0.6);
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   TEMPLE INDEX — an editorial list, not a card grid
+   Name first (the old cards put "1656 CE / 6:00 AM / 5 min walk" above the
+   temple's own name), timings legible, every row the same height.
+   ══════════════════════════════════════════════════════════════════════ */
+.tindex { border-top: 1px solid rgba(58, 36, 27, 0.16); }
+.tindex__row {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1.7fr) minmax(0, 0.9fr) 13rem;
+  gap: clamp(1rem, 2.5vw, 2rem);
+  align-items: center;
+  padding-block: 1.3rem;
+  border-bottom: 1px solid rgba(58, 36, 27, 0.16);
+  text-decoration: none;
+  color: inherit;
+  transition: background var(--transition-fast);
+}
+.tindex__row:hover { background: var(--c-ivory-pure); }
+.tindex__row:hover .tindex__name { color: var(--c-lal); }
+.tindex__n {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  /* --c-gold measures 2.98:1 on ivory. At 23.2px and regular weight these
+     numerals miss WCAG's large-text allowance by under a pixel, so they take
+     the deep gold (5.42:1) rather than the decorative one. */
+  color: var(--c-gold-deep);
+  font-variant-numeric: tabular-nums;
+}
+.tindex__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  color: var(--c-ink);
+  line-height: 1.3;
+  transition: color var(--transition-fast);
+}
+.tindex__loc { display: block; font-size: 0.9rem; color: var(--c-muted); margin-top: 0.15rem; }
+.tindex__est { font-size: 0.95rem; color: var(--c-brown); font-variant-numeric: tabular-nums; }
+.tindex__time {
+  text-align: right;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--c-maroon);
+  font-variant-numeric: tabular-nums;
+}
+.tindex__time span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--c-gold-deep);
+}
+.actions-row { margin-top: 2.1rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+
+/* ══════════════════════════════════════════════════════════════════════
+   FOOTER
+   ══════════════════════════════════════════════════════════════════════ */
+.site-footer {
+  background: var(--surface-dark);
+  color: rgba(255, 249, 239, 0.78);
+  /* Bottom padding clears the fixed Namokar bar and chat FAB (~75px). */
+  padding: clamp(3rem, 6vw, 4.5rem) 0 6rem;
+}
+.foot__rule { display: block; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.foot__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+  gap: clamp(1.8rem, 4vw, 3rem);
+}
+.foot__org {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--c-sand);
+  line-height: 1.4;
+  margin-bottom: 0.3rem;
+}
+.foot__org-en {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 249, 239, 0.72);
+  margin-bottom: 1rem;
+}
+.foot__address {
+  font-style: normal;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: rgba(255, 249, 239, 0.72);
+}
+.foot__contact { margin-top: 1.4rem; font-size: 0.93rem; }
+.foot__contact dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-gold-light);
+  margin-top: 0.9rem;
+}
+.foot__contact dd a {
+  color: var(--c-sand);
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+.foot__contact-note { color: rgba(255, 249, 239, 0.55); }
+.foot__pending { color: rgba(255, 249, 239, 0.5); line-height: 1.6; }
+
+.foot__head { margin-bottom: 0.9rem; }
+.foot__head .deva {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--c-sand);
+}
+.foot__head-en {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-gold-light);
+}
+.foot__col ul { list-style: none; }
+.foot__col ul a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-height: 42px;
+  font-size: 1rem;
+  color: rgba(255, 249, 239, 0.8);
+  text-decoration: none;
+}
+.foot__col ul a:hover { color: var(--c-sand); text-decoration: underline; }
+.foot__link-en {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 249, 239, 0.72);
+}
+.foot__donate { margin-top: 0.3rem; }
+.foot__bottom {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(181, 139, 57, 0.3);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: rgba(255, 249, 239, 0.55);
+}
+.foot__jai { color: var(--c-gold-light); }
+
+@media (max-width: 1040px) {
+  .split, .split--even { grid-template-columns: 1fr; }
+  .tindex__row { grid-template-columns: 3rem 1fr; row-gap: 0.4rem; }
+  .tindex__est { grid-column: 2; font-size: 0.88rem; color: var(--c-muted); }
+  .tindex__time { grid-column: 2; text-align: left; }
+  .foot__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .facts__grid { grid-template-columns: 1fr 1fr; }
+  .foot__grid { grid-template-columns: 1fr; }
+}
+
+/* ── Two-up service cards (replaces the 🏛️ / 📜 emoji cards) ── */
+.twoup {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.svc-card { display: flex; flex-direction: column; }
+.svc-card > img { width: 100%; height: 210px; object-fit: cover; }
+.svc-card__body {
+  padding: 1.5rem 1.4rem 1.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 1;
+}
+.svc-card__body h3 { color: var(--c-maroon); }
+.svc-card__body p { font-size: 1rem; color: var(--c-muted); }
+.svc-card__more {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--c-lal);
+  text-decoration: none;
+}
+.svc-card__more:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .twoup { grid-template-columns: 1fr; }
+}
+
+/* A service card with no photograph — used where no verified image of the
+   subject exists (the dharamshalas have image: null in their data, so a
+   borrowed temple photo would misrepresent them). Equal height to its
+   photographed neighbour, carried by a gold rule and more air instead. */
+.svc-card--noimg { justify-content: flex-start; }
+.svc-card__rule { display: block; margin: 0; }
+.svc-card--noimg .svc-card__body { padding-top: 2.1rem; gap: 0.85rem; }
+.svc-card--noimg .svc-card__body h3 { font-size: var(--step-3); }
+
+/* ══════════════════════════════════════════════════════════════════════
+   TEMPLE CARD
+   Name first, then the placard. Cards stretch to equal height in their
+   grid row, so a long name no longer leaves one card taller.
+   ══════════════════════════════════════════════════════════════════════ */
+.tcard-body {
+  padding: 1.35rem 1.5rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+.tcard-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.tcard-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--c-gold-deep);
+  font-weight: 500;
+}
+.tcard-featured {
+  flex-shrink: 0;
+  background: var(--c-lal);
+  color: #fff;
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--radius);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.tcard-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--c-ink);
+  line-height: 1.28;
+  margin-top: 0.15rem;
+}
+.tcard-name-en {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+.tcard-tagline {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--c-gold-deep);
+  margin-top: 0.3rem;
+}
+
+/* Placard: three cells, with darshan given the most room and the largest
+   value. Labels were 9.6px; they are now 0.76rem (12.9px) and the darshan
+   value is 1.05rem. */
+.temple-card-placard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin-top: auto;
+  background: rgba(181, 139, 57, 0.28);
+  border: 1px solid rgba(181, 139, 57, 0.28);
+  border-radius: var(--radius);
+  background-clip: padding-box;
+  overflow: hidden;
+}
+/* `margin-top: auto` bottom-aligns the placard so it lands on the same line
+   across a row of cards whose names run to one or two lines. The body's
+   0.45rem flex gap is the floor; :has() tops it up to ~1.05rem where the
+   card is short enough that auto collapses to zero. Browsers without :has()
+   just get the tighter floor. */
+.tcard-body > *:has(+ .temple-card-placard) { margin-bottom: 0.6rem; }
+/* Darshan spans the full width — these timings are long strings like
+   "5:00 – 11:00 AM, 6:30 – 8:30 PM" and were wrapping to four lines in a
+   third of a card. */
+.temple-card-placard-cell--darshan { grid-column: 1 / -1; }
+.temple-card-placard-cell {
+  background: var(--c-ivory);
+  padding: 0.6rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.temple-card-placard-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-gold-deep);
+}
+.temple-card-placard-label .deva {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  font-size: 0.82rem;
+}
+.temple-card-placard-value {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--c-brown);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+.temple-card-placard-value--lg {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--c-maroon);
+}
+
+.tcard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.9rem;
+}
+.tcard-view { font-size: 1rem; font-weight: 500; color: var(--c-lal); }
+
+/* Equal-height cards in any grid that holds them. */
+.heritage-card { height: 100%; }
+
+@media (max-width: 420px) {
+  .temple-card-placard { grid-template-columns: 1fr; }
+}
+
+/* Route-level code-splitting fallback. */
+.route-fallback {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-muted);
+  font-size: 1.05rem;
+}
+
+/* ── Chronicle chapter nav (/history) ──
+   The chronicle is ~13,000px on desktop and ~20,000px on a phone. That length
+   is genuine archival content, not padding, so the fix is navigation rather
+   than cuts. This strip sticks beneath the masthead and marks the chapter in
+   view. --header-h is measured, not guessed: the masthead is a 30px utility
+   strip over a 73px nav bar at desktop, and the utility strip's org name is
+   hidden under 640px. */
+:root { --header-h: 104px; }
+@media (max-width: 639px) { :root { --header-h: 96px; } }
+
+.chapter-anchor { scroll-margin-top: calc(var(--header-h) + 52px); }
+
+.chapter-nav {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 40;
+  background: var(--c-ivory-pure);
+  border-bottom: 1px solid rgba(181, 139, 57, 0.3);
+}
+.chapter-nav__list {
+  display: flex;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chapter-nav__list::-webkit-scrollbar { display: none; }
+
+.chapter-nav__link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.08rem;
+  min-height: var(--tap);
+  padding: 0.5rem 1.15rem;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--c-muted);
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+.chapter-nav__link:hover { color: var(--c-lal); background: rgba(154, 45, 36, 0.04); }
+.chapter-nav__hi { font-size: 0.95rem; font-weight: 500; line-height: 1.3; }
+.chapter-nav__en {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-gold-deep);
+  line-height: 1.3;
+}
+/* The active chapter is marked by weight and a rule as well as colour, so it
+   does not rely on hue alone (WCAG 1.4.1). */
+.chapter-nav__link[aria-current] {
+  color: var(--c-lal);
+  border-bottom-color: var(--c-lal);
+  background: rgba(154, 45, 36, 0.05);
+}
+.chapter-nav__link[aria-current] .chapter-nav__hi { font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-nav__link { transition: none; }
+}
+
+.chronicle-end { text-align: center; }
+.chronicle-end .sec-head { margin-left: auto; margin-right: auto; }
+.chronicle-end .sec-head p { margin-left: auto; margin-right: auto; }
+
+/* --c-gold-deep is 5.23:1 on ivory but only 3.93:1 on the sand band, so any
+   label that lands there takes the darker gold. */
+.section--sand .label-caps,
+.facts .label-caps { color: var(--c-gold-on-sand); }
+
+/* The itinerary separator sat at 0.85 alpha (3.94:1) and the footer bullets
+   at 0.75 on maroon (3.43:1). */
+.trail-itinerary__dot { color: var(--c-gold-deep); }
+
+/* Leaflet injects its attribution links at 15px tall, under WCAG 2.2 AA
+   2.5.8's 24px minimum. The links are required for OpenStreetMap licence
+   compliance so they cannot be removed; padding gives them a real hit area
+   without changing the type size or the control's footprint much. */
+.leaflet-control-attribution a {
+  display: inline-block;
+  padding: 5px 3px;
+  line-height: 1.2;
+}
+.leaflet-control-attribution { line-height: 1.2; }
+
+/* ── Mantra player on small screens ──
+   Below 768px the floating pill and the chat launcher were both fixed over a
+   390px-wide column, and the pill landed squarely on the darshan card — the
+   one thing a visitor comes to the homepage to read. The mantra is optional;
+   the timings are not. So on phones the player stops floating and sits in
+   the normal flow at the end of the page, leaving the chat launcher as the
+   only floating control. It stays reachable, and nothing is covered. */
+@media (max-width: 767px) {
+  .mandir-audio-bar {
+    position: static;
+    margin: 0 auto 2rem;
+    width: fit-content;
+    box-shadow: none;
   }
 }

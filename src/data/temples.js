@@ -55,6 +55,12 @@ const sabziMandiBarafKhanaMandirGallery = galleryOf(import.meta.glob('../assets/
  * @typedef {Object} Temple
  * @property {string} slug
  * @property {string} name
+ * @property {string} [nameHi] Devanagari rendering of `name`. These names
+ *   are Hindi to begin with — `name` is their romanisation — so this writes
+ *   them back in their own script rather than translating anything. The
+ *   exact official spelling of each is still pending Panchayat
+ *   confirmation; only Lal Mandir's and the Panchayat's own names have been
+ *   supplied verbatim (see lib/institution.js).
  * @property {string} established
  * @property {string} location
  * @property {number} lat
@@ -88,6 +94,7 @@ export const temples = [
   {
     slug: 'lal-mandir',
     name: 'Shree Digambar Jain Lal Mandir',
+    nameHi: 'श्री दिगम्बर जैन लाल मंदिर',
     established: '1656 CE',
     location: 'Chandni Chowk, opposite Red Fort',
     lat: 28.655778, lng: 77.236278, // exact — Wikipedia infobox, en.wikipedia.org/wiki/Sri_Digambar_Jain_Lal_Mandir
@@ -120,6 +127,7 @@ export const temples = [
   {
     slug: 'mori-gate-mandir',
     name: 'Shree Digambar Jain Mandir, Mori Gate',
+    nameHi: 'श्री दिगम्बर जैन मंदिर, मोरी गेट',
     established: 'Mughal era',
     location: 'Ram Bazar, Mori Gate, Delhi – 110006',
     lat: 28.664203, lng: 77.223739, // locality-level — OSM "Mori Gate" neighbourhood centroid (no street address available)
@@ -145,6 +153,7 @@ export const temples = [
   {
     slug: 'kucha-seth-chhota-mandir',
     name: 'Shree Digambar Jain Chhota Mandir, Kucha Seth',
+    nameHi: 'श्री दिगम्बर जैन छोटा मंदिर, कूचा सेठ',
     established: 'Mughal era',
     location: 'Kucha Seth, Dariba Kalan, Old Delhi',
     lat: 28.65370, lng: 77.23280, // on the real Kucha Seth lane (OSM-geocoded), offset from Bada Mandir — exact building not individually addressed
@@ -171,6 +180,7 @@ export const temples = [
   {
     slug: 'kucha-seth-bada-mandir',
     name: 'Shree Digambar Jain Bada Mandir, Kucha Seth',
+    nameHi: 'श्री दिगम्बर जैन बड़ा मंदिर, कूचा सेठ',
     established: '1828–1834 CE',
     location: 'Kucha Seth, Dariba Kalan, Old Delhi',
     lat: 28.65375, lng: 77.23330, // on the real Kucha Seth lane (OSM-geocoded: 28.6537,77.2330), offset from Chhota Mandir — exact building not individually addressed
@@ -198,6 +208,7 @@ export const temples = [
   {
     slug: 'naya-mandir',
     name: 'Shree Digambar Jain Naya Mandir',
+    nameHi: 'श्री दिगम्बर जैन नया मंदिर',
     established: '1807 CE',
     location: 'Dharampura, Old Delhi',
     lat: 28.652778, lng: 77.231778, // exact — Wikipedia infobox, en.wikipedia.org/wiki/Naya_Mandir
@@ -226,6 +237,7 @@ export const temples = [
   {
     slug: 'panchayati-mandir',
     name: 'Shree Agrawal Digambar Jain Panchayati Mandir',
+    nameHi: 'श्री अग्रवाल दिगम्बर जैन पंचायती मंदिर',
     established: 'Mughal era',
     location: 'Dharampura, Old Delhi',
     lat: 28.65330, lng: 77.23140, // in the real Dharampura lane cluster (OSM neighbourhood-geocoded, near Naya Mandir) — exact building not individually addressed
@@ -252,6 +264,7 @@ export const temples = [
   {
     slug: 'meru-jain-mandir',
     name: 'Shree Digambar Jain Meru Mandir',
+    nameHi: 'श्री दिगम्बर जैन मेरु मंदिर',
     established: '1845 CE',
     location: 'Old Delhi',
     lat: 28.65280, lng: 77.23230, // in the real Dharampura lane cluster (OSM neighbourhood-geocoded, near Naya Mandir) — exact building not individually addressed
@@ -280,6 +293,7 @@ export const temples = [
   {
     slug: 'sitaram-bazaar-mandir',
     name: 'Shree Digambar Jain Mandir, Sitaram Bazaar',
+    nameHi: 'श्री दिगम्बर जैन मंदिर, सीताराम बाज़ार',
     established: '1892 CE',
     location: '608, Kucha Pati Ram (Gali Inderwali), Sitaram Bazaar, Delhi – 110006',
     lat: 28.646232, lng: 77.230442, // OSM-geocoded — "Sitaram Bazar Road" centreline
@@ -307,6 +321,7 @@ export const temples = [
   {
     slug: 'raja-bazaar-mandir',
     name: 'Shree Agrawal Digambar Jain Mandir, Raja Bazaar',
+    nameHi: 'श्री अग्रवाल दिगम्बर जैन मंदिर, राजा बाज़ार',
     established: 'Early 19th century CE',
     location: 'Jain Mandir Marg, Raja Bazaar Road, Jaisinghpura, Connaught Place, New Delhi – 110001',
     lat: 28.632126, lng: 77.213793, // OSM-geocoded — "Jain Mandir Marg," literally the lane named after this temple
@@ -333,6 +348,7 @@ export const temples = [
   {
     slug: 'patparganj-mandir',
     name: 'Shree Digambar Jain Mandir, Patparganj',
+    nameHi: 'श्री दिगम्बर जैन मंदिर, पटपड़गंज',
     established: 'c. 17th century (~350–400 years old)',
     location: 'Patparganj Village, East Delhi',
     lat: 28.611592, lng: 77.290564, // locality-level — OSM "Patparganj" administrative-area centroid (no street address available)
@@ -364,6 +380,7 @@ export const temples = [
   {
     slug: 'sabzi-mandi-baraf-khana-mandir',
     name: 'Shree Digambar Jain Mandir, Sabzi Mandi Baraf Khana',
+    nameHi: 'श्री दिगम्बर जैन मंदिर, सब्ज़ी मंडी बर्फ़ खाना',
     established: 'Pre-Independence heritage (Bagichi Babaji / Bhattarakji)',
     location: 'Bagichi Babaji, Baraf Khana, 3711–3962 Roshanara Road, Arya Pura, Old Subzi Mandi, North Delhi — 110007',
     lat: 28.669170, lng: 77.204430, // locality-level estimate — "Sabzi Mandi" itself isn't in OSM's index; cross-referenced against Roshanara Road/Pul Bangash, the nearest confirmed landmarks
@@ -394,6 +411,7 @@ export const temples = [
   {
     slug: 'delhi-gate-mandir',
     name: 'Shree Digambar Jain Mandir, Delhi Gate',
+    nameHi: 'श्री दिगम्बर जैन मंदिर, दिल्ली गेट',
     established: 'Mughal era',
     location: '281, Delhi Gate, New Delhi – 110002',
     lat: 28.639221, lng: 77.240810, // OSM-geocoded — "Delhi Gate" (the historic gate itself)

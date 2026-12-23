@@ -53,7 +53,10 @@ export default function TempleLightboxModal({ temple, images, initialIndex = 0, 
       )}
 
       <div className="temple-lightbox-content" onClick={(e) => e.stopPropagation()}>
-        <img src={images[index]} alt={temple.name} className="temple-lightbox-image" />
+        <img src={images[index]} alt={temple.name} className="temple-lightbox-image"
+            loading="lazy"
+            decoding="async"
+          />
         <div className="temple-lightbox-caption">
           <h3>{temple.name}</h3>
           <p className="temple-lightbox-location">{temple.location}</p>
@@ -66,7 +69,7 @@ export default function TempleLightboxModal({ temple, images, initialIndex = 0, 
               target="_blank"
               rel="noopener noreferrer"
               className="btn-saffron"
-              style={{ boxShadow: 'none', fontSize: '0.8rem', padding: '0.6rem 1.25rem', marginTop: '0.75rem', display: 'inline-block' }}
+              style={{ boxShadow: 'none', fontSize: '0.875rem', padding: '0.6rem 1.25rem', marginTop: '0.75rem', display: 'inline-block' }}
             >
               Photos & Directions on Google Maps ↗
             </a>

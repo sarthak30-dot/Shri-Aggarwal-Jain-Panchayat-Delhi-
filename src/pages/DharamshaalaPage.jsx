@@ -75,10 +75,10 @@ function FilterPill({ active, onClick, children }) {
       onClick={onClick}
       aria-pressed={active}
       className={
-        'rounded-full border px-3.5 py-1.5 text-[0.82rem] font-semibold transition-colors ' +
+        'rounded-full border px-4 py-2 text-[0.875rem] font-semibold transition-colors min-h-[44px] ' +
         (active
-          ? 'border-amber-500 bg-amber-500 text-white'
-          : 'border-zinc-300 bg-white text-zinc-600 hover:border-amber-400 hover:text-amber-700 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:border-amber-400 dark:hover:text-amber-300')
+          ? 'border-[#D4B16A] bg-[#D4B16A] text-[#431110]'
+          : 'border-[rgba(212,177,106,0.45)] bg-transparent text-[#F0E2C8] hover:border-[#D4B16A] hover:text-[#FFF9EF]')
       }
     >
       {children}
@@ -105,12 +105,12 @@ function PropertyCard({ place, onBook }) {
         )}
         <div className="dh2-scrim pointer-events-none absolute inset-0" />
 
-        <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[0.7rem] font-semibold text-white backdrop-blur-sm">
+        <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[0.78rem] font-semibold text-white backdrop-blur-sm">
           {place.location}
         </span>
 
         {isInquiry && (
-          <span className="absolute right-3 top-3 rounded-full bg-amber-500 px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-wide text-white">
+          <span className="absolute right-3 top-3 rounded-full bg-[#9A2D24] px-2.5 py-1 text-[0.78rem] font-bold uppercase tracking-wide text-white">
             Visit by Inquiry
           </span>
         )}
@@ -122,12 +122,12 @@ function PropertyCard({ place, onBook }) {
 
       {/* Body */}
       <div className="flex flex-1 flex-col gap-3 px-4 py-4">
-        <div className="flex items-start gap-1.5 text-[0.82rem] text-zinc-500 dark:text-zinc-400">
+        <div className="flex items-start gap-1.5 text-[0.875rem] text-zinc-500 dark:text-zinc-400">
           <MapPinIcon size={14} />
           <span>{place.nearestLandmarkOrMetro}</span>
         </div>
 
-        <p className="text-[0.86rem] leading-relaxed text-zinc-600 dark:text-zinc-300">{place.tagline}</p>
+        <p className="text-[0.95rem] leading-relaxed text-zinc-600 dark:text-zinc-300">{place.tagline}</p>
 
         <div className="flex flex-wrap gap-1.5">
           {place.amenities.map((a) => {
@@ -135,7 +135,7 @@ function PropertyCard({ place, onBook }) {
             return (
               <span
                 key={a}
-                className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1 text-[0.72rem] font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-zinc-50 px-2 py-1 text-[0.875rem] font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
               >
                 <Icon size={12} />
                 {a}
@@ -156,7 +156,7 @@ function PropertyCard({ place, onBook }) {
           <button
             type="button"
             onClick={() => onBook(place.id)}
-            className="flex-1 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 px-3.5 py-2 text-[0.84rem] font-semibold text-white transition-opacity hover:opacity-90"
+            className="flex-1 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 px-3.5 py-2 text-[0.875rem] font-semibold text-white transition-opacity hover:opacity-90"
           >
             {isInquiry ? 'Inquire About Visit' : 'Request Booking'}
           </button>
@@ -164,7 +164,7 @@ function PropertyCard({ place, onBook }) {
             href={place.mapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center rounded-lg border border-zinc-300 px-3 py-2 text-[0.82rem] font-semibold text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
+            className="flex items-center rounded-lg border border-zinc-300 px-3 py-2 text-[0.875rem] font-semibold text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
           >
             Directions
           </a>
@@ -181,8 +181,8 @@ function GuidelineItem({ Icon, title, children }) {
         <Icon size={15} />
       </span>
       <div>
-        <p className="text-[0.84rem] font-semibold text-zinc-800 dark:text-zinc-100">{title}</p>
-        <p className="text-[0.8rem] leading-relaxed text-zinc-500 dark:text-zinc-400">{children}</p>
+        <p className="text-[0.875rem] font-semibold text-zinc-800 dark:text-zinc-100">{title}</p>
+        <p className="text-[0.875rem] leading-relaxed text-zinc-500 dark:text-zinc-400">{children}</p>
       </div>
     </div>
   );
@@ -203,24 +203,30 @@ export default function DharamshaalaPage() {
   }, [filter]);
 
   return (
-    <div className="dh2-page min-h-screen bg-white pt-[90px] dark:bg-zinc-950">
+    <div className="dh2-page min-h-screen bg-white dark:bg-zinc-950">
 
-      {/* Compact hero */}
-      <div className="border-b border-zinc-200 py-8 dark:border-zinc-800 md:py-10">
+      {/* Page header, on the same deep maroon band the other sections use. */}
+      <div style={{ backgroundColor: 'var(--surface-dark)' }} className="py-10 md:py-14">
         <div className="container-heritage">
-          <h1 className="text-2xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 md:text-3xl">
-            Dharamshalas &amp; Rest Houses
+          <span className="label-caps" style={{ color: 'var(--c-gold-light)', display: 'block', marginBottom: '0.6rem' }}>
+            <span className="deva">यात्री सेवा</span> · Yatri Seva
+          </span>
+          <h1 className="deva" style={{ color: 'var(--c-ivory)', fontSize: 'clamp(1.9rem, 3.6vw, 2.8rem)', lineHeight: 1.2, marginBottom: '0.4rem' }}>
+            धर्मशालाएँ एवं यात्री निवास
           </h1>
-          <p className="mt-1.5 max-w-2xl text-[0.92rem] text-zinc-500 dark:text-zinc-400">
+          <p style={{ color: 'var(--c-gold-light)', fontSize: '1rem', marginBottom: '0.9rem' }}>
+            Dharamshalas &amp; Rest Houses
+          </p>
+          <p className="max-w-2xl" style={{ color: 'rgba(255,249,239,0.82)', fontSize: '1rem', lineHeight: 1.7 }}>
             Yatri seva for pilgrims travelling to Delhi and Shri Mahaveerji — rooms and visits arranged directly
             through the Panchayat Office.
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[0.82rem] font-semibold text-zinc-600 dark:text-zinc-300">
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[0.875rem] font-semibold" style={{ color: 'rgba(255,249,239,0.78)' }}>
             <span>4 Properties</span>
-            <span className="text-zinc-300 dark:text-zinc-600">•</span>
+            <span style={{ color: 'var(--c-gold-light)' }}>•</span>
             <span>Delhi &amp; Shri Mahaveerji</span>
-            <span className="text-zinc-300 dark:text-zinc-600">•</span>
+            <span style={{ color: 'var(--c-gold-light)' }}>•</span>
             <span>Yatri Seva</span>
           </div>
 
@@ -243,7 +249,7 @@ export default function DharamshaalaPage() {
             ))}
           </div>
           {filtered.length === 0 && (
-            <p className="py-10 text-center text-[0.9rem] text-zinc-400">No properties match this filter.</p>
+            <p className="py-10 text-center text-[0.95rem] text-zinc-400">No properties match this filter.</p>
           )}
         </div>
       </section>
@@ -259,7 +265,7 @@ export default function DharamshaalaPage() {
               aria-expanded={guidelinesOpen}
               className="flex w-full items-center justify-between bg-transparent px-5 py-4 text-left"
             >
-              <span className="text-[0.95rem] font-bold text-zinc-900 dark:text-zinc-50">Yatri Stay Guidelines</span>
+              <span className="text-[1rem] font-bold text-zinc-900 dark:text-zinc-50">Yatri Stay Guidelines</span>
               <ChevronDownIcon
                 size={18}
                 color="#71717a"
@@ -284,8 +290,8 @@ export default function DharamshaalaPage() {
           </div>
 
           <div className="rounded-2xl border border-zinc-200 bg-white p-5 dark:border-zinc-700 dark:bg-zinc-900">
-            <p className="text-[0.95rem] font-bold text-zinc-900 dark:text-zinc-50">Panchayat Office</p>
-            <div className="mt-3 flex flex-col gap-2.5 text-[0.84rem] text-zinc-600 dark:text-zinc-300">
+            <p className="text-[1rem] font-bold text-zinc-900 dark:text-zinc-50">Panchayat Office</p>
+            <div className="mt-3 flex flex-col gap-2.5 text-[0.875rem] text-zinc-600 dark:text-zinc-300">
               <div className="flex items-start gap-2">
                 <MapPinIcon size={15} />
                 <span>2513-15, Dharampura, Chandni Chowk, Delhi 110006</span>
@@ -303,7 +309,7 @@ export default function DharamshaalaPage() {
                   href={`https://wa.me/${panchayatConfig.officeWhatsApp}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex w-fit items-center gap-2 rounded-lg bg-[#25D366] px-3.5 py-2 text-[0.82rem] font-semibold text-white"
+                  className="mt-1 inline-flex w-fit items-center gap-2 rounded-lg bg-[#25D366] px-3.5 py-2 text-[0.875rem] font-semibold text-white"
                 >
                   <WhatsAppIcon size={15} color="#fff" /> Message on WhatsApp
                 </a>

@@ -140,11 +140,11 @@ export default function HeritageMapSection() {
 
         <span
           style={{
-            fontSize: '0.7rem',
+            fontSize: '0.78rem',
             fontWeight: 700,
             letterSpacing: '0.22em',
             textTransform: 'uppercase',
-            color: '#B8860B',
+            color: '#8A6420',
             display: 'block',
             marginBottom: '0.6rem',
           }}
@@ -161,7 +161,7 @@ export default function HeritageMapSection() {
         >
           Mapped Across Shahjahanabad
         </h2>
-        <p style={{ fontSize: '0.92rem', color: '#777', lineHeight: 1.7, maxWidth: '42rem', marginBottom: '1.75rem' }}>
+        <p style={{ fontSize: '0.95rem', color: '#6B5547', lineHeight: 1.7, maxWidth: '42rem', marginBottom: '1.75rem' }}>
           Filter by era, then select any temple to fly there and read its archival record.
         </p>
 
@@ -177,11 +177,11 @@ export default function HeritageMapSection() {
                 aria-selected={active}
                 onClick={() => setActiveFilter(f.id)}
                 style={{
-                  fontSize: '0.8rem',
+                  fontSize: '0.875rem',
                   fontWeight: 600,
                   color: active ? '#fff' : '#7A5C12',
-                  backgroundColor: active ? '#B8860B' : 'transparent',
-                  border: '1.5px solid rgba(184,134,11,0.45)',
+                  backgroundColor: active ? '#8A6420' : 'transparent',
+                  border: '1.5px solid rgba(181, 139, 57,0.45)',
                   borderRadius: '24px',
                   padding: '0.45rem 1.05rem',
                   cursor: 'pointer',
@@ -209,17 +209,17 @@ export default function HeritageMapSection() {
               >
                 <span style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: ERA_META[t.eraGroup].color, flexShrink: 0, marginTop: '0.35rem' }} />
                 <span style={{ textAlign: 'left' }}>
-                  <span style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: 'hsl(var(--charcoal))', lineHeight: 1.35 }}>
+                  <span style={{ display: 'block', fontSize: '0.95rem', fontWeight: 600, color: 'hsl(var(--charcoal))', lineHeight: 1.35 }}>
                     {t.name}
                   </span>
-                  <span style={{ display: 'block', fontSize: '0.74rem', color: '#8A7B5C', marginTop: '0.15rem', lineHeight: 1.45 }}>
+                  <span style={{ display: 'block', fontSize: '0.875rem', color: 'var(--c-muted)', marginTop: '0.15rem', lineHeight: 1.45 }}>
                     {t.address}
                   </span>
                 </span>
               </button>
             ))}
             {!visibleTemples.length && (
-              <p style={{ fontSize: '0.85rem', color: '#999', padding: '1rem' }}>No temples in this era band.</p>
+              <p style={{ fontSize: '0.95rem', color: '#6B5547', padding: '1rem' }}>No temples in this era band.</p>
             )}
           </div>
         </div>

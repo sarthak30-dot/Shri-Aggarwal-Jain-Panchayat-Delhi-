@@ -365,7 +365,13 @@ export default function ChatWidget() {
             <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         ) : (
-          <span style={{ fontSize: '1.4rem', lineHeight: 1 }}>🙏</span>
+          /* A speech bubble, not an emoji. The folded-hands emoji read as
+             decoration rather than a control, and rendered in a different
+             visual language on every platform. */
+          <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20.5 11.3a7.9 7.9 0 0 1-8.5 7.8 9 9 0 0 1-2.5-.4L4 20.5l1.3-4a7.6 7.6 0 0 1-1.8-4.9 7.9 7.9 0 0 1 8.5-7.8 8 8 0 0 1 8.5 7.5Z" />
+            <path d="M9 11.5h.01M12 11.5h.01M15 11.5h.01" />
+          </svg>
         )}
       </button>
 
@@ -374,10 +380,10 @@ export default function ChatWidget() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             <div className="chat-avatar">वी</div>
             <div>
-              <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#FFF7E6', fontFamily: 'var(--font-display)' }}>
+              <div style={{ fontWeight: 700, fontSize: '1rem', color: '#FFF7E6', fontFamily: 'var(--font-display)' }}>
                 Veer
               </div>
-              <div style={{ fontSize: '0.7rem', color: '#FFD27A', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: '0.78rem', color: '#D4B16A', letterSpacing: '0.04em' }}>
                 Jain Heritage Guide · Panchayat, Old Delhi
               </div>
             </div>
@@ -391,7 +397,7 @@ export default function ChatWidget() {
               <p style={{ fontSize: '1rem', fontWeight: 600, color: 'hsl(var(--charcoal))', marginBottom: '0.5rem' }}>
                 Jai Jinendra 🙏
               </p>
-              <p style={{ fontSize: '0.85rem', color: '#666', lineHeight: 1.5, marginBottom: '1.25rem' }}>
+              <p style={{ fontSize: '0.95rem', color: '#6B5547', lineHeight: 1.5, marginBottom: '1.25rem' }}>
                 Ask me anything about the {templeCount} temples, the Birds Hospital, or Jain philosophy — in any language.
               </p>
               <div className="chat-suggestions">

@@ -118,7 +118,7 @@ const metroIcon = () =>
   L.divIcon({
     className: '',
     html: `<div class="trail-pin trail-pin--metro"><span>M</span></div>`,
-    iconSize: [22, 22],
+    iconSize: [26, 26],
     iconAnchor: [11, 11],
     popupAnchor: [0, -14],
   });
@@ -275,7 +275,7 @@ export default function TempleTrailMap({ focusRequest } = {}) {
         [leg.to.lat, leg.to.lng],
       ];
       L.polyline(path, {
-        color: '#d97706',
+        color: '#9A2D24',
         weight: 3,
         opacity: 0.85,
         dashArray: '2 10',
@@ -424,7 +424,7 @@ export default function TempleTrailMap({ focusRequest } = {}) {
         </p>
 
         <div className="trail-info-banner">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B8860B" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="trail-info-banner__icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A6420" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="trail-info-banner__icon">
             <circle cx="12" cy="12" r="9" /><line x1="12" y1="11" x2="12" y2="16" /><line x1="12" y1="7.5" x2="12" y2="7.5" />
           </svg>
           <div>

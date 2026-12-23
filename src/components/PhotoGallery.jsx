@@ -44,7 +44,7 @@ export default function PhotoGallery({ images, title }) {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(min(130px, 100%), 1fr))',
           gap: '0.6rem',
         }}
       >
@@ -119,7 +119,7 @@ export default function PhotoGallery({ images, title }) {
             ›
           </button>
 
-          <div style={{ position: 'absolute', bottom: '1.5rem', color: 'rgba(255,255,255,0.6)', fontSize: '0.85rem' }}>
+          <div style={{ position: 'absolute', bottom: '1.5rem', color: 'rgba(255,255,255,0.6)', fontSize: '0.95rem' }}>
             {activeIndex + 1} / {validImages.length}
           </div>
         </div>

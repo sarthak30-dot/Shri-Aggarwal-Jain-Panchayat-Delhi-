@@ -9,9 +9,9 @@ export default function HistoryHero() {
     <section
       className="border-b-[3px]"
       style={{
-        background: 'linear-gradient(135deg, hsl(var(--charcoal)) 0%, #2C1810 55%, #3B2415 100%)',
-        borderBottomColor: 'hsl(var(--saffron))',
-        padding: '4.5rem 0 4rem',
+        background: 'var(--surface-dark)',
+        borderBottomColor: 'var(--c-gold)',
+        padding: 'clamp(3rem, 6vw, 5rem) 0 clamp(3rem, 5vw, 4.5rem)',
       }}
     >
       <div className="container-heritage">
@@ -22,15 +22,15 @@ export default function HistoryHero() {
             <span
               className="block"
               style={{
-                fontSize: '0.7rem',
+                fontSize: '0.78rem',
                 fontWeight: 700,
                 letterSpacing: '0.25em',
                 textTransform: 'uppercase',
-                color: 'hsl(var(--saffron))',
+                color: 'var(--c-gold-light)',
                 marginBottom: '1rem',
               }}
             >
-              Shahjahanabad Archival Record
+              <span className="deva">शाहजहाँनाबाद का अभिलेख</span> · Shahjahanabad Archival Record
             </span>
 
             <h1
@@ -39,16 +39,29 @@ export default function HistoryHero() {
                 fontSize: 'clamp(2rem, 4vw, 3.1rem)',
                 color: 'hsl(var(--ivory))',
                 lineHeight: 1.15,
-                marginBottom: '1.25rem',
+                marginBottom: '0.6rem',
+                textWrap: 'balance',
               }}
+              className="deva"
             >
-              Historic Jain Temples of Old Delhi
+              पुरानी दिल्ली के ऐतिहासिक जैन मंदिर
             </h1>
 
             <p
               style={{
+                fontSize: '1rem',
+                letterSpacing: '0.04em',
+                color: 'var(--c-gold-light)',
+                marginBottom: '1.4rem',
+              }}
+            >
+              Historic Jain Temples of Old Delhi
+            </p>
+
+            <p
+              style={{
                 fontSize: '1.02rem',
-                color: 'rgba(255,255,255,0.72)',
+                color: 'rgba(255,249,239,0.80)',
                 lineHeight: 1.85,
                 marginBottom: '2.25rem',
                 maxWidth: '34rem',
@@ -66,8 +79,8 @@ export default function HistoryHero() {
                   key={label}
                   style={{
                     background: 'rgba(255,255,255,0.04)',
-                    border: '1px solid rgba(212,175,55,0.28)',
-                    borderRadius: '10px',
+                    border: '1px solid rgba(181, 139, 57,0.38)',
+                    borderRadius: 'var(--radius)',
                     padding: '1rem 1.15rem',
                   }}
                 >
@@ -75,7 +88,7 @@ export default function HistoryHero() {
                     style={{
                       fontFamily: 'var(--font-display)',
                       fontSize: '1.75rem',
-                      color: 'hsl(var(--gold))',
+                      color: 'var(--c-gold-light)',
                       lineHeight: 1,
                     }}
                   >
@@ -83,8 +96,8 @@ export default function HistoryHero() {
                   </p>
                   <p
                     style={{
-                      fontSize: '0.68rem',
-                      color: 'rgba(255,255,255,0.55)',
+                      fontSize: '0.78rem',
+                      color: 'rgba(255,249,239,0.72)',
                       letterSpacing: '0.1em',
                       textTransform: 'uppercase',
                       marginTop: '0.45rem',
@@ -102,8 +115,8 @@ export default function HistoryHero() {
           <figure
             style={{
               margin: 0,
-              border: '1px solid rgba(212,175,55,0.45)',
-              borderRadius: '12px',
+              border: '1px solid rgba(181, 139, 57,0.45)',
+              borderRadius: 'var(--radius)',
               padding: '0.6rem',
               background: 'rgba(255,255,255,0.03)',
               boxShadow: '0 18px 48px rgba(0,0,0,0.42)',
@@ -116,11 +129,11 @@ export default function HistoryHero() {
             />
             <figcaption
               style={{
-                fontSize: '0.66rem',
+                fontSize: '0.78rem',
                 fontWeight: 600,
                 letterSpacing: '0.16em',
                 textTransform: 'uppercase',
-                color: 'hsl(var(--gold))',
+                color: 'var(--c-gold-light)',
                 textAlign: 'center',
                 marginTop: '0.75rem',
                 paddingBottom: '0.2rem',
