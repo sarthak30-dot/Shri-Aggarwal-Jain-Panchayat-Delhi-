@@ -5,6 +5,7 @@ import TempleImageFallback from './TempleImageFallback';
 import TempleLightboxModal from './TempleLightboxModal';
 import { MaximizeIcon, MapPinIcon } from './icons';
 import { TRAIL_ORDER } from '../data/temples';
+import { thumbUrl } from '../data/thumbManifest';
 
 function TempleCard({ temple, onShowOnMap }) {
   const navigate = useNavigate();
@@ -31,6 +32,8 @@ function TempleCard({ temple, onShowOnMap }) {
     onShowOnMap?.(temple.slug);
   };
 
+  const thumbSrc = thumbUrl(temple.image);
+
   return (
     <div
       className="heritage-card"
@@ -45,6 +48,14 @@ function TempleCard({ temple, onShowOnMap }) {
         {hasPhoto ? (
           <img
             src={temple.image}
+            /* The card renders at roughly 370px wide but the source files are
+               1200-1600px, because the same photographs serve the detail
+               pages and the lightbox. The 640w companion covers the card; the
+               full file stays the large-viewport candidate. thumbUrl returns
+               null when no companion was generated, and srcset is then
+               omitted entirely rather than pointing at a missing file. */
+            srcSet={thumbSrc ? `${thumbSrc} 640w, ${temple.image} 1300w` : undefined}
+            sizes={thumbSrc ? '(max-width: 700px) 100vw, 400px' : undefined}
             alt={temple.nameHi || temple.name}
             className="temple-card-img"
             width="1200"

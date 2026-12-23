@@ -20,7 +20,9 @@ export default function LibraryPage() {
             objectPosition: 'center top',
             filter: 'brightness(0.7)',
           }}
-        />
+            loading="lazy"
+            decoding="async"
+          />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(23,27,33,0.9) 0%, rgba(23,27,33,0.1) 55%)' }} />
         <div
           className="container-heritage"

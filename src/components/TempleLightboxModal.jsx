@@ -53,7 +53,10 @@ export default function TempleLightboxModal({ temple, images, initialIndex = 0, 
       )}
 
       <div className="temple-lightbox-content" onClick={(e) => e.stopPropagation()}>
-        <img src={images[index]} alt={temple.name} className="temple-lightbox-image" />
+        <img src={images[index]} alt={temple.name} className="temple-lightbox-image"
+            loading="lazy"
+            decoding="async"
+          />
         <div className="temple-lightbox-caption">
           <h3>{temple.name}</h3>
           <p className="temple-lightbox-location">{temple.location}</p>

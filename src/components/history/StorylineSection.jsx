@@ -203,7 +203,9 @@ export default function StorylineSection() {
                     aria-hidden={i !== activeIndex}
                     className="storyline__frame-img"
                     style={{ opacity: i === activeIndex ? 1 : 0 }}
-                  />
+            loading="lazy"
+            decoding="async"
+          />
                 ))}
               </div>
 

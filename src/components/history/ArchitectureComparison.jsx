@@ -118,7 +118,9 @@ export default function ArchitectureComparison() {
                   aria-hidden={photo.src !== viewerPhoto.src}
                   className="architecture__stage-img"
                   style={{ opacity: photo.src === viewerPhoto.src ? 1 : 0 }}
-                />
+            loading="lazy"
+            decoding="async"
+          />
               ))}
             </div>
             <figcaption style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.6)', marginTop: '0.75rem', lineHeight: 1.5, padding: '0 0.3rem 0.2rem' }}>

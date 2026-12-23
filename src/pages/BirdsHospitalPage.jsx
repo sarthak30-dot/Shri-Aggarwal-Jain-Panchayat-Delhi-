@@ -251,7 +251,9 @@ export default function BirdsHospitalPage() {
                   alt="Charity Birds Hospital exterior, Kinari Bazaar"
                   className="w-full h-full object-cover"
                   style={{ objectPosition: '60% 40%' }}
-                />
+            loading="lazy"
+            decoding="async"
+          />
               </div>
             </div>
             <div className="mt-2.5 text-center text-[0.78rem] tracking-wide uppercase text-[#6B5547]">

@@ -1,0 +1,77 @@
+// Generated: 640px-wide companions in public/thumbs/ for the card grids.
+// A stem is listed only if the file was actually written, so an srcset
+// built from this can never point at a missing candidate.
+export const THUMB_STEMS = new Set([
+  "01",
+  "02",
+  "03",
+  "20260920_110959",
+  "20260920_111426",
+  "20260920_111752",
+  "20260920_111759",
+  "20260920_111831",
+  "20260920_113611",
+  "20260920_113615",
+  "20260920_113642",
+  "20260920_114615",
+  "20260920_114624",
+  "20260920_114631",
+  "20260920_120012",
+  "20260920_120217",
+  "20260920_120301",
+  "IMG20260322143901",
+  "IMG20260322143907",
+  "IMG20260322143917",
+  "IMG20260515183323",
+  "IMG20260628160011",
+  "IMG20260628160015",
+  "IMG20260628160052",
+  "bada_mandir_real_web",
+  "birds_hospital",
+  "birds_hospital_2",
+  "birds_hospital_2_web",
+  "birds_hospital_web",
+  "chota_mandir_darshan_web",
+  "chota_mandir_real_web",
+  "delhi_gate_mandir_darshan_web",
+  "hero_lal_mandir",
+  "hero_lal_mandir_web",
+  "kinari-bazaar-jain",
+  "lal-mandir-2018",
+  "lal-mandir-exterior",
+  "lal_mandir_interior_real_web",
+  "lal_mandir_jhanki",
+  "lal_mandir_jhanki_web",
+  "lal_mandir_real_web",
+  "library_sahitya_sadhan_web",
+  "meru_mandir_real_web",
+  "mori_gate_mandir_darshan_web",
+  "naya-mandir-exterior",
+  "naya_mandir_darshan_web",
+  "panchayati_mandir_real_web",
+  "patparganj_mandir_gate_web",
+  "raja-00",
+  "raja-01",
+  "raja-02",
+  "raja_bazaar_mandir_real_web",
+  "sabzi_mandi_baraf_khana_facade_web",
+  "temple_lal_mandir",
+  "temple_lal_mandir_2",
+  "temple_lal_mandir_2_web",
+  "temple_lal_mandir_web",
+  "temple_naya_mandir",
+  "temple_naya_mandir_2",
+  "temple_naya_mandir_2_web",
+  "temple_naya_mandir_carving",
+  "temple_naya_mandir_carving_web",
+  "temple_naya_mandir_interior",
+  "temple_naya_mandir_web"
+]);
+
+/** Strips Vite's content hash so a built asset URL maps back to its source stem. */
+export function thumbUrl(src) {
+  if (!src || typeof src !== 'string') return null;
+  const file = src.split('/').pop().split('?')[0];
+  const stem = file.replace(/\.[^.]+$/, '').replace(/-[A-Za-z0-9_-]{8}$/, '');
+  return THUMB_STEMS.has(stem) ? `/thumbs/${stem}.jpg` : null;
+}

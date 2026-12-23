@@ -41,11 +41,19 @@ const LAL_MANDIR_MAPS_URL = 'https://maps.google.com/maps?cid=154255955772223123
 // backstop regardless of which photo happens to be behind it.
 export default function BirdsHospitalHero() {
   const [activeIndex, setActiveIndex] = useState(0);
+  // Every backdrop used to be in the DOM from first paint, so the browser
+  // fetched all of them at once. The carousel only ever advances by one, so
+  // a high-water mark is enough to say which have been shown: index i is
+  // mounted once maxSeen has reached it. The first view costs one image.
+  const [maxSeen, setMaxSeen] = useState(0);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
     const id = setInterval(() => {
-      setActiveIndex((i) => (i + 1) % HERO_PHOTOS.length);
+      i = (i + 1) % HERO_PHOTOS.length;
+      setActiveIndex(i);
+      setMaxSeen((m) => Math.max(m, i));
     }, AUTO_ADVANCE_MS);
     return () => clearInterval(id);
   }, []);
@@ -54,14 +62,17 @@ export default function BirdsHospitalHero() {
 
   return (
     <div className="relative overflow-hidden" style={{ backgroundColor: '#431110' }}>
-      {HERO_PHOTOS.map((photo) => (
+      {HERO_PHOTOS.map((photo, i) => (
+        i > maxSeen ? null : (
         <img
           key={photo.slug}
           src={photo.src}
+          loading={i === 0 ? 'eager' : 'lazy'}
+          decoding="async"
           alt={photo.alt}
           className="absolute inset-0 w-full h-full object-cover animate-ken-burns transition-opacity duration-[1200ms] ease-in-out"
           style={{ opacity: photo.slug === activeSlug ? 1 : 0 }}
-        />
+        />)
       ))}
 
       {/* Same 4-stop recipe as the Temples hero: a warm-grey mid-tone

@@ -50,6 +50,8 @@ export default function DonatePage() {
             src={causesBanner}
             alt="Where your donation goes — Shri Digambar Jain Panchayat, Old Delhi. Temple Restoration: preserving Mughal-era stonework, frescoes and 12 heritage temples. Birds Hospital: free medicines, surgeries, ambulances and 24/7 avian care. Schools & Pathshala: free Jain education, scripture, language and values. Dharamshala Upkeep: pilgrim rest houses for devotees travelling for darshan."
             className="donate-causes-banner"
+            loading="lazy"
+            decoding="async"
           />
 
           <div className="donate-causes-cards">
