@@ -1,58 +1,72 @@
-# Redesign — deliverables index
+# Redesign — श्री दिगम्बर जैन लाल मंदिर, चांदनी चौक
 
-Work carried out 23 December 2026 on branch `claude/trusting-carson-ugstl9`.
-Nothing has been deployed and nothing has been pushed.
+Work on branch `claude/trusting-carson-ugstl9`.
+**Nothing has been pushed to the remote or deployed.**
 
-**Recoverable baseline:** git tag `baseline-before-redesign` → `7f6aaf3`.
-`git checkout baseline-before-redesign` restores the site exactly as it was.
+---
 
 ## Documents
 
-| | Phase | File |
-|---|---|---|
-| 1 | Tooling, plugins, MCP connectors — what's installable and what isn't | [`01-tooling-report.md`](01-tooling-report.md) |
-| 2 | Audit of the existing website | [`02-audit.md`](02-audit.md) |
-| 3 | Design research — and an honest account of its limits | [`03-research.md`](03-research.md) |
-| 4–5 | Fifteen directions, five shortlisted, scoring matrix, recommendation | [`04-concepts-and-scoring.md`](04-concepts-and-scoring.md) |
+| | |
+|---|---|
+| [01 · Tooling report](01-tooling-report.md) | What was asked for, what could be installed (nothing), and the commands to run locally |
+| [02 · Audit](02-audit.md) | Measured audit of the existing site |
+| [03 · Research](03-research.md) | Design-reference research, and why it returned zero |
+| [04 · Concepts and scoring](04-concepts-and-scoring.md) | 15 directions, 5 shortlisted, scored out of 100 |
+| [05 · Design system](05-design-system.md) | Palette, typography, tokens, components |
+| [06 · Testing report](06-testing-report.md) | 9 widths × 10 routes, Hindi rendering, keyboard, links |
+| [07 · Accessibility and performance](07-accessibility-and-performance.md) | WCAG 2.2 AA, contrast, page weight |
+| [08 · Critique rounds](08-critique-rounds.md) | Three passes: visual, UX, professional quality |
+| [09 · Summary and limitations](09-summary-and-limitations.md) | What changed, and what is still missing |
 
-## Homepage previews
+## Previews
 
-Three standalone, fully responsive homepages built from the Panchayat's real
-content and real photographs. Open the HTML directly, or view the captures.
-
-| Concept | Source | Desktop | Mobile |
-|---|---|---|---|
-| **A — लाल पत्थर · Lal Patthar** (recommended, 92/100) | [`previews/a-lal-patthar.html`](../../previews/a-lal-patthar.html) | [capture](screenshots/previews/A-desktop.jpg) | [capture](screenshots/previews/A-mobile.jpg) |
-| **B — श्वेत · Shwet** (87/100) | [`previews/b-shwet.html`](../../previews/b-shwet.html) | [capture](screenshots/previews/B-desktop.jpg) | [capture](screenshots/previews/B-mobile.jpg) |
-| **C — दर्शन · Darshan** (78/100) | [`previews/c-darshan.html`](../../previews/c-darshan.html) | [capture](screenshots/previews/C-desktop.jpg) | [capture](screenshots/previews/C-mobile.jpg) |
-
-To view them locally:
+Three homepage directions, viewable locally:
 
 ```bash
-cd previews && python3 -m http.server 4180
+npx vite preview --outDir previews --port 4180
+# or just open previews/index.html in a browser
 ```
 
-Then open <http://127.0.0.1:4180/>.
+| | Score | |
+|---|---|---|
+| [A · Lal Patthar](../../previews/a-lal-patthar.html) | **92/100** | **Chosen** — red sandstone editorial |
+| [B · Shwet](../../previews/b-shwet.html) | 87/100 | Ivory spiritual minimalism |
+| [C · Darshan](../../previews/c-darshan.html) | 78/100 | Photographic, image-led |
 
-## Before — the existing site
+## Screenshots
 
-Captured from a local production build (the live Vercel URL is blocked from
-this container).
+- [`screenshots/before/`](screenshots/before/) — 13 captures of the baseline
+- [`screenshots/after/`](screenshots/after/) — 13 captures of the redesign
 
-- [Home, desktop](screenshots/before/desktop-home.jpg) ·
-  [tablet](screenshots/before/tablet-home.jpg) ·
-  [mobile](screenshots/before/mobile-home.jpg)
-- [Temples](screenshots/before/desktop-temples.jpg) ·
-  [History](screenshots/before/desktop-history.jpg) ·
-  [Donate](screenshots/before/desktop-donate.jpg)
+Both sets are full-page, desktop (1440 px) and mobile (390 px), scrolled
+through before capture so lazily loaded images are present.
 
-Note: the Home, Temples and History captures all show the same screen. That
-is not a mistake — it is the splash gate described in the audit, which covers
-every route on load.
+---
 
-## Still to come (pending your choice of direction)
+## Headline numbers
 
-- Phase 6 — the design system written up as tokens and components
-- Phases 7–9 — redesign rolled out across all 12 pages
-- Phases 10–11 — testing at nine widths, WCAG 2.2 AA, three critique rounds
-- Phase 12 — before/after comparison and final reports
+| | Before | After |
+|---|---|---|
+| Homepage weight | 7.52 MB | **1.55 MB** |
+| `/temples` weight | 12.72 MB | **2.15 MB** |
+| Contrast failures (10 routes) | 136 | **4**, all false positives |
+| Responsive problems (9 widths × 10 routes) | 36 | **0 of 90** |
+| Smallest text on the site | 8.8 px | **12 px** |
+| Lint problems | 24 | **17** |
+
+---
+
+## Restoring the original
+
+The baseline is tagged. Nothing was overwritten.
+
+```bash
+git checkout baseline-before-redesign
+```
+
+To compare any file against it:
+
+```bash
+git diff baseline-before-redesign -- src/index.css
+```
