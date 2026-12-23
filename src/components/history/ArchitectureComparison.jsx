@@ -99,7 +99,7 @@ export default function ArchitectureComparison() {
           <figure
             style={{
               margin: 0,
-              border: '1px solid rgba(212,175,55,0.45)',
+              border: '1px solid rgba(181, 139, 57,0.45)',
               borderRadius: '12px',
               padding: '0.6rem',
               backgroundColor: 'rgba(255,255,255,0.03)',
@@ -143,8 +143,8 @@ export default function ArchitectureComparison() {
                         display: 'flex',
                         gap: '0.85rem',
                         alignItems: 'flex-start',
-                        background: active ? 'rgba(212,175,55,0.1)' : 'rgba(255,255,255,0.03)',
-                        border: `1px solid ${active ? 'rgba(212,175,55,0.45)' : 'rgba(255,255,255,0.08)'}`,
+                        background: active ? 'rgba(181, 139, 57,0.1)' : 'rgba(255,255,255,0.03)',
+                        border: `1px solid ${active ? 'rgba(181, 139, 57,0.45)' : 'rgba(255,255,255,0.08)'}`,
                         borderRadius: '10px',
                         padding: '0.9rem 1rem',
                         cursor: 'pointer',

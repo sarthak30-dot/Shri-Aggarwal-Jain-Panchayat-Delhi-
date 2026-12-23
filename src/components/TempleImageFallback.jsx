@@ -60,7 +60,7 @@ export default function TempleImageFallback({ compact = false, googleMapsUrl }) 
           href={googleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ fontSize: '0.76rem', fontWeight: 600, color: '#B8860B', textDecoration: 'underline' }}
+          style={{ fontSize: '0.76rem', fontWeight: 600, color: '#8A6420', textDecoration: 'underline' }}
         >
           See Community Photos on Google Maps ↗
         </a>

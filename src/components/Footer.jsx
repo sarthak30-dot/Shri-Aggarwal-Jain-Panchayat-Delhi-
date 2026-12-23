@@ -1,90 +1,106 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
+import { PANCHAYAT, LAL_MANDIR } from '../lib/institution';
+import { panchayatConfig } from '../lib/panchayat-config';
+
+// The footer is where a religious institution states who it is. This one
+// previously read "Heritage Connect Delhi" and carried no address, no
+// contact and no registered name.
+//
+// Contact details come from panchayat-config.js, which deliberately holds
+// nulls until the Panchayat verifies them. Nothing here invents a phone
+// number or an email — a field that isn't confirmed renders as a note
+// saying so, not as a plausible-looking placeholder.
+const templeLinks = [
+  { hi: 'सभी १२ मंदिर', en: 'All 12 temples', to: '/temples' },
+  { hi: 'इतिहास',       en: 'History',        to: '/history' },
+];
+
+const serviceLinks = [
+  { hi: 'पक्षी चिकित्सालय', en: 'Birds Hospital', to: '/birds-hospital' },
+  { hi: 'धर्मशालाएँ',       en: 'Dharamshalas',   to: '/dharamshala' },
+  { hi: 'पुस्तकालय',        en: 'Library',        to: '/library' },
+  { hi: 'विद्यालय',         en: 'Schools',        to: '/schools' },
+];
+
+const FooterColumn = ({ titleHi, titleEn, links }) => (
+  <div className="foot__col">
+    <h2 className="foot__head">
+      <span className="deva">{titleHi}</span>
+      <span className="foot__head-en">{titleEn}</span>
+    </h2>
+    <ul>
+      {links.map((l) => (
+        <li key={l.to}>
+          <Link to={l.to}>
+            <span className="deva">{l.hi}</span>
+            <span className="foot__link-en">{l.en}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
 
 const Footer = () => (
-  <footer
-    style={{
-      backgroundColor: 'hsl(var(--charcoal))',
-      color: 'hsl(var(--ivory))',
-      // Bottom padding is 6rem, not the 3rem a footer would otherwise need:
-      // the Namokar Mantra bar and chat FAB are fixed to the viewport
-      // bottom (~75px tall including their own offset), so at max scroll
-      // they'd otherwise sit directly over the copyright line below.
-      padding: '5rem 0 6rem 0',
-      borderTop: '1px solid rgba(255, 255, 255, 0.06)',
-    }}
-  >
+  <footer className="site-footer">
     <div className="container-heritage">
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-          gap: '3rem',
-          paddingBottom: '3rem',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-        }}
-      >
-        <div>
-          <h4 style={{ fontSize: '1.4rem', color: '#FFD27A', marginBottom: '0.75rem' }}>Heritage Connect Delhi</h4>
-          <p style={{ fontSize: '0.85rem', color: 'rgba(255, 255, 255, 0.6)', lineHeight: 1.65 }}>
-            Preserving heritage, serving life, and acting as custodians of Delhi's Mughal-era Jain sanctuaries since 1656 CE.
-          </p>
+      <span className="rule-gold foot__rule" aria-hidden="true" />
+
+      <div className="foot__grid">
+        <div className="foot__identity">
+          <h2 className="foot__org deva">{PANCHAYAT.nameHi}</h2>
+          <p className="foot__org-en">{PANCHAYAT.nameEn}</p>
+          <address className="foot__address">
+            <span className="deva">{PANCHAYAT.addressHi}</span>
+            <br />
+            <span className="deva">{LAL_MANDIR.fullHi}</span>
+          </address>
+
+          <dl className="foot__contact">
+            {panchayatConfig.birdsHospitalHelpline && (
+              <>
+                <dt className="deva">पक्षी चिकित्सालय हेल्पलाइन</dt>
+                <dd>
+                  <a href={`tel:${panchayatConfig.birdsHospitalHelpline}`}>
+                    {panchayatConfig.birdsHospitalHelpline}
+                  </a>
+                  <span className="foot__contact-note deva"> · २४ घंटे</span>
+                </dd>
+              </>
+            )}
+            {panchayatConfig.officePhone ? (
+              <>
+                <dt className="deva">पंचायत कार्यालय</dt>
+                <dd><a href={`tel:${panchayatConfig.officePhone}`}>{panchayatConfig.officePhone}</a></dd>
+              </>
+            ) : (
+              <>
+                <dt className="deva">पंचायत कार्यालय</dt>
+                <dd className="foot__pending deva">
+                  संपर्क नंबर पंचायत द्वारा पुष्टि के बाद प्रकाशित किया जाएगा
+                </dd>
+              </>
+            )}
+          </dl>
         </div>
 
-        <div>
-          <h5 style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#FFD27A', marginBottom: '1.25rem' }}>
-            Explore
-          </h5>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-            {[
-              { label: 'All 12 Temples', to: '/temples' },
-              { label: 'Birds Hospital', to: '/birds-hospital' },
-              { label: 'Dharamshalas', to: '/dharamshala' },
-              { label: 'Library', to: '/library' },
-              { label: 'Schools', to: '/schools' },
-            ].map((l) => (
-              <Link
-                key={l.label}
-                to={l.to}
-                style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.6)', textDecoration: 'none', transition: 'color 0.2s' }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = '#FFD27A')}
-                onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.6)')}
-              >
-                {l.label}
-              </Link>
-            ))}
-          </div>
-        </div>
+        <FooterColumn titleHi="मंदिर" titleEn="Temples" links={templeLinks} />
+        <FooterColumn titleHi="सेवाएँ" titleEn="Services" links={serviceLinks} />
 
-        <div>
-          <h5 style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#FFD27A', marginBottom: '1.25rem' }}>
-            Support
-          </h5>
-          <Link
-            to="/donate"
-            className="btn-saffron"
-            style={{ display: 'inline-block', boxShadow: 'none', fontSize: '0.85rem', padding: '0.6rem 1.25rem' }}
-          >
-            Donate Now
+        <div className="foot__col">
+          <h2 className="foot__head">
+            <span className="deva">सहयोग</span>
+            <span className="foot__head-en">Support</span>
+          </h2>
+          <Link to="/donate" className="btn-saffron foot__donate">
+            <span className="deva">दान करें</span>
           </Link>
         </div>
       </div>
 
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '1rem',
-          paddingTop: '2rem',
-          fontSize: '0.75rem',
-          color: 'rgba(255, 255, 255, 0.45)',
-        }}
-      >
-        <span>&copy; 2026 Shri Digambar Jain Panchayat, Old Delhi. All rights reserved.</span>
-        <span style={{ fontSize: '0.85rem', color: '#FFD27A' }}>Jai Jinendra 🙏</span>
+      <div className="foot__bottom">
+        <span className="deva">© {new Date().getFullYear()} {PANCHAYAT.fullHi}</span>
+        <span className="deva foot__jai">जय जिनेन्द्र</span>
       </div>
     </div>
   </footer>

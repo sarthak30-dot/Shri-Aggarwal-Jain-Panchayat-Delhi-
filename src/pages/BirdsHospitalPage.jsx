@@ -163,9 +163,9 @@ const sevaCards = [
   {
     slug: 'icu-medicines',
     Icon: HeartPulseIcon,
-    medallionAccent: '#D95D24',
+    medallionAccent: '#9A2D24',
     tagLabel: 'Critical Care',
-    tagClass: 'bg-orange-50 text-[#D95D24] border-orange-200/70',
+    tagClass: 'bg-orange-50 text-[#9A2D24] border-orange-200/70',
     title: 'Sponsor ICU Medicines',
     desc: 'Stock essential medicines and trauma supplies for critically injured birds in the avian ICU.',
     chips: ['Medicines', 'Dressings', 'ICU Supplies'],
@@ -184,7 +184,7 @@ const sevaCards = [
 
 export default function BirdsHospitalPage() {
   return (
-    <div style={{ paddingTop: '90px', minHeight: '100vh' }}>
+    <div style={{ minHeight: '100vh' }}>
 
       {/* Hero — Directional Backdrop, auto-advancing through all 4 real
           photos; see BirdsHospitalHero.jsx */}
@@ -192,15 +192,15 @@ export default function BirdsHospitalPage() {
 
       {/* Stats — overlaps the hero's bottom edge so there's no blank band */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 -mt-8 relative z-20 mb-8">
-        <div className="bg-[#FFFDF9] border border-amber-500/25 rounded-2xl shadow-md overflow-hidden">
+        <div className="bg-[#FFFCF7] border border-amber-500/25 rounded-2xl shadow-md overflow-hidden">
           <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-amber-900/10">
             {stats.map((s) => (
               <div key={s.label} className="px-5 py-4 flex items-center gap-3.5">
-                <div className="w-10 h-10 rounded-full bg-orange-50 text-[#D95D24] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-orange-50 text-[#9A2D24] flex items-center justify-center shrink-0">
                   <s.Icon size={20} color="currentColor" strokeWidth={1.8} />
                 </div>
                 <div>
-                  <div className="text-2xl lg:text-3xl font-bold text-[#D95D24] leading-tight" style={{ fontFamily: 'var(--font-display)' }}>
+                  <div className="text-2xl lg:text-3xl font-bold text-[#9A2D24] leading-tight" style={{ fontFamily: 'var(--font-display)' }}>
                     {s.number}
                   </div>
                   <div className="text-xs sm:text-sm font-medium text-stone-600">
@@ -215,9 +215,9 @@ export default function BirdsHospitalPage() {
 
       {/* Story */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-10">
-        <div className="bg-[#FAF6EE] border border-amber-900/15 rounded-2xl overflow-hidden shadow-sm grid lg:grid-cols-12 items-stretch">
+        <div className="bg-[#FFFCF7] border border-amber-900/15 rounded-2xl overflow-hidden shadow-sm grid lg:grid-cols-12 items-stretch">
           <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center">
-            <div className="text-xs font-bold tracking-wider uppercase text-[#D95D24] mb-1">
+            <div className="text-xs font-bold tracking-wider uppercase text-[#9A2D24] mb-1">
               The Story &middot; Est. 1929
             </div>
             <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 leading-[1.15] mb-3">
@@ -244,7 +244,7 @@ export default function BirdsHospitalPage() {
             </div>
           </div>
           <div className="lg:col-span-5 min-h-[260px] lg:min-h-full p-6 sm:p-7 flex flex-col bg-[#F4EEE1] border-t border-amber-900/15 lg:border-t-0 lg:border-l">
-            <div className="flex-1 min-h-[180px] rounded-sm overflow-hidden shadow-[0_10px_24px_-12px_rgba(0,0,0,0.25)] border border-amber-900/20 bg-[#FFFDF9] p-1.5">
+            <div className="flex-1 min-h-[180px] rounded-sm overflow-hidden shadow-[0_10px_24px_-12px_rgba(0,0,0,0.25)] border border-amber-900/20 bg-[#FFFCF7] p-1.5">
               <div className="w-full h-full overflow-hidden rounded-[2px]">
                 <img
                   src={imgBirdsHospital}
@@ -265,10 +265,10 @@ export default function BirdsHospitalPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
           <div>
-            <div className="text-xs font-bold tracking-wider uppercase text-[#D95D24]">First-Aid &amp; Intake Guide</div>
+            <div className="text-xs font-bold tracking-wider uppercase text-[#9A2D24]">First-Aid &amp; Intake Guide</div>
             <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 leading-tight">Found an Injured Bird?</h2>
           </div>
-          <span className="bg-[#FAF6EE] border border-amber-900/15 text-stone-700 text-xs font-medium px-3 py-1 rounded-full">
+          <span className="bg-[#FFFCF7] border border-amber-900/15 text-stone-700 text-xs font-medium px-3 py-1 rounded-full">
             4-Step Rescue Journey &middot; Open 24/7
           </span>
         </div>
@@ -277,12 +277,12 @@ export default function BirdsHospitalPage() {
           {rescueSteps.map(({ step, image, alt, title, desc, tag }, i) => (
             <div
               key={step}
-              className="bg-[#FFFDF9] border border-amber-900/15 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-amber-600/40 transition-all flex flex-col animate-fade-in-up"
+              className="bg-[#FFFCF7] border border-amber-900/15 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-amber-600/40 transition-all flex flex-col animate-fade-in-up"
               style={{ animationDelay: `${i * 100}ms` }}
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden border-b border-amber-900/10 bg-[#FAF6EE]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden border-b border-amber-900/10 bg-[#FFFCF7]">
                 <img src={image} alt={alt} loading="lazy" className="w-full h-full object-cover object-top" />
-                <span className="absolute top-3 left-3 bg-[#1A1410]/85 backdrop-blur-sm text-amber-300 text-xs font-bold px-2.5 py-1 rounded-full">
+                <span className="absolute top-3 left-3 bg-[#431110]/85 backdrop-blur-sm text-amber-300 text-xs font-bold px-2.5 py-1 rounded-full">
                   {step}
                 </span>
               </div>
@@ -291,7 +291,7 @@ export default function BirdsHospitalPage() {
                   <h3 className="font-display font-bold text-lg text-stone-900 leading-snug mb-1.5">{title}</h3>
                   <p className="text-[13.5px] leading-[1.45] text-stone-600 mb-3">{desc}</p>
                 </div>
-                <span className="text-[11px] font-semibold text-[#D95D24] bg-orange-50/80 border border-orange-200/60 px-2.5 py-1 rounded-md self-start">
+                <span className="text-[11px] font-semibold text-[#9A2D24] bg-orange-50/80 border border-orange-200/60 px-2.5 py-1 rounded-md self-start">
                   {tag}
                 </span>
               </div>
@@ -299,14 +299,14 @@ export default function BirdsHospitalPage() {
           ))}
         </div>
 
-        <div className="mt-5 bg-[#FAF6EE] border border-amber-900/15 rounded-2xl p-4 sm:px-6">
+        <div className="mt-5 bg-[#FFFCF7] border border-amber-900/15 rounded-2xl p-4 sm:px-6">
           <div className="text-[11px] font-bold tracking-wider uppercase text-stone-500 mb-3">
             Critical First-Aid Tips Before You Arrive
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:divide-x divide-amber-900/10">
             {firstAidTips.map(({ Icon, title, text }, i) => (
               <div key={title} className={`flex items-start gap-3 ${i > 0 ? 'md:pl-4' : ''}`}>
-                <IconChip Icon={Icon} accent="#D95D24" size={32} />
+                <IconChip Icon={Icon} accent="#9A2D24" size={32} />
                 <div>
                   <p className="text-sm font-bold text-stone-900 mb-0.5">{title}</p>
                   <p className="text-xs text-stone-600 leading-snug">{text}</p>
@@ -321,17 +321,17 @@ export default function BirdsHospitalPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
           <div>
-            <div className="text-xs font-bold tracking-wider uppercase text-[#D95D24]">Guiding Principles</div>
+            <div className="text-xs font-bold tracking-wider uppercase text-[#9A2D24]">Guiding Principles</div>
             <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 leading-tight">Ahimsa &amp; Abhay Daan</h2>
           </div>
-          <span className="text-xs font-medium text-stone-600 bg-[#FAF6EE] border border-amber-900/15 px-3 py-1 rounded-full">
+          <span className="text-xs font-medium text-stone-600 bg-[#FFFCF7] border border-amber-900/15 px-3 py-1 rounded-full">
             Non-Violence &middot; Vegetarian Care &middot; Freedom
           </span>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
           {/* Card 1 — Vegetarian Nutrition */}
-          <div className="bg-[#FFFDF9] border border-amber-900/15 rounded-2xl p-5 flex flex-col justify-between">
+          <div className="bg-[#FFFCF7] border border-amber-900/15 rounded-2xl p-5 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2.5 mb-1">
                 <IconChip Icon={LeafIcon} accent="#4A7C3C" />
@@ -344,7 +344,7 @@ export default function BirdsHospitalPage() {
                   { Icon: AppleIcon, label: 'Fruits' },
                   { Icon: CarrotIcon, label: 'Vegetables' },
                 ].map(({ Icon, label }) => (
-                  <div key={label} className="flex items-center gap-2 bg-[#FAF6EE] border border-amber-900/10 rounded-lg px-2.5 py-1.5">
+                  <div key={label} className="flex items-center gap-2 bg-[#FFFCF7] border border-amber-900/10 rounded-lg px-2.5 py-1.5">
                     <IconChip Icon={Icon} accent="#4A7C3C" size={26} />
                     <span className="text-xs font-medium text-stone-700">{label}</span>
                   </div>
@@ -363,7 +363,7 @@ export default function BirdsHospitalPage() {
           <div className="bg-[#FDF5EB] border border-amber-600/30 rounded-2xl p-5 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2.5 mb-1">
-                <IconChip Icon={AlertIcon} accent="#D95D24" />
+                <IconChip Icon={AlertIcon} accent="#9A2D24" />
                 <span className="font-bold text-stone-900">Found a Bird of Prey?</span>
               </div>
               <div className="my-3 space-y-2">
@@ -393,13 +393,13 @@ export default function BirdsHospitalPage() {
           </div>
 
           {/* Card 3 — Vow of Freedom / Abhay Daan */}
-          <div className="bg-[#FFFDF9] border border-amber-900/15 rounded-2xl p-5 flex flex-col justify-between">
+          <div className="bg-[#FFFCF7] border border-amber-900/15 rounded-2xl p-5 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2.5 mb-1">
                 <IconChip Icon={DoveIcon} accent="#0E7490" />
                 <span className="font-bold text-stone-900">Abhay Daan &mdash; Freedom</span>
               </div>
-              <div className="my-3 flex items-center justify-between gap-1 text-center bg-[#FAF6EE] rounded-xl p-3 border border-amber-900/10">
+              <div className="my-3 flex items-center justify-between gap-1 text-center bg-[#FFFCF7] rounded-xl p-3 border border-amber-900/10">
                 {[
                   { Icon: HeartPulseIcon, label: 'Heal', accent: '#B8542A' },
                   { Icon: SunIcon, label: 'Rooftop Release', accent: '#CA8A04' },
@@ -425,7 +425,7 @@ export default function BirdsHospitalPage() {
         </div>
 
         {/* Sanctuary Etiquette */}
-        <div className="mt-4 bg-[#FAF6EE] border border-amber-900/15 rounded-2xl p-4 sm:px-6">
+        <div className="mt-4 bg-[#FFFCF7] border border-amber-900/15 rounded-2xl p-4 sm:px-6">
           <div className="text-[11px] font-bold tracking-wider uppercase text-stone-500 mb-3">Sanctuary Etiquette</div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:divide-x divide-amber-900/10">
             {[
@@ -449,10 +449,10 @@ export default function BirdsHospitalPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
           <div>
-            <div className="text-xs font-bold tracking-wider uppercase text-[#D95D24]">What We Do</div>
+            <div className="text-xs font-bold tracking-wider uppercase text-[#9A2D24]">What We Do</div>
             <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 leading-tight">Services</h2>
           </div>
-          <span className="bg-[#FAF6EE] border border-amber-900/15 text-stone-700 text-xs font-medium px-3 py-1 rounded-full">
+          <span className="bg-[#FFFCF7] border border-amber-900/15 text-stone-700 text-xs font-medium px-3 py-1 rounded-full">
             100% Free Avian Care &middot; Around the Clock
           </span>
         </div>
@@ -461,24 +461,24 @@ export default function BirdsHospitalPage() {
           {services.map(({ step, Icon, image, alt, title, desc, tag }, i) => (
             <div
               key={step}
-              className="bg-[#FFFDF9] border border-amber-900/15 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-amber-600/40 transition-all flex flex-col sm:flex-row items-stretch animate-fade-in-up"
+              className="bg-[#FFFCF7] border border-amber-900/15 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-amber-600/40 transition-all flex flex-col sm:flex-row items-stretch animate-fade-in-up"
               style={{ animationDelay: `${i * 100}ms` }}
             >
-              <div className="relative sm:w-48 md:w-52 shrink-0 aspect-[4/3] sm:aspect-auto sm:min-h-[240px] bg-[#FAF6EE] overflow-hidden border-b sm:border-b-0 sm:border-r border-amber-900/10">
+              <div className="relative sm:w-48 md:w-52 shrink-0 aspect-[4/3] sm:aspect-auto sm:min-h-[240px] bg-[#FFFCF7] overflow-hidden border-b sm:border-b-0 sm:border-r border-amber-900/10">
                 <img src={image} alt={alt} loading="lazy" className="w-full h-full object-cover object-top" />
-                <span className="absolute top-3 left-3 bg-[#1A1410]/85 backdrop-blur-sm text-amber-300 text-xs font-bold px-2.5 py-1 rounded-full">
+                <span className="absolute top-3 left-3 bg-[#431110]/85 backdrop-blur-sm text-amber-300 text-xs font-bold px-2.5 py-1 rounded-full">
                   {step}
                 </span>
               </div>
               <div className="p-5 flex flex-col justify-between flex-1">
                 <div>
-                  <span className="w-8 h-8 rounded-lg bg-orange-50 text-[#D95D24] flex items-center justify-center mb-2.5">
+                  <span className="w-8 h-8 rounded-lg bg-orange-50 text-[#9A2D24] flex items-center justify-center mb-2.5">
                     <Icon size={18} color="currentColor" strokeWidth={1.8} />
                   </span>
                   <h3 className="font-display font-bold text-lg text-stone-900 leading-snug mb-2">{title}</h3>
                   <p className="text-sm leading-[1.45] text-stone-600 mb-4">{desc}</p>
                 </div>
-                <span className="text-[11px] font-semibold text-[#D95D24] bg-orange-50/80 border border-orange-200/60 px-2.5 py-1 rounded-md self-start">
+                <span className="text-[11px] font-semibold text-[#9A2D24] bg-orange-50/80 border border-orange-200/60 px-2.5 py-1 rounded-md self-start">
                   {tag}
                 </span>
               </div>
@@ -489,10 +489,10 @@ export default function BirdsHospitalPage() {
 
       {/* Support Jeev Daya Seva */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-10">
-        <div className="bg-[#FAF6EE] border border-amber-900/15 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div className="bg-[#FFFCF7] border border-amber-900/15 rounded-2xl p-6 sm:p-8 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
             <div>
-              <div className="text-xs font-bold tracking-wider uppercase text-[#D95D24]">Jeev Daya &middot; Compassion for Living Beings</div>
+              <div className="text-xs font-bold tracking-wider uppercase text-[#9A2D24]">Jeev Daya &middot; Compassion for Living Beings</div>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-stone-900 leading-tight">Support Jeev Daya Seva</h2>
             </div>
             <span className="bg-white border border-amber-900/15 text-stone-700 text-xs font-medium px-3 py-1 rounded-full">
@@ -505,7 +505,7 @@ export default function BirdsHospitalPage() {
               <Link
                 key={slug}
                 to={`/donate?cause=birds-hospital&seva=${slug}`}
-                className="no-underline relative overflow-hidden bg-[#FFFDF9] border border-amber-900/15 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-amber-600/40 transition-all group"
+                className="no-underline relative overflow-hidden bg-[#FFFCF7] border border-amber-900/15 rounded-2xl p-5 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-amber-600/40 transition-all group"
               >
                 <span className="absolute -bottom-3 -right-3 w-24 h-24 text-amber-900/[0.04] pointer-events-none">
                   <Icon size={96} color="currentColor" strokeWidth={1.3} />
@@ -522,14 +522,14 @@ export default function BirdsHospitalPage() {
                   <p className="text-sm leading-[1.45] text-stone-600 mb-3.5">{desc}</p>
                   <div className="flex flex-wrap gap-1.5 mb-5">
                     {chips.map((chip) => (
-                      <span key={chip} className="text-[11px] font-medium text-stone-700 bg-[#FAF6EE] border border-amber-900/10 px-2.5 py-0.5 rounded-md">
+                      <span key={chip} className="text-[11px] font-medium text-stone-700 bg-[#FFFCF7] border border-amber-900/10 px-2.5 py-0.5 rounded-md">
                         {chip}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                <div className="mt-auto relative z-10 w-full py-2.5 px-4 rounded-xl bg-[#FAF6EE] border border-amber-900/15 text-stone-900 text-sm font-semibold flex items-center justify-between group-hover:bg-[#D95D24] group-hover:text-white group-hover:border-[#D95D24] transition-colors">
+                <div className="mt-auto relative z-10 w-full py-2.5 px-4 rounded-xl bg-[#FFFCF7] border border-amber-900/15 text-stone-900 text-sm font-semibold flex items-center justify-between group-hover:bg-[#9A2D24] group-hover:text-white group-hover:border-[#9A2D24] transition-colors">
                   <span>Contribute</span>
                   <ArrowRightIcon size={16} color="currentColor" strokeWidth={2} />
                 </div>
@@ -539,10 +539,10 @@ export default function BirdsHospitalPage() {
 
           <div className="mt-5 pt-4 border-t border-amber-900/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-stone-600">
             <div className="flex items-center gap-2">
-              <HeartIcon size={15} color="#D95D24" strokeWidth={1.8} />
+              <HeartIcon size={15} color="#9A2D24" strokeWidth={1.8} />
               <span>Every contribution directly supports free vegetarian feed, veterinary care, and 24/7 rescues.</span>
             </div>
-            <Link to="/donate" className="no-underline hover:underline font-semibold text-[#D95D24] inline-flex items-center gap-1">
+            <Link to="/donate" className="no-underline hover:underline font-semibold text-[#9A2D24] inline-flex items-center gap-1">
               All Seva &amp; Donation Options
               <ArrowRightIcon size={13} color="currentColor" strokeWidth={2} />
             </Link>

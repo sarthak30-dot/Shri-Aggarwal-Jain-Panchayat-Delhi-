@@ -17,10 +17,10 @@ function MilestoneCard({ milestone, side }) {
       <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: 'hsl(var(--charcoal))', lineHeight: 1.3, marginBottom: '0.5rem' }}>
         {milestone.title}
       </h3>
-      <p style={{ fontSize: '0.86rem', color: '#555', lineHeight: 1.7, marginBottom: '0.6rem' }}>
+      <p style={{ fontSize: '0.86rem', color: '#3A241B', lineHeight: 1.7, marginBottom: '0.6rem' }}>
         {milestone.description}
       </p>
-      <p style={{ fontSize: '0.78rem', fontWeight: 600, color: '#B8860B' }}>
+      <p style={{ fontSize: '0.78rem', fontWeight: 600, color: '#8A6420' }}>
         {milestone.templeName} →
       </p>
     </Link>
@@ -32,7 +32,7 @@ export default function ChronologicalSpine() {
   const milestones = CHRONOLOGICAL_TIMELINE.filter((m) => matchesFilter(m.eraGroup, activeFilter));
 
   return (
-    <section style={{ backgroundColor: 'hsl(var(--charcoal))', padding: '5rem 0' }}>
+    <section style={{ backgroundColor: 'var(--surface-dark)', padding: '5rem 0' }}>
       <div className="container-heritage">
 
         <span

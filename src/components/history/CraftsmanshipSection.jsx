@@ -18,7 +18,7 @@ export default function CraftsmanshipSection() {
   const primarySlug = card.temples[0];
 
   return (
-    <section style={{ backgroundColor: '#faf5ef', padding: '5rem 0' }}>
+    <section style={{ backgroundColor: '#FFFCF7', padding: '5rem 0' }}>
       <div className="container-heritage">
 
         <span
@@ -27,7 +27,7 @@ export default function CraftsmanshipSection() {
             fontWeight: 700,
             letterSpacing: '0.22em',
             textTransform: 'uppercase',
-            color: '#B8860B',
+            color: '#8A6420',
             display: 'block',
             marginBottom: '0.6rem',
           }}
@@ -44,7 +44,7 @@ export default function CraftsmanshipSection() {
         >
           Crafts of the Panchayat Sanctums
         </h2>
-        <p style={{ fontSize: '0.92rem', color: '#777', lineHeight: 1.7, maxWidth: '40rem', marginBottom: '1.75rem' }}>
+        <p style={{ fontSize: '0.92rem', color: '#6B5547', lineHeight: 1.7, maxWidth: '40rem', marginBottom: '1.75rem' }}>
           Each photographed inside the temple it belongs to.
         </p>
 
@@ -63,8 +63,8 @@ export default function CraftsmanshipSection() {
                   fontSize: '0.8rem',
                   fontWeight: 600,
                   color: active ? '#fff' : '#7A5C12',
-                  backgroundColor: active ? '#B8860B' : 'transparent',
-                  border: '1.5px solid rgba(184,134,11,0.45)',
+                  backgroundColor: active ? '#8A6420' : 'transparent',
+                  border: '1.5px solid rgba(181, 139, 57,0.45)',
                   borderRadius: '24px',
                   padding: '0.45rem 1.05rem',
                   cursor: 'pointer',
@@ -118,9 +118,9 @@ export default function CraftsmanshipSection() {
                 display: 'inline-block',
                 fontSize: '0.84rem',
                 fontWeight: 700,
-                color: '#B8860B',
+                color: '#8A6420',
                 textDecoration: 'none',
-                borderBottom: '1.5px solid rgba(184,134,11,0.45)',
+                borderBottom: '1.5px solid rgba(181, 139, 57,0.45)',
                 paddingBottom: '0.15rem',
               }}
             >

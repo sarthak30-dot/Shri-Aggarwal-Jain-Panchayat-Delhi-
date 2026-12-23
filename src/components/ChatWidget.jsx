@@ -377,7 +377,7 @@ export default function ChatWidget() {
               <div style={{ fontWeight: 700, fontSize: '0.95rem', color: '#FFF7E6', fontFamily: 'var(--font-display)' }}>
                 Veer
               </div>
-              <div style={{ fontSize: '0.7rem', color: '#FFD27A', letterSpacing: '0.04em' }}>
+              <div style={{ fontSize: '0.7rem', color: '#D4B16A', letterSpacing: '0.04em' }}>
                 Jain Heritage Guide · Panchayat, Old Delhi
               </div>
             </div>
@@ -391,7 +391,7 @@ export default function ChatWidget() {
               <p style={{ fontSize: '1rem', fontWeight: 600, color: 'hsl(var(--charcoal))', marginBottom: '0.5rem' }}>
                 Jai Jinendra 🙏
               </p>
-              <p style={{ fontSize: '0.85rem', color: '#666', lineHeight: 1.5, marginBottom: '1.25rem' }}>
+              <p style={{ fontSize: '0.85rem', color: '#6B5547', lineHeight: 1.5, marginBottom: '1.25rem' }}>
                 Ask me anything about the {templeCount} temples, the Birds Hospital, or Jain philosophy — in any language.
               </p>
               <div className="chat-suggestions">

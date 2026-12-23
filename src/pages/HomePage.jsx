@@ -1,140 +1,225 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import Hero from '../components/Hero';
-import AboutSection from '../components/AboutSection';
-import TempleCard from '../components/TempleCard';
-import { temples } from '../data/temples';
+import { temples, TRAIL_ORDER } from '../data/temples';
+import { PANCHAYAT, toDevanagariNumber } from '../lib/institution';
 import imgBirdsHospital from '../assets/birds_hospital_web.jpg';
+import imgCourtyard from '../assets/lal_mandir_real_web.jpg';
+import imgLibrary from '../assets/library_sahitya_sadhan_web.jpg';
 
-const SectionHeader = ({ eyebrow, title, subtitle }) => (
-  <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
-    <span style={{ fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.3em', textTransform: 'uppercase', color: '#B8860B', display: 'block', marginBottom: '0.6rem' }}>
-      {eyebrow}
-    </span>
-    <h2 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.6rem)', color: 'hsl(var(--charcoal))', marginBottom: '1rem' }}>
-      {title}
-    </h2>
-    {subtitle && (
-      <p style={{ maxWidth: '580px', margin: '0 auto', fontSize: '0.975rem', color: '#666', lineHeight: 1.65 }}>
-        {subtitle}
-      </p>
-    )}
-  </div>
-);
+// The previous homepage ran the same section shape four times — centred
+// eyebrow, centred heading, centred 580px subtitle, grid, centred button.
+// Each section below is deliberately a different shape: a bleeding hero, a
+// data band, an asymmetric split, an editorial list, a full-bleed dark
+// band, then a two-up. Nothing here is new content; it is the same
+// material given a hierarchy.
 
-const SeeAllLink = ({ to, label }) => (
-  <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-    <Link
-      to={to}
-      className="btn-saffron"
-      style={{ boxShadow: 'none', padding: '0.7rem 2rem', fontSize: '0.875rem' }}
-    >
-      {label}
-    </Link>
-  </div>
-);
+// Lal Mandir first — it is the temple this site is about — then the walking
+// trail in visiting order. TRAIL_ORDER itself begins at Mori Gate, which is
+// right for the walk (it is the northern gate) but wrong for a homepage.
+const indexTemples = ['lal-mandir', ...TRAIL_ORDER.filter((s) => s !== 'lal-mandir')]
+  .map((slug) => temples.find((t) => t.slug === slug))
+  .filter(Boolean)
+  .slice(0, 6);
+
+const FACTS = [
+  { labelHi: 'स्थापना',           value: '1656',  enHi: 'Founded 1656 CE' },
+  { labelHi: 'मंदिर',             value: '12',    enHi: 'Temples in trust' },
+  { labelHi: 'वर्ष',              value: '370',   enHi: 'Years of seva', suffix: '+' },
+  { labelHi: 'पक्षी चिकित्सालय',  value: '1929',  enHi: 'Birds Hospital' },
+];
 
 export default function HomePage() {
-  const featuredTemples = temples.filter((t) => t.featured);
-
   return (
     <>
       <Hero />
 
-      {/* ── About the Panchayat ── */}
-      <AboutSection />
-
-      {/* ── Featured Temples Glimpse ── */}
-      <section style={{ padding: '6rem 0', backgroundColor: '#fff' }}>
+      {/* ── Facts band ── */}
+      <div className="facts">
         <div className="container-heritage">
-          <SectionHeader
-            eyebrow="Sacred Sanctuaries"
-            title="12 Heritage Temples of Old Delhi"
-            subtitle="A 370-year trail through the walled city — from the Red Fort gates through the merchant lanes, into the courtyards of Dharampura."
-          />
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '2rem' }}>
-            {featuredTemples.map((t) => (
-              <TempleCard key={t.slug} temple={t} />
+          <dl className="facts__grid">
+            {FACTS.map((f) => (
+              <div className="fact" key={f.labelHi}>
+                <dt className="deva">{f.labelHi}</dt>
+                <dd className="deva">
+                  {toDevanagariNumber(f.value)}{f.suffix || ''}
+                  <small>{f.enHi}</small>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+
+      {/* ── The Panchayat ── */}
+      <section className="section section--raised">
+        <div className="container-heritage">
+          <div className="split">
+            <div className="prose">
+              <div className="sec-head" style={{ marginBottom: '1.3rem' }}>
+                <span className="label-caps">
+                  <span className="deva">पंचायत के विषय में</span> · The Panchayat
+                </span>
+                <h2 className="deva">साढ़े तीन सौ वर्षों की अविरल सेवा</h2>
+              </div>
+              <p className="deva">
+                {PANCHAYAT.fullHi} — पुरानी दिल्ली की जैन धरोहर की संरक्षक संस्था।
+                मुग़लकाल से आज तक इस पंचायत ने बारह मंदिरों, धर्मशालाओं, विद्यालयों और
+                विश्वप्रसिद्ध जैन पक्षी चिकित्सालय की स्थापना और रक्षा की है।
+              </p>
+              <blockquote className="pull-quote deva">
+                “अहिंसा परमो धर्मः — हर जीव की रक्षा ही सच्ची उपासना है।”
+              </blockquote>
+              <p>
+                The Panchayat&rsquo;s work is not only architectural. It is a continuous act
+                of custodianship: restoring sanctums, keeping the lamps lit, running a free
+                hospital for birds, and holding open a library of manuscripts for anyone who
+                comes to study.
+              </p>
+              <p style={{ marginTop: '1.5rem' }}>
+                <Link to="/history" className="btn-outline">
+                  <span className="deva">पंचायत का इतिहास पढ़ें</span>
+                </Link>
+              </p>
+            </div>
+
+            <figure className="split__media">
+              <img
+                src={imgCourtyard}
+                width="1050"
+                height="1400"
+                alt="श्री दिगम्बर जैन लाल मंदिर का प्रांगण और संगमरमर का फ़र्श"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="deva">लाल मंदिर प्रांगण · The courtyard, Lal Mandir</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Temple index ── */}
+      <section className="section section--ivory">
+        <div className="container-heritage">
+          <div className="sec-head">
+            <span className="label-caps">
+              <span className="deva">बारह मंदिर</span> · The twelve temples
+            </span>
+            <h2 className="deva">शाहजहाँनाबाद की जैन धरोहर</h2>
+            <p className="deva">
+              लाल किले के द्वार से व्यापारिक गलियों होते हुए धर्मपुरा के आँगन तक — एक पैदल
+              मार्ग, जो साढ़े तीन सौ वर्ष पुराना है।
+            </p>
+          </div>
+
+          <div className="tindex">
+            {indexTemples.map((t, i) => (
+              <Link className="tindex__row" to={`/temples/${t.slug}`} key={t.slug}>
+                <span className="tindex__n deva">{toDevanagariNumber(String(i + 1).padStart(2, '0'))}</span>
+                <span>
+                  <span className="tindex__name deva">{t.nameHi || t.name}</span>
+                  <span className="tindex__loc">{t.location}</span>
+                </span>
+                <span className="tindex__est">{t.established}</span>
+                <span className="tindex__time">
+                  <span className="deva">दर्शन</span>
+                  {t.visitorInfo?.darshanTimings || '—'}
+                </span>
+              </Link>
             ))}
           </div>
-          <SeeAllLink to="/temples" label="Explore All 12 Temples →" />
+
+          <div className="actions-row">
+            <Link to="/temples" className="btn-saffron">
+              <span className="deva">सभी १२ मंदिर</span>
+            </Link>
+            <Link to="/temples#trail-map" className="btn-outline">
+              <span className="deva">पैदल मार्ग का नक़्शा</span>
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* ── Birds Hospital Teaser ── */}
-      <section style={{ padding: '6rem 0', backgroundColor: 'hsl(var(--charcoal))', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 20% 50%, hsla(28,90%,20%,0.35) 0%, transparent 65%)', pointerEvents: 'none' }} />
-        <div className="container-heritage" style={{ position: 'relative', zIndex: 1 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', alignItems: 'center' }} className="hospital-grid">
+      {/* ── Birds Hospital ── */}
+      <section className="section section--dark on-dark">
+        <div className="container-heritage">
+          <div className="split split--even">
             <div>
-              <span style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', display: 'block', marginBottom: '1rem' }}>
-                ✦ Est. 1929 · Chandni Chowk
+              <span className="label-caps">
+                <span className="deva">स्थापित १९२९</span> · चांदनी चौक
               </span>
-              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.8rem, 3vw, 2.8rem)', color: 'hsl(var(--ivory))', lineHeight: 1.15, marginBottom: '1.25rem' }}>
-                Jain Charitable<br />
-                <span className="text-gradient-gold">Birds Hospital</span>
-              </h2>
-              <p style={{ fontSize: '0.975rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.75, marginBottom: '2rem' }}>
-                The world's only dedicated avian hospital — open 24 hours, 365 days, treating over 16,000 birds every year. It has an ICU. It sends ambulances. And it charges nothing.
+              <h2 className="deva" style={{ marginTop: '0.7rem' }}>जैन पक्षी चिकित्सालय</h2>
+              <p className="deva" style={{ marginTop: '1rem', maxWidth: 'var(--measure)' }}>
+                विश्व का एकमात्र समर्पित पक्षी चिकित्सालय — २४ घंटे, ३६५ दिन खुला। हर वर्ष
+                सोलह हज़ार से अधिक पक्षियों का निःशुल्क उपचार। यहाँ आई.सी.यू. है, एम्बुलेंस
+                है, और कोई शुल्क नहीं है।
               </p>
-              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-                {['~16,000 birds / year', '4.5 Lakh+ since 1929', '₹0 cost'].map((s) => (
-                  <span key={s} style={{ fontSize: '0.8rem', fontWeight: 600, color: '#FFD27A', border: '1px solid rgba(255,210,122,0.35)', borderRadius: '4px', padding: '0.35rem 0.8rem' }}>
-                    {s}
-                  </span>
-                ))}
+              <div className="statrow">
+                <div><strong className="deva">१६,०००</strong><span>birds / year</span></div>
+                <div><strong className="deva">४.५ लाख</strong><span>since 1929</span></div>
+                <div><strong className="deva">₹०</strong><span>cost to all</span></div>
               </div>
-              <div style={{ marginTop: '2rem' }}>
-                <Link to="/birds-hospital" className="btn-saffron" style={{ boxShadow: 'none', display: 'inline-block' }}>
-                  Full Story →
+              <Link to="/birds-hospital" className="btn-outline btn-outline--invert">
+                <span className="deva">पूरी कहानी पढ़ें</span>
+              </Link>
+            </div>
+            <figure className="split__media">
+              <img
+                src={imgBirdsHospital}
+                width="800"
+                height="600"
+                alt="जैन पक्षी चिकित्सालय, चांदनी चौक"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Beyond the temples ── */}
+      <section className="section section--raised">
+        <div className="container-heritage">
+          <div className="sec-head">
+            <span className="label-caps">
+              <span className="deva">सेवाएँ</span> · Beyond the temples
+            </span>
+            <h2 className="deva">धर्मशाला एवं पुस्तकालय</h2>
+          </div>
+          <div className="twoup">
+            <article className="heritage-card svc-card svc-card--noimg">
+              <span className="rule-gold svc-card__rule" aria-hidden="true" />
+              <div className="svc-card__body">
+                <h3 className="deva">धर्मशालाएँ</h3>
+                <p className="deva">
+                  नया मंदिर के पास यात्री-निवास से लेकर महावीरजी, राजस्थान के जैन भवन तक —
+                  पंचायत हर श्रद्धालु के लिए विश्राम की व्यवस्था करती है।
+                </p>
+                <Link to="/dharamshala" className="svc-card__more">
+                  <span className="deva">सभी धर्मशालाएँ देखें</span> →
                 </Link>
               </div>
-            </div>
-            <div style={{ borderRadius: '8px', overflow: 'hidden', height: '320px' }}>
-              <img src={imgBirdsHospital} alt="Jain Charitable Birds Hospital" style={{ width: '100%', height: '100%', objectFit: 'cover', filter: 'brightness(0.85)' }} />
-            </div>
+            </article>
+
+            <article className="heritage-card svc-card">
+              <img
+                src={imgLibrary}
+                alt="साहित्य साधन पुस्तकालय का संग्रह"
+                loading="lazy" decoding="async"
+              />
+              <div className="svc-card__body">
+                <h3 className="deva">साहित्य साधन पुस्तकालय</h3>
+                <p className="deva">
+                  दुर्लभ जैन पांडुलिपियों, शास्त्रों और शोध-ग्रंथों का संग्रह — शोधार्थियों
+                  और साधकों के लिए खुला।
+                </p>
+                <Link to="/library" className="svc-card__more">
+                  <span className="deva">पुस्तकालय देखें</span> →
+                </Link>
+              </div>
+            </article>
           </div>
         </div>
       </section>
-
-      {/* ── Dharamshala & Library Teaser Row ── */}
-      <section style={{ padding: '6rem 0', backgroundColor: '#FAF5EF' }}>
-        <div className="container-heritage">
-          <SectionHeader
-            eyebrow="Community Services"
-            title="Beyond the Temples"
-            subtitle="The Panchayat runs a network of rest houses and a manuscript library — serving pilgrims and community for over a century."
-          />
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>
-
-            {/* Dharamshala card */}
-            <div className="heritage-card" style={{ padding: '2.5rem 2.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div style={{ fontSize: '2rem' }}>🏛️</div>
-              <h3 style={{ fontSize: '1.3rem', color: 'hsl(var(--charcoal))' }}>Dharamshalas & Rest Houses</h3>
-              <p style={{ fontSize: '0.9rem', color: '#555', lineHeight: 1.65 }}>
-                From a pilgrim's rest house beside Naya Mandir to a Jain Bhavan in Mahaveerji, Rajasthan — the Panchayat ensures every devotee has a home away from home.
-              </p>
-              <Link to="/dharamshala" style={{ fontSize: '0.82rem', fontWeight: 600, color: 'hsl(var(--saffron))', textDecoration: 'none', letterSpacing: '0.05em', marginTop: 'auto' }}>
-                View all rest houses →
-              </Link>
-            </div>
-
-            {/* Library card */}
-            <div className="heritage-card" style={{ padding: '2.5rem 2.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-              <div style={{ fontSize: '2rem' }}>📜</div>
-              <h3 style={{ fontSize: '1.3rem', color: 'hsl(var(--charcoal))' }}>Sahitya Sadhan Library</h3>
-              <p style={{ fontSize: '0.9rem', color: '#555', lineHeight: 1.65 }}>
-                A repository of rare Jain manuscripts, scriptures, and scholarly texts — open to researchers and devotees seeking spiritual study.
-              </p>
-              <Link to="/library" style={{ fontSize: '0.82rem', fontWeight: 600, color: 'hsl(var(--saffron))', textDecoration: 'none', letterSpacing: '0.05em', marginTop: 'auto' }}>
-                Visit the library →
-              </Link>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
     </>
   );
 }

@@ -33,9 +33,9 @@ export default function DonationUpiCard({ account, highlighted = false }) {
       style={{
         position: 'relative',
         borderRadius: '14px',
-        border: `1px solid ${highlighted ? theme.bar : 'rgba(184,134,11,0.35)'}`,
+        border: `1px solid ${highlighted ? theme.bar : 'rgba(181, 139, 57,0.35)'}`,
         boxShadow: highlighted ? `0 0 0 3px ${theme.tint}` : 'none',
-        backgroundColor: '#FAF5EF',
+        backgroundColor: '#FFFCF7',
         overflow: 'hidden',
         transition: 'box-shadow 0.3s',
       }}
@@ -50,7 +50,7 @@ export default function DonationUpiCard({ account, highlighted = false }) {
             fontWeight: 700,
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
-            color: '#B8860B',
+            color: '#8A6420',
             marginBottom: '0.75rem',
           }}
         >
@@ -68,12 +68,12 @@ export default function DonationUpiCard({ account, highlighted = false }) {
         >
           {account.title}
         </h3>
-        <p style={{ fontSize: '0.88rem', color: '#555', marginBottom: '1.5rem' }}>{account.subtitle}</p>
+        <p style={{ fontSize: '0.88rem', color: '#3A241B', marginBottom: '1.5rem' }}>{account.subtitle}</p>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
-          <span style={{ flex: 1, height: '1px', background: 'linear-gradient(to left, rgba(184,134,11,0.4), transparent)' }} />
-          <span style={{ width: '6px', height: '6px', backgroundColor: '#B8860B', transform: 'rotate(45deg)', flexShrink: 0 }} />
-          <span style={{ flex: 1, height: '1px', background: 'linear-gradient(to right, rgba(184,134,11,0.4), transparent)' }} />
+          <span style={{ flex: 1, height: '1px', background: 'linear-gradient(to left, rgba(181, 139, 57,0.4), transparent)' }} />
+          <span style={{ width: '6px', height: '6px', backgroundColor: '#8A6420', transform: 'rotate(45deg)', flexShrink: 0 }} />
+          <span style={{ flex: 1, height: '1px', background: 'linear-gradient(to right, rgba(181, 139, 57,0.4), transparent)' }} />
         </div>
 
         <span
@@ -163,7 +163,7 @@ export default function DonationUpiCard({ account, highlighted = false }) {
                 padding: '0.4rem 0.8rem',
                 borderRadius: '6px',
                 border: `1px solid ${i === 0 ? theme.bar : 'rgba(0,0,0,0.12)'}`,
-                color: i === 0 ? theme.bar : '#444',
+                color: i === 0 ? theme.bar : '#3A241B',
               }}
             >
               {app}

@@ -50,7 +50,7 @@ export default function StorylineSection() {
             fontWeight: 700,
             letterSpacing: '0.22em',
             textTransform: 'uppercase',
-            color: '#B8860B',
+            color: '#8A6420',
             display: 'block',
             marginBottom: '0.6rem',
           }}
@@ -67,7 +67,7 @@ export default function StorylineSection() {
         >
           Five Chapters, Twelve Temples
         </h2>
-        <p style={{ fontSize: '0.92rem', color: '#777', lineHeight: 1.7, maxWidth: '40rem', marginBottom: '1.75rem' }}>
+        <p style={{ fontSize: '0.92rem', color: '#6B5547', lineHeight: 1.7, maxWidth: '40rem', marginBottom: '1.75rem' }}>
           One continuous account, following each shrine through the chapter in which it was
           founded, rebuilt, or rescued.
         </p>
@@ -135,9 +135,9 @@ export default function StorylineSection() {
                         fontWeight: 700,
                         letterSpacing: '0.12em',
                         textTransform: 'uppercase',
-                        color: '#B8860B',
-                        backgroundColor: 'rgba(184,134,11,0.1)',
-                        border: '1px solid rgba(184,134,11,0.25)',
+                        color: '#8A6420',
+                        backgroundColor: 'rgba(181, 139, 57,0.1)',
+                        border: '1px solid rgba(181, 139, 57,0.25)',
                         borderRadius: '4px',
                         padding: '0.16rem 0.5rem',
                       }}
@@ -187,10 +187,10 @@ export default function StorylineSection() {
           <aside className="storyline__frame-col">
             <div
               style={{
-                border: '1px solid rgba(212,175,55,0.5)',
+                border: '1px solid rgba(181, 139, 57,0.5)',
                 borderRadius: '12px',
                 padding: '0.65rem',
-                backgroundColor: 'hsl(var(--charcoal))',
+                backgroundColor: 'var(--surface-dark)',
                 boxShadow: '0 16px 44px rgba(0,0,0,0.22)',
               }}
             >

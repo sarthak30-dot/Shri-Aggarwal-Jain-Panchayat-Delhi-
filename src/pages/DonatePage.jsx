@@ -21,10 +21,10 @@ export default function DonatePage() {
   );
 
   return (
-    <div style={{ paddingTop: '90px', minHeight: '100vh' }}>
+    <div style={{ minHeight: '100vh' }}>
 
       {/* Header */}
-      <div style={{ padding: '5rem 0 4rem', backgroundColor: 'hsl(var(--charcoal))', position: 'relative', overflow: 'hidden' }}>
+      <div style={{ padding: '5rem 0 4rem', backgroundColor: 'var(--surface-dark)', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 60%, hsla(28,90%,18%,0.5) 0%, transparent 65%)', pointerEvents: 'none' }} />
         <div className="container-heritage" style={{ position: 'relative', zIndex: 1, textAlign: 'center' }}>
           <span style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', display: 'block', marginBottom: '0.75rem' }}>
@@ -43,7 +43,7 @@ export default function DonatePage() {
           captions as artwork. Its text is baked into the image, so below the
           breakpoint where that text stops being legible the original cards
           render instead; the banner's alt text covers screen readers. */}
-      <section style={{ padding: '5rem 0', backgroundColor: '#FAF5EF' }}>
+      <section style={{ padding: '5rem 0', backgroundColor: '#FFFCF7' }}>
         <div className="container-heritage">
           <img
             src={causesBanner}
@@ -60,7 +60,7 @@ export default function DonatePage() {
                 <div key={c.title} className="heritage-card" style={{ padding: '2.25rem 2rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                   <div style={{ fontSize: '2rem' }}>{c.icon}</div>
                   <h3 style={{ fontSize: '1.1rem', color: 'hsl(var(--charcoal))' }}>{c.title}</h3>
-                  <p style={{ fontSize: '0.875rem', color: '#555', lineHeight: 1.65 }}>{c.desc}</p>
+                  <p style={{ fontSize: '0.875rem', color: '#3A241B', lineHeight: 1.65 }}>{c.desc}</p>
                 </div>
               ))}
             </div>
@@ -75,7 +75,7 @@ export default function DonatePage() {
             <h2 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2.25rem)', color: 'hsl(var(--charcoal))', marginBottom: '0.6rem' }}>
               Donate Directly via UPI
             </h2>
-            <p style={{ fontSize: '0.9rem', color: '#777', maxWidth: '520px', margin: '0 auto' }}>
+            <p style={{ fontSize: '0.9rem', color: '#6B5547', maxWidth: '520px', margin: '0 auto' }}>
               Scan with any UPI app, or tap the ID to copy it. Both accounts are verified RBL Bank UPI merchants.
             </p>
           </div>
@@ -95,11 +95,11 @@ export default function DonatePage() {
           </div>
 
           <div style={{ maxWidth: '540px', margin: '3rem auto 0', textAlign: 'center' }}>
-            <p style={{ fontSize: '0.85rem', color: '#777', lineHeight: 1.65, marginBottom: '1.5rem' }}>
+            <p style={{ fontSize: '0.85rem', color: '#6B5547', lineHeight: 1.65, marginBottom: '1.5rem' }}>
               Prefer a bank transfer, or donating toward schools, pathshala, or dharamshala upkeep? Contact the
               Panchayat Office directly.
             </p>
-            <div style={{ padding: '1.25rem 1.75rem', backgroundColor: 'hsl(var(--charcoal))', borderRadius: '8px' }}>
+            <div style={{ padding: '1.25rem 1.75rem', backgroundColor: 'var(--surface-dark)', borderRadius: '8px' }}>
               <p style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', marginBottom: '0.4rem' }}>
                 Contact Panchayat Office
               </p>

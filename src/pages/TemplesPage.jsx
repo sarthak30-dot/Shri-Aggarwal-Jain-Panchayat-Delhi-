@@ -5,9 +5,9 @@ import TemplesHero from '../components/TemplesHero';
 import { temples, TRAIL_ORDER } from '../data/temples';
 
 const FILTERS = [
-  { key: 'all', label: `All (${temples.length})` },
-  { key: 'trail', label: `Old Delhi Trail (${TRAIL_ORDER.length})` },
-  { key: 'greater-delhi', label: `Greater Delhi (${temples.length - TRAIL_ORDER.length})` },
+  { key: 'all', label: `सभी (${temples.length})`, en: 'All' },
+  { key: 'trail', label: `पुरानी दिल्ली मार्ग (${TRAIL_ORDER.length})`, en: 'Old Delhi Trail' },
+  { key: 'greater-delhi', label: `शेष दिल्ली (${temples.length - TRAIL_ORDER.length})`, en: 'Greater Delhi' },
 ];
 
 export default function TemplesPage() {
@@ -29,28 +29,29 @@ export default function TemplesPage() {
   };
 
   return (
-    <div style={{ paddingTop: '90px', minHeight: '100vh', backgroundColor: '#fff' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#fff' }}>
       {/* Page header / Hero -- Split Card Deck, see TemplesHero.jsx */}
       <TemplesHero onExploreTrail={() => mapSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })} />
 
       {/* Trail map */}
-      <section ref={mapSectionRef} style={{ padding: '4rem 0 3.5rem', backgroundColor: '#FAF5EF' }}>
+      <section ref={mapSectionRef} style={{ padding: '4rem 0 3.5rem', backgroundColor: '#FFFCF7' }}>
         <div className="container-heritage">
-          <span style={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#d97706', display: 'block', marginBottom: '0.5rem' }}>
-            Walk It Yourself
+          <span className="label-caps" style={{ display: 'block', marginBottom: '0.6rem' }}>
+            <span className="deva">पैदल यात्रा</span> · Walk it yourself
           </span>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.5rem, 2.5vw, 2.1rem)', color: '#18181b', marginBottom: '0.75rem' }}>
-            The Old Delhi Temple Trail
+          <h2 className="deva" style={{ marginBottom: '0.75rem' }}>
+            पुरानी दिल्ली का मंदिर मार्ग
           </h2>
-          <p style={{ maxWidth: '640px', fontSize: '0.95rem', color: '#52525b', lineHeight: 1.7, marginBottom: '2rem' }}>
-            Nine temples sit close enough within the walled city to visit on foot in a single trip — tap any pin for details. The remaining three carry the same Panchayat further across Delhi.
+          <p className="deva" style={{ maxWidth: '40rem', fontSize: 'var(--step-1)', color: 'var(--c-muted)', lineHeight: 1.75, marginBottom: '2rem' }}>
+            नौ मंदिर शहरपनाह के भीतर इतने पास हैं कि एक ही यात्रा में पैदल दर्शन हो जाएँ — विवरण
+            के लिए किसी भी पिन पर टैप करें। शेष तीन मंदिर इसी पंचायत के अंतर्गत दिल्ली में अन्यत्र हैं।
           </p>
           <TempleTrailMap focusRequest={focusRequest} />
         </div>
       </section>
 
       {/* Filter bar */}
-      <div style={{ backgroundColor: '#FAF5EF', borderBottom: '1px solid rgba(184,134,11,0.12)', padding: '1.25rem 0' }}>
+      <div style={{ backgroundColor: '#FFFCF7', borderBottom: '1px solid rgba(181, 139, 57,0.12)', padding: '1.25rem 0' }}>
         <div className="container-heritage temple-filter-row">
           {FILTERS.map((f) => (
             <button

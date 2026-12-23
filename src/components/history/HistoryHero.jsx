@@ -66,7 +66,7 @@ export default function HistoryHero() {
                   key={label}
                   style={{
                     background: 'rgba(255,255,255,0.04)',
-                    border: '1px solid rgba(212,175,55,0.28)',
+                    border: '1px solid rgba(181, 139, 57,0.28)',
                     borderRadius: '10px',
                     padding: '1rem 1.15rem',
                   }}
@@ -102,7 +102,7 @@ export default function HistoryHero() {
           <figure
             style={{
               margin: 0,
-              border: '1px solid rgba(212,175,55,0.45)',
+              border: '1px solid rgba(181, 139, 57,0.45)',
               borderRadius: '12px',
               padding: '0.6rem',
               background: 'rgba(255,255,255,0.03)',

@@ -15,7 +15,7 @@ const base = (size, color, strokeWidth) => ({
   strokeLinejoin: 'round',
 });
 
-export function HeartPulseIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6 }) {
+export function HeartPulseIcon({ size = 28, color = '#8A6420', strokeWidth = 1.6 }) {
   return (
     <svg {...base(size, color, strokeWidth)}>
       <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21l7.78-7.55 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
@@ -24,7 +24,7 @@ export function HeartPulseIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6
   );
 }
 
-export function AmbulanceIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6 }) {
+export function AmbulanceIcon({ size = 28, color = '#8A6420', strokeWidth = 1.6 }) {
   return (
     <svg {...base(size, color, strokeWidth)}>
       <path d="M2 17V9a1 1 0 0 1 1-1h9v9" />
@@ -37,7 +37,7 @@ export function AmbulanceIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6 
   );
 }
 
-export function StethoscopeIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6 }) {
+export function StethoscopeIcon({ size = 28, color = '#8A6420', strokeWidth = 1.6 }) {
   return (
     <svg {...base(size, color, strokeWidth)}>
       <path d="M4.5 3v6a4 4 0 0 0 8 0V3" />
@@ -49,7 +49,7 @@ export function StethoscopeIcon({ size = 28, color = '#B8860B', strokeWidth = 1.
   );
 }
 
-export function FeatherIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6 }) {
+export function FeatherIcon({ size = 28, color = '#8A6420', strokeWidth = 1.6 }) {
   return (
     <svg {...base(size, color, strokeWidth)}>
       <path d="M20.5 3.5c-4 0-13 3-15 9-1.2 3.6 0 6 2 6 6-2 9-11 9-15" />
@@ -59,7 +59,7 @@ export function FeatherIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6 })
   );
 }
 
-export function AwardIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6 }) {
+export function AwardIcon({ size = 28, color = '#8A6420', strokeWidth = 1.6 }) {
   return (
     <svg {...base(size, color, strokeWidth)}>
       <circle cx="12" cy="8" r="6" />
@@ -68,7 +68,7 @@ export function AwardIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6 }) {
   );
 }
 
-export function ClockIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6 }) {
+export function ClockIcon({ size = 28, color = '#8A6420', strokeWidth = 1.6 }) {
   return (
     <svg {...base(size, color, strokeWidth)}>
       <circle cx="12" cy="12" r="9" />
@@ -77,7 +77,7 @@ export function ClockIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6 }) {
   );
 }
 
-export function HeartIcon({ size = 28, color = '#B8860B', strokeWidth = 1.6 }) {
+export function HeartIcon({ size = 28, color = '#8A6420', strokeWidth = 1.6 }) {
   return (
     <svg {...base(size, color, strokeWidth)}>
       <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21l7.78-7.55 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
@@ -118,7 +118,7 @@ export function LeafIcon({ size = 20, color = '#4A7C3C', strokeWidth = 1.7 }) {
   );
 }
 
-export function DoveIcon({ size = 24, color = '#B8860B', strokeWidth = 1.6 }) {
+export function DoveIcon({ size = 24, color = '#8A6420', strokeWidth = 1.6 }) {
   return (
     <svg {...base(size, color, strokeWidth)}>
       <path d="M3 13c2-5 7-8 12-7-1 1-1.5 2-1.5 3 2.5 0 5 1 6.5 3-2 0-3.5.5-4.5 1.5 1 2.5-.5 5.5-4 6.5" />

@@ -30,8 +30,8 @@ const LAL_MANDIR_MAPS_URL = 'https://maps.google.com/maps?cid=154255955772223123
 // Same final treatment the Temples hero landed on after review: one
 // full-bleed backdrop that auto-advances through the real photos (no
 // manual rail/strip to click), the same 4-stop grey-smoothed gradient
-// recipe (adapted to this page's #1A1410 base instead of Temples'
-// #141210), and a drop-shadow on the text block as a legibility
+// recipe (adapted to this page's #431110 base instead of Temples'
+// #431110), and a drop-shadow on the text block as a legibility
 // backstop regardless of which photo happens to be behind it.
 export default function BirdsHospitalHero() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -47,7 +47,7 @@ export default function BirdsHospitalHero() {
   const activeSlug = HERO_PHOTOS[activeIndex].slug;
 
   return (
-    <div className="relative overflow-hidden" style={{ backgroundColor: '#1A1410' }}>
+    <div className="relative overflow-hidden" style={{ backgroundColor: '#431110' }}>
       {HERO_PHOTOS.map((photo) => (
         <img
           key={photo.slug}
@@ -71,7 +71,7 @@ export default function BirdsHospitalHero() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-14 lg:py-20 pb-16">
         <div className="max-w-xl drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
-          <span className="block text-xs font-bold tracking-[0.35em] uppercase text-[#D95D24] mb-3">
+          <span className="block text-xs font-bold tracking-[0.35em] uppercase text-[#9A2D24] mb-3">
             {EYEBROW}
           </span>
           <h1 className="font-display uppercase text-white leading-[1.15] mb-4 text-3xl sm:text-4xl lg:text-5xl">
@@ -82,7 +82,7 @@ export default function BirdsHospitalHero() {
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={HELPLINE_TEL}
-              className="no-underline inline-flex items-center gap-2 bg-[#D95D24] hover:bg-[#c2501d] text-white font-semibold text-sm uppercase tracking-wide px-6 py-3 rounded-md transition-colors"
+              className="no-underline inline-flex items-center gap-2 bg-[#9A2D24] hover:bg-[#c2501d] text-white font-semibold text-sm uppercase tracking-wide px-6 py-3 rounded-md transition-colors"
             >
               <PhoneIcon size={16} color="#fff" />
               Call {HELPLINE_DISPLAY}

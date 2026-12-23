@@ -1,20 +1,33 @@
-import React, { useEffect } from 'react';
+import { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ChatWidget from './components/ChatWidget';
 import NamokarPlayer from './components/NamokarPlayer';
 
-import HomePage          from './pages/HomePage';
-import TemplesPage       from './pages/TemplesPage';
-import TempleDetailPage  from './pages/TempleDetailPage';
-import BirdsHospitalPage from './pages/BirdsHospitalPage';
-import DharamshaalaPage  from './pages/DharamshaalaPage';
-import LibraryPage       from './pages/LibraryPage';
-import SchoolsPage       from './pages/SchoolsPage';
-import DonatePage        from './pages/DonatePage';
-import HistoryPage       from './pages/HistoryPage';
-import NotFoundPage      from './pages/NotFoundPage';
+// The homepage loads eagerly; everything else is split out. The build was
+// one 684 kB chunk, which meant every first-time visitor downloaded Leaflet
+// and the whole history chronicle before they could read the darshan
+// timings. Leaflet is only used by /temples and /history.
+import HomePage from './pages/HomePage';
+
+const TemplesPage       = lazy(() => import('./pages/TemplesPage'));
+const TempleDetailPage  = lazy(() => import('./pages/TempleDetailPage'));
+const BirdsHospitalPage = lazy(() => import('./pages/BirdsHospitalPage'));
+const DharamshaalaPage  = lazy(() => import('./pages/DharamshaalaPage'));
+const LibraryPage       = lazy(() => import('./pages/LibraryPage'));
+const SchoolsPage       = lazy(() => import('./pages/SchoolsPage'));
+const DonatePage        = lazy(() => import('./pages/DonatePage'));
+const HistoryPage       = lazy(() => import('./pages/HistoryPage'));
+const NotFoundPage      = lazy(() => import('./pages/NotFoundPage'));
+
+// Deliberately quiet: a spinner that flashes for 80ms is worse than a
+// blank panel. This only ever shows on a slow connection.
+const RouteFallback = () => (
+  <div className="route-fallback" role="status" aria-live="polite">
+    <span className="deva">लोड हो रहा है…</span>
+  </div>
+);
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -30,8 +43,13 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
+      {/* First focusable element in the DOM, visible only on focus. The
+          site had no skip link, so keyboard users had to tab through the
+          whole masthead on every page. */}
+      <a href="#main" className="skip-link">मुख्य सामग्री पर जाएँ · Skip to main content</a>
       <Navbar />
-      <main>
+      <main id="main" tabIndex={-1}>
+        <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/"                   element={<HomePage />} />
           <Route path="/temples"            element={<TemplesPage />} />
@@ -44,6 +62,7 @@ export default function App() {
           <Route path="/donate"             element={<DonatePage />} />
           <Route path="*"                   element={<NotFoundPage />} />
         </Routes>
+        </Suspense>
       </main>
       <Footer />
       <ChatWidget />

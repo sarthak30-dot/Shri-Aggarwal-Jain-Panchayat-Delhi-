@@ -19,8 +19,8 @@ const HERO_TEMPLES = [
 
 const AUTO_ADVANCE_MS = 5000;
 
-const EYEBROW = 'Shri Digambar Jain Panchayat';
-const SUBTITLE = "Together these temples form a trail through the 370-year-old walled city — no other community left this complete a spatial record of their settlement in Shahjahanabad.";
+const EYEBROW_HI = 'प्राचीन श्री अग्रवाल दिगम्बर जैन पंचायत';
+const SUBTITLE_HI = 'ये मंदिर मिलकर साढ़े तीन सौ वर्ष पुराने शहरपनाह के भीतर एक पैदल मार्ग बनाते हैं — शाहजहाँनाबाद में अपनी बसावट का इतना पूरा अभिलेख किसी और समुदाय ने नहीं छोड़ा।';
 
 // Featured Backdrop: a full-bleed photo behind the title, auto-advancing
 // through all 7 real photos on its own -- no manual rail, no click target
@@ -41,7 +41,7 @@ export default function TemplesHero({ onExploreTrail }) {
   const activeSlug = HERO_TEMPLES[activeIndex].slug;
 
   return (
-    <div className="relative overflow-hidden" style={{ backgroundColor: '#141210' }}>
+    <div className="relative overflow-hidden" style={{ backgroundColor: '#431110' }}>
       {HERO_TEMPLES.map((t) => (
         <img
           key={t.slug}
@@ -68,25 +68,28 @@ export default function TemplesHero({ onExploreTrail }) {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 lg:py-24">
         <div className="max-w-xl animate-fade-in-up drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
-          <span className="block text-xs font-bold tracking-[0.3em] uppercase text-[#D95D24] mb-3">
-            {EYEBROW}
+          <span className="block text-xs font-semibold tracking-[0.22em] uppercase mb-3 deva" style={{ color: 'var(--c-gold-light)' }}>
+            {EYEBROW_HI}
           </span>
-          <h1 className="font-display uppercase text-white leading-[1.1] mb-4 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl">
-            All 12 Heritage Temples<br />
-            <span className="text-gradient-gold">of Old Delhi</span>
+          <h1 className="font-display text-white leading-[1.15] mb-3 text-3xl sm:text-4xl lg:text-5xl deva">
+            शाहजहाँनाबाद की<br />
+            <span style={{ color: 'var(--c-gold-light)' }}>जैन धरोहर</span>
           </h1>
-          <p className="text-white/70 leading-relaxed max-w-lg text-base">{SUBTITLE}</p>
+          <p className="mb-4" style={{ color: 'rgba(255,249,239,.78)', fontSize: '.95rem', fontWeight: 600, letterSpacing: '.12em', textTransform: 'uppercase' }}>
+            All 12 Heritage Temples of Old Delhi
+          </p>
+          <p className="leading-relaxed max-w-lg deva" style={{ color: 'rgba(255,249,239,.78)', fontSize: '1.05rem' }}>{SUBTITLE_HI}</p>
 
           <div className="flex flex-wrap items-center gap-4 mt-6">
             <button
               type="button"
               onClick={onExploreTrail}
-              className="inline-flex items-center gap-2 bg-[#D95D24] hover:bg-[#c2501d] text-white font-semibold text-sm uppercase tracking-wide px-6 py-3 rounded-md transition-colors"
+              className="btn-saffron"
             >
-              Explore Trail Map &darr;
+              <span className="deva">पैदल मार्ग का नक़्शा</span> &darr;
             </button>
-            <span className="text-xs font-medium text-amber-200/80 border border-amber-400/25 px-3 py-1.5 rounded-full">
-              12 Temples &middot; 370+ Years
+            <span className="deva" style={{ fontSize: '.95rem', color: 'var(--c-sand)', border: '1px solid rgba(212,177,106,.35)', padding: '.45rem 1rem', borderRadius: '999px' }}>
+              १२ मंदिर · ३७० वर्ष
             </span>
           </div>
         </div>
