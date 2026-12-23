@@ -33,7 +33,7 @@ export default function SchoolsPage() {
       {/* School cards */}
       <section style={{ padding: '5rem 0 7rem', backgroundColor: '#fff' }}>
         <div className="container-heritage">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(340px, 100%), 1fr))', gap: '2rem' }}>
             {schools.map((school) => {
               const colors = typeColors[school.type] || typeColors['Religious Education'];
               return (

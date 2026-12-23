@@ -64,9 +64,11 @@ export default function App() {
         </Routes>
         </Suspense>
       </main>
+      {/* Fixed on desktop, in normal flow on phones (see the media query on
+          .mandir-audio-bar), so it sits here rather than after the footer. */}
+      <NamokarPlayer />
       <Footer />
       <ChatWidget />
-      <NamokarPlayer />
     </BrowserRouter>
   );
 }

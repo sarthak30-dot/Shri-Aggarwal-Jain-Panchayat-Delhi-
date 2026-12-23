@@ -118,7 +118,7 @@ const metroIcon = () =>
   L.divIcon({
     className: '',
     html: `<div class="trail-pin trail-pin--metro"><span>M</span></div>`,
-    iconSize: [22, 22],
+    iconSize: [26, 26],
     iconAnchor: [11, 11],
     popupAnchor: [0, -14],
   });

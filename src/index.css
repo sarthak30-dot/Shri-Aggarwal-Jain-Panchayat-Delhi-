@@ -319,7 +319,12 @@ body {
    DOM and is only visible once focused. */
 .skip-link {
   position: absolute;
-  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  left: 0;
   top: 0;
   z-index: 100;
   background: var(--c-maroon-deep);
@@ -329,6 +334,10 @@ body {
   text-decoration: none;
 }
 .skip-link:focus {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
   left: 0.5rem;
   top: 0.5rem;
 }
@@ -850,17 +859,18 @@ button:focus-visible {
   font-family: var(--font-body);
   color: hsl(var(--charcoal));
   background: #FAFAFA;
-  outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.chat-input:focus {
-  border-color: hsl(var(--saffron));
+.chat-input:focus-visible {
+  border-color: var(--c-lal);
   background: #fff;
+  outline: 2px solid var(--c-lal);
+  outline-offset: 2px;
 }
 
 .chat-input::placeholder {
-  color: #aaa;
+  color: #6B5547;
 }
 
 .chat-send-btn {
@@ -967,9 +977,12 @@ button:focus-visible {
 /* Delhi Metro station markers — a plain circular badge rather than the
    teardrop temple-pin shape, so stations never get mistaken for a numbered
    trail stop at a glance. */
+/* 22px failed WCAG 2.2 AA 2.5.8, which sets a 24px minimum for a target.
+   The blue stays: it is map iconography separating a metro station from a
+   temple pin, not decoration. */
 .trail-pin--metro {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: #2B4C7E;
   transform: none;
@@ -1110,8 +1123,8 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 0.2rem;
-  flex-shrink: 0;
-  min-width: 68px;
+  flex-shrink: 1;
+  min-width: 0;
   margin-top: 9px;
   font-size: 0.78rem;
   font-weight: 600;
@@ -2830,3 +2843,30 @@ button:focus-visible {
 /* The itinerary separator sat at 0.85 alpha (3.94:1) and the footer bullets
    at 0.75 on maroon (3.43:1). */
 .trail-itinerary__dot { color: var(--c-gold-deep); }
+
+/* Leaflet injects its attribution links at 15px tall, under WCAG 2.2 AA
+   2.5.8's 24px minimum. The links are required for OpenStreetMap licence
+   compliance so they cannot be removed; padding gives them a real hit area
+   without changing the type size or the control's footprint much. */
+.leaflet-control-attribution a {
+  display: inline-block;
+  padding: 5px 3px;
+  line-height: 1.2;
+}
+.leaflet-control-attribution { line-height: 1.2; }
+
+/* ── Mantra player on small screens ──
+   Below 768px the floating pill and the chat launcher were both fixed over a
+   390px-wide column, and the pill landed squarely on the darshan card — the
+   one thing a visitor comes to the homepage to read. The mantra is optional;
+   the timings are not. So on phones the player stops floating and sits in
+   the normal flow at the end of the page, leaving the chat launcher as the
+   only floating control. It stays reachable, and nothing is covered. */
+@media (max-width: 767px) {
+  .mandir-audio-bar {
+    position: static;
+    margin: 0 auto 2rem;
+    width: fit-content;
+    box-shadow: none;
+  }
+}

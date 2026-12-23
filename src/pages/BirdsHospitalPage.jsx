@@ -542,7 +542,7 @@ export default function BirdsHospitalPage() {
               <HeartIcon size={15} color="#9A2D24" strokeWidth={1.8} />
               <span>Every contribution directly supports free vegetarian feed, veterinary care, and 24/7 rescues.</span>
             </div>
-            <Link to="/donate" className="no-underline hover:underline font-semibold text-[#8E2A21] inline-flex items-center gap-1">
+            <Link to="/donate" className="no-underline hover:underline font-semibold text-[#8E2A21] inline-flex items-center gap-1 min-h-[44px] py-2">
               All Seva &amp; Donation Options
               <ArrowRightIcon size={13} color="currentColor" strokeWidth={2} />
             </Link>

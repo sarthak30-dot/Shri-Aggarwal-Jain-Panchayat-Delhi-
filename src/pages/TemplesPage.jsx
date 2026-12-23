@@ -68,7 +68,7 @@ export default function TemplesPage() {
       {/* Temple grid */}
       <section style={{ padding: '4rem 0 7rem' }}>
         <div className="container-heritage">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: '2rem' }}>
             {filtered.map((t) => (
               <TempleCard key={t.slug} temple={t} onShowOnMap={handleShowOnMap} />
             ))}
