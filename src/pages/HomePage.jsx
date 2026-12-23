@@ -21,11 +21,13 @@ const indexTemples = ['lal-mandir', ...TRAIL_ORDER.filter((s) => s !== 'lal-mand
   .filter(Boolean)
   .slice(0, 6);
 
+// `deva: false` keeps a value in Western digits. Years are never converted —
+// see the note on toDevanagariNumber in src/lib/institution.js.
 const FACTS = [
-  { labelHi: 'स्थापना',           value: '1656',  enHi: 'Founded 1656 CE' },
-  { labelHi: 'मंदिर',             value: '12',    enHi: 'Temples in trust' },
-  { labelHi: 'वर्ष',              value: '370',   enHi: 'Years of seva', suffix: '+' },
-  { labelHi: 'पक्षी चिकित्सालय',  value: '1929',  enHi: 'Birds Hospital' },
+  { labelHi: 'स्थापना',           value: '1656',  enHi: 'Founded 1656 CE',   deva: false },
+  { labelHi: 'मंदिर',             value: '12',    enHi: 'Temples in trust',  deva: true  },
+  { labelHi: 'वर्ष',              value: '370',   enHi: 'Years of seva',     deva: true, suffix: '+' },
+  { labelHi: 'पक्षी चिकित्सालय',  value: '1929',  enHi: 'Birds Hospital',    deva: false },
 ];
 
 export default function HomePage() {
@@ -41,7 +43,7 @@ export default function HomePage() {
               <div className="fact" key={f.labelHi}>
                 <dt className="deva">{f.labelHi}</dt>
                 <dd className="deva">
-                  {toDevanagariNumber(f.value)}{f.suffix || ''}
+                  {f.deva ? toDevanagariNumber(f.value) : f.value}{f.suffix || ''}
                   <small>{f.enHi}</small>
                 </dd>
               </div>

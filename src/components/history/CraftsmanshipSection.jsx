@@ -23,7 +23,7 @@ export default function CraftsmanshipSection() {
 
         <span
           style={{
-            fontSize: '0.7rem',
+            fontSize: '0.78rem',
             fontWeight: 700,
             letterSpacing: '0.22em',
             textTransform: 'uppercase',
@@ -44,7 +44,7 @@ export default function CraftsmanshipSection() {
         >
           Crafts of the Panchayat Sanctums
         </h2>
-        <p style={{ fontSize: '0.92rem', color: '#6B5547', lineHeight: 1.7, maxWidth: '40rem', marginBottom: '1.75rem' }}>
+        <p style={{ fontSize: '0.95rem', color: '#6B5547', lineHeight: 1.7, maxWidth: '40rem', marginBottom: '1.75rem' }}>
           Each photographed inside the temple it belongs to.
         </p>
 
@@ -60,7 +60,7 @@ export default function CraftsmanshipSection() {
                 aria-selected={active}
                 onClick={() => setActiveId(c.id)}
                 style={{
-                  fontSize: '0.8rem',
+                  fontSize: '0.875rem',
                   fontWeight: 600,
                   color: active ? '#fff' : '#7A5C12',
                   backgroundColor: active ? '#8A6420' : 'transparent',
@@ -84,7 +84,7 @@ export default function CraftsmanshipSection() {
             {card.photos.map((photo) => (
               <figure key={photo.src} style={{ margin: 0, flex: 1, minWidth: 0 }}>
                 <img src={photo.src} alt={photo.alt} loading="lazy" className="craft__feature-img" />
-                <figcaption style={{ fontSize: '0.71rem', color: '#8A7B5C', marginTop: '0.5rem', lineHeight: 1.45 }}>
+                <figcaption style={{ fontSize: '0.78rem', color: 'var(--c-muted)', marginTop: '0.5rem', lineHeight: 1.45 }}>
                   {photo.caption}
                 </figcaption>
               </figure>
@@ -104,7 +104,7 @@ export default function CraftsmanshipSection() {
               {card.title}
             </h3>
 
-            <p style={{ fontSize: '0.95rem', color: '#4A4A4A', lineHeight: 1.85, marginBottom: '1.25rem' }}>
+            <p style={{ fontSize: '1rem', color: '#4A4A4A', lineHeight: 1.85, marginBottom: '1.25rem' }}>
               {card.description}
             </p>
 
@@ -116,7 +116,7 @@ export default function CraftsmanshipSection() {
               to={templeHref(primarySlug)}
               style={{
                 display: 'inline-block',
-                fontSize: '0.84rem',
+                fontSize: '0.875rem',
                 fontWeight: 700,
                 color: '#8A6420',
                 textDecoration: 'none',
@@ -126,7 +126,7 @@ export default function CraftsmanshipSection() {
             >
               View Full Temple Chronicle →
             </Link>
-            <p style={{ fontSize: '0.74rem', color: '#9A8E78', marginTop: '0.5rem' }}>
+            <p style={{ fontSize: '0.875rem', color: '#6B5547', marginTop: '0.5rem' }}>
               {templeName(primarySlug)}
             </p>
           </div>

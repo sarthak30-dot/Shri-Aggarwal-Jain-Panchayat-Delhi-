@@ -66,7 +66,7 @@ export default function TempleLightboxModal({ temple, images, initialIndex = 0, 
               target="_blank"
               rel="noopener noreferrer"
               className="btn-saffron"
-              style={{ boxShadow: 'none', fontSize: '0.8rem', padding: '0.6rem 1.25rem', marginTop: '0.75rem', display: 'inline-block' }}
+              style={{ boxShadow: 'none', fontSize: '0.875rem', padding: '0.6rem 1.25rem', marginTop: '0.75rem', display: 'inline-block' }}
             >
               Photos & Directions on Google Maps ↗
             </a>

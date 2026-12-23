@@ -48,7 +48,7 @@ export default function TempleImageFallback({ compact = false, googleMapsUrl }) 
           fontSize: compact ? '0.68rem' : '0.82rem',
           fontWeight: compact ? 600 : 500,
           letterSpacing: '0.03em',
-          color: '#9A7B2E',
+          color: '#7A5C12',
           maxWidth: '280px',
           lineHeight: 1.5,
         }}
@@ -60,7 +60,7 @@ export default function TempleImageFallback({ compact = false, googleMapsUrl }) 
           href={googleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ fontSize: '0.76rem', fontWeight: 600, color: '#8A6420', textDecoration: 'underline' }}
+          style={{ fontSize: '0.875rem', fontWeight: 600, color: '#8A6420', textDecoration: 'underline' }}
         >
           See Community Photos on Google Maps ↗
         </a>

@@ -46,7 +46,7 @@ export default function TempleDetailPage() {
   const backButton = (
     <button
       onClick={() => navigate('/temples')}
-      style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.7)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem', marginBottom: '1.25rem', padding: 0 }}
+      style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.7)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.875rem', marginBottom: '1.25rem', padding: 0 }}
     >
       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
         <line x1="19" y1="12" x2="5" y2="12" /><polyline points="12 19 5 12 12 5" />
@@ -58,11 +58,11 @@ export default function TempleDetailPage() {
   const heroTitleBlock = (
     <>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-        <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', backgroundColor: 'rgba(154, 45, 36,0.15)', border: '1px solid rgba(154, 45, 36,0.3)', borderRadius: '4px', padding: '0.2rem 0.6rem' }}>
+        <span style={{ fontSize: '0.875rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--c-gold-light)', backgroundColor: 'rgba(212, 177, 106,0.12)', border: '1px solid rgba(212, 177, 106,0.38)', borderRadius: 'var(--radius)', padding: '0.25rem 0.65rem' }}>
           Est. {temple.established}
         </span>
         {temple.featured && (
-          <span style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#fff', backgroundColor: 'hsl(var(--saffron))', borderRadius: '4px', padding: '0.2rem 0.6rem' }}>
+          <span style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#fff', backgroundColor: 'hsl(var(--saffron))', borderRadius: '4px', padding: '0.2rem 0.6rem' }}>
             Featured
           </span>
         )}
@@ -129,7 +129,7 @@ export default function TempleDetailPage() {
 
             {/* Left: description + video gallery */}
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.82rem', color: '#8A6420', fontWeight: 500, marginBottom: '1.5rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.875rem', color: '#8A6420', fontWeight: 500, marginBottom: '1.5rem' }}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" />
                 </svg>
@@ -148,7 +148,7 @@ export default function TempleDetailPage() {
                       <rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" />
                     </svg>
                     <h2 style={{ fontSize: '1.3rem', color: 'hsl(var(--charcoal))' }}>Photos</h2>
-                    <span style={{ fontSize: '0.72rem', color: '#8A6420', backgroundColor: 'rgba(181, 139, 57,0.08)', border: '1px solid rgba(181, 139, 57,0.2)', borderRadius: '4px', padding: '0.15rem 0.5rem' }}>
+                    <span style={{ fontSize: '0.875rem', color: '#8A6420', backgroundColor: 'rgba(181, 139, 57,0.08)', border: '1px solid rgba(181, 139, 57,0.2)', borderRadius: '4px', padding: '0.15rem 0.5rem' }}>
                       {temple.images.length} photo{temple.images.length > 1 ? 's' : ''}
                     </span>
                   </div>
@@ -164,7 +164,7 @@ export default function TempleDetailPage() {
                       <polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
                     </svg>
                     <h2 style={{ fontSize: '1.3rem', color: 'hsl(var(--charcoal))' }}>Gallery</h2>
-                    <span style={{ fontSize: '0.72rem', color: '#8A6420', backgroundColor: 'rgba(181, 139, 57,0.08)', border: '1px solid rgba(181, 139, 57,0.2)', borderRadius: '4px', padding: '0.15rem 0.5rem' }}>
+                    <span style={{ fontSize: '0.875rem', color: '#8A6420', backgroundColor: 'rgba(181, 139, 57,0.08)', border: '1px solid rgba(181, 139, 57,0.2)', borderRadius: '4px', padding: '0.15rem 0.5rem' }}>
                       {temple.videos.length} video{temple.videos.length > 1 ? 's' : ''}
                     </span>
                   </div>
@@ -190,7 +190,7 @@ export default function TempleDetailPage() {
                     </video>
                   </div>
 
-                  <p style={{ fontSize: '0.85rem', fontWeight: 600, color: 'hsl(var(--charcoal))', marginBottom: '1rem' }}>
+                  <p style={{ fontSize: '0.95rem', fontWeight: 600, color: 'hsl(var(--charcoal))', marginBottom: '1rem' }}>
                     {temple.videos[activeVideo].title}
                   </p>
 
@@ -207,7 +207,7 @@ export default function TempleDetailPage() {
                             borderRadius: '6px',
                             padding: '0.5rem 1rem',
                             cursor: 'pointer',
-                            fontSize: '0.8rem',
+                            fontSize: '0.875rem',
                             fontWeight: 600,
                             color: i === activeVideo ? 'hsl(var(--saffron))' : '#6B5547',
                             display: 'flex',
@@ -234,13 +234,13 @@ export default function TempleDetailPage() {
                 className="heritage-card"
                 style={{ padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}
               >
-                <h3 style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8A6420' }}>
+                <h3 style={{ fontSize: '0.875rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8A6420' }}>
                   Key Highlights
                 </h3>
                 {temple.highlights.map((h, i) => (
                   <div key={i} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                     <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'hsl(var(--saffron))', marginTop: '0.45rem', flexShrink: 0 }} />
-                    <p style={{ fontSize: '0.9rem', color: '#3A241B', lineHeight: 1.55 }}>{h}</p>
+                    <p style={{ fontSize: '0.95rem', color: '#3A241B', lineHeight: 1.55 }}>{h}</p>
                   </div>
                 ))}
               </div>
@@ -252,46 +252,46 @@ export default function TempleDetailPage() {
                 className="heritage-card"
                 style={{ marginTop: '1.5rem', padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.1rem' }}
               >
-                <h3 style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8A6420' }}>
+                <h3 style={{ fontSize: '0.875rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8A6420' }}>
                   Plan Your Darshan
                 </h3>
 
                 <div>
-                  <p style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#6B5547', marginBottom: '0.3rem' }}>
+                  <p style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#6B5547', marginBottom: '0.3rem' }}>
                     Darshan Timings
                   </p>
-                  <p style={{ fontSize: '0.88rem', color: '#3A241B', lineHeight: 1.55 }}>
+                  <p style={{ fontSize: '0.95rem', color: '#3A241B', lineHeight: 1.55 }}>
                     {temple.visitorInfo.darshanTimings}
                   </p>
                 </div>
 
                 {temple.visitorInfo.abhishekTimings && (
                   <div>
-                    <p style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#6B5547', marginBottom: '0.3rem' }}>
+                    <p style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#6B5547', marginBottom: '0.3rem' }}>
                       Abhishek Timings
                     </p>
-                    <p style={{ fontSize: '0.88rem', color: '#3A241B', lineHeight: 1.55 }}>
+                    <p style={{ fontSize: '0.95rem', color: '#3A241B', lineHeight: 1.55 }}>
                       {temple.visitorInfo.abhishekTimings}
                     </p>
                   </div>
                 )}
 
                 <div>
-                  <p style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#6B5547', marginBottom: '0.3rem' }}>
+                  <p style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#6B5547', marginBottom: '0.3rem' }}>
                     Nearest Metro
                   </p>
-                  <p style={{ fontSize: '0.88rem', color: '#3A241B', lineHeight: 1.55 }}>
+                  <p style={{ fontSize: '0.95rem', color: '#3A241B', lineHeight: 1.55 }}>
                     {temple.visitorInfo.nearestMetro} · {temple.visitorInfo.walkingFromMetro}
                   </p>
                 </div>
 
                 <div>
-                  <p style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#6B5547', marginBottom: '0.4rem' }}>
+                  <p style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#6B5547', marginBottom: '0.4rem' }}>
                     Temple Etiquette
                   </p>
                   <ul style={{ margin: 0, paddingLeft: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
                     {temple.visitorInfo.etiquette.map((rule, i) => (
-                      <li key={i} style={{ fontSize: '0.84rem', color: '#3A241B', lineHeight: 1.5 }}>{rule}</li>
+                      <li key={i} style={{ fontSize: '0.875rem', color: '#3A241B', lineHeight: 1.5 }}>{rule}</li>
                     ))}
                   </ul>
                 </div>
@@ -301,7 +301,7 @@ export default function TempleDetailPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-saffron"
-                  style={{ textAlign: 'center', textDecoration: 'none', boxShadow: 'none', marginTop: '0.25rem', fontSize: '0.82rem', padding: '0.75rem 1rem' }}
+                  style={{ textAlign: 'center', textDecoration: 'none', boxShadow: 'none', marginTop: '0.25rem', fontSize: '0.875rem', padding: '0.75rem 1rem' }}
                 >
                   Open in Google Maps →
                 </a>
@@ -326,7 +326,7 @@ export default function TempleDetailPage() {
                 Historical Chronicle
               </h2>
             </div>
-            <p style={{ fontSize: '0.8rem', color: '#9A7B2E', marginBottom: '3rem', fontStyle: 'italic' }}>
+            <p style={{ fontSize: '0.875rem', color: '#7A5C12', marginBottom: '3rem', fontStyle: 'italic' }}>
               {history.sourceNote || 'Translated from the Shahjahanabad manuscript — archival records of the historic Jain temples of Old Delhi'}
             </p>
 
@@ -334,20 +334,20 @@ export default function TempleDetailPage() {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginBottom: '3rem' }}>
               {history.eraEstablished && (
                 <div style={{ background: '#fff', border: '1px solid rgba(181, 139, 57,0.25)', borderRadius: '8px', padding: '0.9rem 1.25rem' }}>
-                  <p style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '0.3rem' }}>Era Established</p>
-                  <p style={{ fontSize: '0.9rem', color: 'hsl(var(--charcoal))', fontWeight: 600 }}>{history.eraEstablished}</p>
+                  <p style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '0.3rem' }}>Era Established</p>
+                  <p style={{ fontSize: '0.95rem', color: 'hsl(var(--charcoal))', fontWeight: 600 }}>{history.eraEstablished}</p>
                 </div>
               )}
               {history.consecrationDate && (
                 <div style={{ background: '#fff', border: '1px solid rgba(181, 139, 57,0.25)', borderRadius: '8px', padding: '0.9rem 1.25rem' }}>
-                  <p style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '0.3rem' }}>Consecration</p>
-                  <p style={{ fontSize: '0.9rem', color: 'hsl(var(--charcoal))', fontWeight: 600 }}>{history.consecrationDate}</p>
+                  <p style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '0.3rem' }}>Consecration</p>
+                  <p style={{ fontSize: '0.95rem', color: 'hsl(var(--charcoal))', fontWeight: 600 }}>{history.consecrationDate}</p>
                 </div>
               )}
               {history.moolnayakDeity && (
                 <div style={{ background: '#fff', border: '1px solid rgba(181, 139, 57,0.25)', borderRadius: '8px', padding: '0.9rem 1.25rem', flex: '1 1 280px' }}>
-                  <p style={{ fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '0.3rem' }}>Moolnayak Deity</p>
-                  <p style={{ fontSize: '0.9rem', color: 'hsl(var(--charcoal))', fontWeight: 600 }}>{history.moolnayakDeity}</p>
+                  <p style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '0.3rem' }}>Moolnayak Deity</p>
+                  <p style={{ fontSize: '0.95rem', color: 'hsl(var(--charcoal))', fontWeight: 600 }}>{history.moolnayakDeity}</p>
                 </div>
               )}
             </div>
@@ -355,10 +355,10 @@ export default function TempleDetailPage() {
             {/* Alternate names */}
             {history.alternateNames && history.alternateNames.length > 0 && (
               <div style={{ marginBottom: '2.5rem' }}>
-                <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '0.6rem' }}>Also known as</p>
+                <p style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '0.6rem' }}>Also known as</p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                   {history.alternateNames.map((n) => (
-                    <span key={n} style={{ fontSize: '0.82rem', color: '#6B5547', background: '#fff', border: '1px solid rgba(181, 139, 57,0.2)', borderRadius: '20px', padding: '0.25rem 0.75rem' }}>
+                    <span key={n} style={{ fontSize: '0.875rem', color: '#6B5547', background: '#fff', border: '1px solid rgba(181, 139, 57,0.2)', borderRadius: '20px', padding: '0.25rem 0.75rem' }}>
                       {n}
                     </span>
                   ))}
@@ -369,7 +369,7 @@ export default function TempleDetailPage() {
             {/* Historical Events Timeline */}
             {history.historicalEvents && history.historicalEvents.length > 0 && (
               <div style={{ marginBottom: '3.5rem' }}>
-                <h3 style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '2rem' }}>
+                <h3 style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '2rem' }}>
                   Historical Events
                 </h3>
                 <div style={{ position: 'relative', paddingLeft: '2rem' }}>
@@ -382,14 +382,14 @@ export default function TempleDetailPage() {
                         <div style={{ position: 'absolute', left: '-2rem', top: '4px', width: '14px', height: '14px', borderRadius: '50%', backgroundColor: i === 0 ? 'hsl(var(--saffron))' : '#fff', border: '2px solid hsl(var(--saffron))', boxSizing: 'border-box' }} />
                         <div style={{ background: '#fff', borderRadius: '8px', padding: '1.25rem 1.5rem', boxShadow: '0 1px 4px rgba(0,0,0,0.06)', border: '1px solid rgba(181, 139, 57,0.1)' }}>
                           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.6rem' }}>
-                            <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: 'hsl(var(--charcoal))', lineHeight: 1.3 }}>{ev.title}</h4>
+                            <h4 style={{ fontSize: '1rem', fontWeight: 700, color: 'hsl(var(--charcoal))', lineHeight: 1.3 }}>{ev.title}</h4>
                             {ev.period && (
-                              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: 'hsl(var(--saffron))', backgroundColor: 'rgba(154, 45, 36,0.1)', border: '1px solid rgba(154, 45, 36,0.25)', borderRadius: '4px', padding: '0.15rem 0.5rem', whiteSpace: 'nowrap' }}>
+                              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'hsl(var(--saffron))', backgroundColor: 'rgba(154, 45, 36,0.1)', border: '1px solid rgba(154, 45, 36,0.25)', borderRadius: '4px', padding: '0.15rem 0.5rem', whiteSpace: 'nowrap' }}>
                                 {ev.period}
                               </span>
                             )}
                           </div>
-                          <p style={{ fontSize: '0.9rem', color: '#3A241B', lineHeight: 1.75 }}>{ev.description}</p>
+                          <p style={{ fontSize: '0.95rem', color: '#3A241B', lineHeight: 1.75 }}>{ev.description}</p>
                         </div>
                       </div>
                     ))}
@@ -403,7 +403,7 @@ export default function TempleDetailPage() {
 
               {history.architecturalHighlights && history.architecturalHighlights.length > 0 && (
                 <div>
-                  <h3 style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '1.25rem' }}>
+                  <h3 style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '1.25rem' }}>
                     Architectural Highlights
                   </h3>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
@@ -412,7 +412,7 @@ export default function TempleDetailPage() {
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="hsl(var(--saffron))" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ marginTop: '3px', flexShrink: 0 }}>
                           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                         </svg>
-                        <p style={{ fontSize: '0.88rem', color: '#3A241B', lineHeight: 1.65 }}>{h}</p>
+                        <p style={{ fontSize: '0.95rem', color: '#3A241B', lineHeight: 1.65 }}>{h}</p>
                       </div>
                     ))}
                   </div>
@@ -421,14 +421,14 @@ export default function TempleDetailPage() {
 
               {history.uniqueFeatures && history.uniqueFeatures.length > 0 && (
                 <div>
-                  <h3 style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '1.25rem' }}>
+                  <h3 style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '1.25rem' }}>
                     Unique Features
                   </h3>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
                     {history.uniqueFeatures.map((f, i) => (
                       <div key={i} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                         <div style={{ width: '7px', height: '7px', borderRadius: '1px', backgroundColor: 'hsl(var(--saffron))', marginTop: '5px', flexShrink: 0, transform: 'rotate(45deg)' }} />
-                        <p style={{ fontSize: '0.88rem', color: '#3A241B', lineHeight: 1.65 }}>{f}</p>
+                        <p style={{ fontSize: '0.95rem', color: '#3A241B', lineHeight: 1.65 }}>{f}</p>
                       </div>
                     ))}
                   </div>
@@ -439,12 +439,12 @@ export default function TempleDetailPage() {
             {/* Prominent Figures */}
             {history.prominentFigures && history.prominentFigures.length > 0 && (
               <div>
-                <h3 style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '0.85rem' }}>
+                <h3 style={{ fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8A6420', marginBottom: '0.85rem' }}>
                   Prominent Figures
                 </h3>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                   {history.prominentFigures.map((f) => (
-                    <span key={f} style={{ fontSize: '0.82rem', color: 'hsl(var(--charcoal))', background: '#fff', border: '1px solid rgba(181, 139, 57,0.25)', borderRadius: '4px', padding: '0.3rem 0.85rem', fontWeight: 500 }}>
+                    <span key={f} style={{ fontSize: '0.875rem', color: 'hsl(var(--charcoal))', background: '#fff', border: '1px solid rgba(181, 139, 57,0.25)', borderRadius: '4px', padding: '0.3rem 0.85rem', fontWeight: 500 }}>
                       {f}
                     </span>
                   ))}
@@ -461,14 +461,14 @@ export default function TempleDetailPage() {
         <div className="container-heritage" style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
           {prevTemple ? (
             <Link to={`/temples/${prevTemple.slug}`} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-              <span style={{ fontSize: '0.7rem', fontWeight: 600, color: '#8A6420', letterSpacing: '0.1em', textTransform: 'uppercase' }}>← Previous</span>
-              <span style={{ fontSize: '0.95rem', fontWeight: 600, color: 'hsl(var(--charcoal))' }}>{prevTemple.name}</span>
+              <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#8A6420', letterSpacing: '0.1em', textTransform: 'uppercase' }}>← Previous</span>
+              <span style={{ fontSize: '1rem', fontWeight: 600, color: 'hsl(var(--charcoal))' }}>{prevTemple.name}</span>
             </Link>
           ) : <div />}
           {nextTemple ? (
             <Link to={`/temples/${nextTemple.slug}`} style={{ textDecoration: 'none', display: 'flex', flexDirection: 'column', gap: '0.25rem', textAlign: 'right' }}>
-              <span style={{ fontSize: '0.7rem', fontWeight: 600, color: '#8A6420', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Next →</span>
-              <span style={{ fontSize: '0.95rem', fontWeight: 600, color: 'hsl(var(--charcoal))' }}>{nextTemple.name}</span>
+              <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#8A6420', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Next →</span>
+              <span style={{ fontSize: '1rem', fontWeight: 600, color: 'hsl(var(--charcoal))' }}>{nextTemple.name}</span>
             </Link>
           ) : <div />}
         </div>

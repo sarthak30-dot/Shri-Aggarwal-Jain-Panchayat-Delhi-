@@ -46,7 +46,7 @@ export default function StorylineSection() {
 
         <span
           style={{
-            fontSize: '0.7rem',
+            fontSize: '0.78rem',
             fontWeight: 700,
             letterSpacing: '0.22em',
             textTransform: 'uppercase',
@@ -67,7 +67,7 @@ export default function StorylineSection() {
         >
           Five Chapters, Twelve Temples
         </h2>
-        <p style={{ fontSize: '0.92rem', color: '#6B5547', lineHeight: 1.7, maxWidth: '40rem', marginBottom: '1.75rem' }}>
+        <p style={{ fontSize: '0.95rem', color: '#6B5547', lineHeight: 1.7, maxWidth: '40rem', marginBottom: '1.75rem' }}>
           One continuous account, following each shrine through the chapter in which it was
           founded, rebuilt, or rescued.
         </p>
@@ -85,7 +85,7 @@ export default function StorylineSection() {
                 onClick={() => goToAct(i)}
                 style={{
                   fontFamily: 'var(--font-display)',
-                  fontSize: '0.8rem',
+                  fontSize: '0.875rem',
                   fontWeight: 700,
                   letterSpacing: '0.06em',
                   color: active ? '#fff' : ERA_META[act.eraGroup].color,
@@ -125,13 +125,13 @@ export default function StorylineSection() {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '0.75rem' }}>
-                    <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', fontWeight: 700, color: era.color }}>
+                    <span style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', fontWeight: 700, color: era.color }}>
                       {act.actLabel}
                     </span>
                     <span style={{ width: '16px', height: '1px', backgroundColor: 'rgba(0,0,0,0.18)' }} />
                     <span
                       style={{
-                        fontSize: '0.7rem',
+                        fontSize: '0.78rem',
                         fontWeight: 700,
                         letterSpacing: '0.12em',
                         textTransform: 'uppercase',
@@ -162,14 +162,14 @@ export default function StorylineSection() {
                       where the sticky frame is dropped. */}
                   <div className="storyline__card-photo">
                     <img src={act.photo.src} alt={act.photo.alt} loading="lazy" />
-                    <p style={{ fontSize: '0.73rem', color: '#8A7B5C', marginTop: '0.5rem', lineHeight: 1.45 }}>
+                    <p style={{ fontSize: '0.875rem', color: 'var(--c-muted)', marginTop: '0.5rem', lineHeight: 1.45 }}>
                       {act.photo.caption}
                     </p>
                   </div>
 
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem', marginBottom: '1.4rem' }}>
                     {act.narrative.map((para, p) => (
-                      <p key={p} style={{ fontSize: '0.94rem', color: '#4A4A4A', lineHeight: 1.85 }}>
+                      <p key={p} style={{ fontSize: '1rem', color: '#4A4A4A', lineHeight: 1.85 }}>
                         {para}
                       </p>
                     ))}
@@ -210,7 +210,7 @@ export default function StorylineSection() {
               <div style={{ padding: '0.9rem 0.55rem 0.4rem' }}>
                 <p
                   style={{
-                    fontSize: '0.64rem',
+                    fontSize: '0.78rem',
                     fontWeight: 700,
                     letterSpacing: '0.16em',
                     textTransform: 'uppercase',
@@ -223,7 +223,7 @@ export default function StorylineSection() {
                 <p
                   style={{
                     fontFamily: 'var(--font-display)',
-                    fontSize: '0.98rem',
+                    fontSize: '1rem',
                     color: 'hsl(var(--ivory))',
                     lineHeight: 1.35,
                     marginBottom: '0.35rem',
@@ -231,7 +231,7 @@ export default function StorylineSection() {
                 >
                   {templeName(activeAct.photo.temple)}
                 </p>
-                <p style={{ fontSize: '0.74rem', color: 'rgba(255,255,255,0.55)', lineHeight: 1.55 }}>
+                <p style={{ fontSize: '0.875rem', color: 'rgba(255,255,255,0.55)', lineHeight: 1.55 }}>
                   {activeAct.photo.caption}
                 </p>
 

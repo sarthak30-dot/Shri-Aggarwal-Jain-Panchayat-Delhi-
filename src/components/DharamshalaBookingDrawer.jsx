@@ -53,14 +53,14 @@ function Field({ label, htmlFor, error, children, hint }) {
     <div className="flex flex-col gap-1.5">
       <label
         htmlFor={htmlFor}
-        className="text-[0.72rem] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400"
+        className="text-[0.875rem] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400"
       >
         {label}
       </label>
       {children}
-      {hint && !error && <span className="text-[0.72rem] text-zinc-400 dark:text-zinc-500">{hint}</span>}
+      {hint && !error && <span className="text-[0.875rem] text-zinc-400 dark:text-zinc-500">{hint}</span>}
       {error && (
-        <span className="text-[0.74rem] font-medium text-red-600 dark:text-red-400" role="alert">
+        <span className="text-[0.875rem] font-medium text-red-600 dark:text-red-400" role="alert">
           {error}
         </span>
       )}
@@ -69,7 +69,7 @@ function Field({ label, htmlFor, error, children, hint }) {
 }
 
 const inputClass =
-  'w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-[0.9rem] text-zinc-900 outline-none ' +
+  'w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-[0.95rem] text-zinc-900 outline-none ' +
   'transition-colors focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 ' +
   'dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-50 dark:focus:border-amber-400';
 
@@ -190,7 +190,7 @@ export default function DharamshalaBookingDrawer({ propertyId, onClose }) {
         {/* Light, bordered header — never the heavy dark box the old modal used */}
         <div className="flex items-start justify-between gap-3 border-b border-zinc-200 bg-white px-5 py-4 dark:border-zinc-700 dark:bg-zinc-900">
           <div>
-            <p className="text-[0.64rem] font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">
+            <p className="text-[0.78rem] font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-400">
               Shri Digambar Jain Panchayat
             </p>
             <h2 id="bkd-title" className="mt-0.5 text-lg font-bold text-zinc-900 dark:text-zinc-50">
@@ -210,26 +210,26 @@ export default function DharamshalaBookingDrawer({ propertyId, onClose }) {
         {result ? (
           <div className="flex flex-col gap-4 px-5 py-5">
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-900/50 dark:bg-amber-950/30">
-              <p className="text-[0.7rem] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400">
+              <p className="text-[0.78rem] font-bold uppercase tracking-wide text-amber-700 dark:text-amber-400">
                 Your reference ID
               </p>
               <p className="my-1.5 font-mono text-xl font-bold tracking-wide text-zinc-900 dark:text-zinc-50">
                 {result.referenceId}
               </p>
-              <p className="text-[0.84rem] leading-relaxed text-zinc-700 dark:text-zinc-300">
+              <p className="text-[0.875rem] leading-relaxed text-zinc-700 dark:text-zinc-300">
                 This is a <strong>request</strong>, not a confirmed booking. The Panchayat Office will confirm
                 availability and the sahyog rashi. Please quote this reference when you follow up.
               </p>
             </div>
 
-            <pre className="whitespace-pre-wrap rounded-lg border border-zinc-200 bg-zinc-50 p-3 font-mono text-[0.76rem] leading-relaxed text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
+            <pre className="whitespace-pre-wrap rounded-lg border border-zinc-200 bg-zinc-50 p-3 font-mono text-[0.875rem] leading-relaxed text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
               {summaryText}
             </pre>
 
             <div className="flex flex-wrap gap-2">
               {result.whatsappNumber ? (
                 <a
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-[0.84rem] font-semibold text-white transition-opacity hover:opacity-90"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-[0.875rem] font-semibold text-white transition-opacity hover:opacity-90"
                   href={`https://wa.me/${result.whatsappNumber}?text=${encodeURIComponent(summaryText)}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -240,7 +240,7 @@ export default function DharamshalaBookingDrawer({ propertyId, onClose }) {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="rounded-lg bg-amber-500 px-4 py-2.5 text-[0.84rem] font-semibold text-white transition-opacity hover:opacity-90"
+                  className="rounded-lg bg-amber-500 px-4 py-2.5 text-[0.875rem] font-semibold text-white transition-opacity hover:opacity-90"
                 >
                   {copied ? 'Copied to clipboard' : 'Copy Request Summary'}
                 </button>
@@ -248,19 +248,19 @@ export default function DharamshalaBookingDrawer({ propertyId, onClose }) {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="rounded-lg border border-zinc-300 bg-transparent px-4 py-2.5 text-[0.84rem] font-semibold text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="rounded-lg border border-zinc-300 bg-transparent px-4 py-2.5 text-[0.875rem] font-semibold text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 Print / Save Slip
               </button>
             </div>
             {!result.whatsappNumber && (
-              <p className="text-[0.8rem] italic leading-relaxed text-zinc-500 dark:text-zinc-400">
+              <p className="text-[0.875rem] italic leading-relaxed text-zinc-500 dark:text-zinc-400">
                 The office WhatsApp number is still being confirmed — copy this summary and carry or send it
                 when you contact the Panchayat Office.
               </p>
             )}
             {submitError && (
-              <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[0.82rem] text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300" role="alert">
+              <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[0.875rem] text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300" role="alert">
                 {submitError}
               </p>
             )}
@@ -311,7 +311,7 @@ export default function DharamshalaBookingDrawer({ propertyId, onClose }) {
             </div>
 
             {!isInquiry && nights && (
-              <p className="-mt-2 text-[0.8rem] font-medium text-amber-700 dark:text-amber-400">
+              <p className="-mt-2 text-[0.875rem] font-medium text-amber-700 dark:text-amber-400">
                 {nights} night{nights > 1 ? 's' : ''}
               </p>
             )}
@@ -447,7 +447,7 @@ export default function DharamshalaBookingDrawer({ propertyId, onClose }) {
             </div>
 
             {property && !property.bhojanshala.available && form.mealPreference.startsWith('Yes') && (
-              <p className="rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-[0.8rem] leading-relaxed text-orange-800 dark:border-orange-900/50 dark:bg-orange-950/30 dark:text-orange-300">
+              <p className="rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-[0.875rem] leading-relaxed text-orange-800 dark:border-orange-900/50 dark:bg-orange-950/30 dark:text-orange-300">
                 Note: {property.name} has no bhojanshala on record — {property.bhojanshala.note}
               </p>
             )}
@@ -462,7 +462,7 @@ export default function DharamshalaBookingDrawer({ propertyId, onClose }) {
               />
             </Field>
 
-            <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50/60 px-3.5 py-3 text-[0.82rem] leading-relaxed text-zinc-700 dark:border-amber-900/40 dark:bg-amber-950/20 dark:text-zinc-300">
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50/60 px-3.5 py-3 text-[0.875rem] leading-relaxed text-zinc-700 dark:border-amber-900/40 dark:bg-amber-950/20 dark:text-zinc-300">
               <input
                 type="checkbox"
                 className="mt-0.5 shrink-0"
@@ -472,13 +472,13 @@ export default function DharamshalaBookingDrawer({ propertyId, onClose }) {
               <span>{MARYADA_CONSENT_TEXT}</span>
             </label>
             {errors.maryadaConsent && (
-              <span className="text-[0.74rem] font-medium text-red-600 dark:text-red-400" role="alert">
+              <span className="text-[0.875rem] font-medium text-red-600 dark:text-red-400" role="alert">
                 {errors.maryadaConsent}
               </span>
             )}
 
             {submitError && (
-              <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[0.82rem] text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300" role="alert">
+              <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[0.875rem] text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300" role="alert">
                 {submitError}
               </p>
             )}
@@ -487,14 +487,14 @@ export default function DharamshalaBookingDrawer({ propertyId, onClose }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex-1 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 px-4 py-2.5 text-[0.88rem] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex-1 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 px-4 py-2.5 text-[0.95rem] font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting ? 'Sending…' : isInquiry ? 'Send Inquiry' : 'Send Booking Request'}
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-zinc-300 bg-transparent px-4 py-2.5 text-[0.88rem] font-semibold text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                className="rounded-lg border border-zinc-300 bg-transparent px-4 py-2.5 text-[0.95rem] font-semibold text-zinc-600 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
               >
                 Cancel
               </button>

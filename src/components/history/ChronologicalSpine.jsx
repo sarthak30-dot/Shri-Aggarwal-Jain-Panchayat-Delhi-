@@ -9,18 +9,18 @@ function MilestoneCard({ milestone, side }) {
     <Link
       to={`/temples/${milestone.templeSlug}#history`}
       className={`spine-card spine-card--${side}`}
-      style={{ borderColor: `${era.color}40` }}
+      style={{ borderColor: `${era.colorLight}55` }}
     >
-      <p style={{ fontSize: '0.78rem', fontWeight: 700, color: era.color, letterSpacing: '0.06em', marginBottom: '0.35rem' }}>
+      <p style={{ fontSize: '0.875rem', fontWeight: 700, color: era.colorLight, letterSpacing: '0.06em', marginBottom: '0.35rem' }}>
         {milestone.year}
       </p>
-      <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: 'hsl(var(--charcoal))', lineHeight: 1.3, marginBottom: '0.5rem' }}>
+      <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', color: 'var(--c-ivory)', lineHeight: 1.3, marginBottom: '0.5rem' }}>
         {milestone.title}
       </h3>
-      <p style={{ fontSize: '0.86rem', color: '#3A241B', lineHeight: 1.7, marginBottom: '0.6rem' }}>
+      <p style={{ fontSize: '0.95rem', color: 'rgba(255,249,239,0.82)', lineHeight: 1.7, marginBottom: '0.6rem' }}>
         {milestone.description}
       </p>
-      <p style={{ fontSize: '0.78rem', fontWeight: 600, color: '#8A6420' }}>
+      <p style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--c-gold-light)' }}>
         {milestone.templeName} →
       </p>
     </Link>
@@ -37,11 +37,11 @@ export default function ChronologicalSpine() {
 
         <span
           style={{
-            fontSize: '0.7rem',
+            fontSize: '0.78rem',
             fontWeight: 700,
             letterSpacing: '0.22em',
             textTransform: 'uppercase',
-            color: 'hsl(var(--saffron))',
+            color: 'var(--c-gold-light)',
             display: 'block',
             marginBottom: '0.6rem',
           }}
@@ -58,7 +58,7 @@ export default function ChronologicalSpine() {
         >
           1491 to the Present
         </h2>
-        <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.45)', marginBottom: '2.25rem' }}>
+        <p style={{ fontSize: '0.95rem', color: 'rgba(255,249,239,0.75)', marginBottom: '2.25rem' }}>
           Select any milestone to read the full archival record of the temple it belongs to.
         </p>
 
@@ -74,7 +74,7 @@ export default function ChronologicalSpine() {
                 aria-selected={active}
                 onClick={() => setActiveFilter(f.id)}
                 style={{
-                  fontSize: '0.8rem',
+                  fontSize: '0.875rem',
                   fontWeight: 600,
                   color: active ? 'hsl(var(--charcoal))' : 'hsl(var(--gold))',
                   backgroundColor: active ? 'hsl(var(--gold))' : 'transparent',
@@ -102,7 +102,7 @@ export default function ChronologicalSpine() {
                 </div>
 
                 <div className="spine__dot-col">
-                  <span className="spine__dot" style={{ borderColor: ERA_META[m.eraGroup].color }} />
+                  <span className="spine__dot" style={{ borderColor: ERA_META[m.eraGroup].colorLight }} />
                 </div>
 
                 <div className="spine__side spine__side--right">
@@ -119,7 +119,7 @@ export default function ChronologicalSpine() {
             ))}
           </div>
         ) : (
-          <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.5)', padding: '2rem 0' }}>
+          <p style={{ fontSize: '0.95rem', color: 'rgba(255,249,239,0.75)', padding: '2rem 0' }}>
             No milestones in this era band.
           </p>
         )}

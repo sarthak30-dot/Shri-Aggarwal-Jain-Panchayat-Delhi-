@@ -8,9 +8,9 @@ export default function TempleChip({ slug, tone = 'light' }) {
     <Link
       to={templeHref(slug)}
       style={{
-        fontSize: '0.73rem',
+        fontSize: '0.875rem',
         fontWeight: 600,
-        color: dark ? 'hsl(var(--gold))' : '#7A5C12',
+        color: dark ? 'var(--c-gold-light)' : '#7A5C12',
         backgroundColor: dark ? 'rgba(181, 139, 57,0.1)' : 'rgba(181, 139, 57,0.1)',
         border: `1px solid ${dark ? 'rgba(181, 139, 57,0.35)' : 'rgba(181, 139, 57,0.3)'}`,
         borderRadius: '20px',

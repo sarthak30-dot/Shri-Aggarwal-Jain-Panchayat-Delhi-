@@ -30,7 +30,7 @@ export default function DharamshalaImageFallback({ className = '' }) {
         <line x1="42" y1="32" x2="42" y2="54" />
         <rect x="27" y="42" width="10" height="12" />
       </svg>
-      <p className="max-w-[220px] text-center text-[0.72rem] font-medium leading-snug text-[#9A7B2E] dark:text-amber-200/70">
+      <p className="max-w-[220px] text-center text-[0.875rem] font-medium leading-snug text-[#7A5C12] dark:text-amber-200/70">
         Photo pending — Panchayat Office verification
       </p>
     </div>

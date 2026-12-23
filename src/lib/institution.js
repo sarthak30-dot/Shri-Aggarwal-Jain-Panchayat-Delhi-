@@ -43,6 +43,14 @@ export const LAL_MANDIR = {
 };
 
 /** Devanagari numerals, for years and counts set in the display face. */
+/**
+ * Western digits → Devanagari digits.
+ *
+ * Use for counts and list ordinals only. Do NOT use for years, dates or
+ * clock times: ९ and ६ are hard to tell apart in Tiro Devanagari Hindi, and a
+ * misread year or darshan time is a factual error rather than a cosmetic one.
+ * Years and times stay in Western digits throughout the site.
+ */
 const DEVA_DIGITS = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
 export const toDevanagariNumber = (value) =>
   String(value).replace(/[0-9]/g, (d) => DEVA_DIGITS[Number(d)]);

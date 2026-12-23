@@ -25,7 +25,7 @@ const Hero = () => {
             <p className="hero__eyebrow">
               <span className="rule-gold hero__eyebrow-rule" aria-hidden="true" />
               <span className="label-caps">
-                <span className="deva">स्थापित {toDevanagariNumber(established)}</span>
+                <span className="deva">स्थापित {established}</span>
                 {' · '}Est. {established}
               </span>
             </p>

@@ -68,7 +68,7 @@ export default function TemplesHero({ onExploreTrail }) {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 lg:py-24">
         <div className="max-w-xl animate-fade-in-up drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
-          <span className="block text-xs font-semibold tracking-[0.22em] uppercase mb-3 deva" style={{ color: 'var(--c-gold-light)' }}>
+          <span className="block text-[0.875rem] font-semibold tracking-[0.22em] uppercase mb-3 deva" style={{ color: 'var(--c-gold-light)' }}>
             {EYEBROW_HI}
           </span>
           <h1 className="font-display text-white leading-[1.15] mb-3 text-3xl sm:text-4xl lg:text-5xl deva">

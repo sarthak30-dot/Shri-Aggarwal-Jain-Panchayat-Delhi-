@@ -26,11 +26,11 @@ export default function LibraryPage() {
           className="container-heritage"
           style={{ position: 'absolute', bottom: '3rem', left: '50%', transform: 'translateX(-50%)', width: '100%' }}
         >
-          <span style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', display: 'block', marginBottom: '0.75rem' }}>
+          <span style={{ fontSize: '0.875rem', fontWeight: 600, letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--c-gold-light)', display: 'block', marginBottom: '0.75rem' }}>
             Knowledge & Archives
           </span>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.5rem' }}>
-            <span style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#fff', backgroundColor: 'rgba(154, 45, 36,0.25)', border: '1px solid rgba(154, 45, 36,0.4)', borderRadius: '4px', padding: '0.2rem 0.6rem' }}>
+            <span style={{ fontSize: '0.875rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#fff', backgroundColor: 'rgba(154, 45, 36,0.25)', border: '1px solid rgba(154, 45, 36,0.4)', borderRadius: '4px', padding: '0.2rem 0.6rem' }}>
               {library.location}
             </span>
           </div>
@@ -48,7 +48,7 @@ export default function LibraryPage() {
 
             {/* Left: description + gallery */}
             <div>
-              <p style={{ fontSize: '0.9rem', color: '#6B5547', fontStyle: 'italic', marginBottom: '1.5rem' }}>
+              <p style={{ fontSize: '0.95rem', color: '#6B5547', fontStyle: 'italic', marginBottom: '1.5rem' }}>
                 {library.nameHindi}
               </p>
 
@@ -63,7 +63,7 @@ export default function LibraryPage() {
                       <rect x="3" y="3" width="18" height="18" rx="2" ry="2" /><circle cx="8.5" cy="8.5" r="1.5" /><polyline points="21 15 16 10 5 21" />
                     </svg>
                     <h2 style={{ fontSize: '1.3rem', color: 'hsl(var(--charcoal))' }}>Photos</h2>
-                    <span style={{ fontSize: '0.72rem', color: '#8A6420', backgroundColor: 'rgba(181, 139, 57,0.08)', border: '1px solid rgba(181, 139, 57,0.2)', borderRadius: '4px', padding: '0.15rem 0.5rem' }}>
+                    <span style={{ fontSize: '0.875rem', color: '#8A6420', backgroundColor: 'rgba(181, 139, 57,0.08)', border: '1px solid rgba(181, 139, 57,0.2)', borderRadius: '4px', padding: '0.15rem 0.5rem' }}>
                       {library.images.length} photo{library.images.length > 1 ? 's' : ''}
                     </span>
                   </div>
@@ -89,7 +89,7 @@ export default function LibraryPage() {
                     <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
                   </svg>
                   <h3 style={{ fontSize: '1.05rem', color: 'hsl(var(--charcoal))' }}>Sahitya Sadhan's Manuscript Collection</h3>
-                  <p style={{ fontSize: '0.88rem', color: '#3A241B', lineHeight: 1.7, maxWidth: '440px' }}>
+                  <p style={{ fontSize: '0.95rem', color: '#3A241B', lineHeight: 1.7, maxWidth: '440px' }}>
                     The library holds rare palm-leaf manuscripts and scholarly texts on Jain cosmology, philosophy, and history, accumulated over centuries. Archival photographs of the collection are currently being digitized.
                   </p>
                 </div>
@@ -102,25 +102,25 @@ export default function LibraryPage() {
                 className="heritage-card"
                 style={{ padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}
               >
-                <h3 style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8A6420' }}>
+                <h3 style={{ fontSize: '0.875rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: '#8A6420' }}>
                   Facilities
                 </h3>
                 {library.facilities.map((f, i) => (
                   <div key={i} style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                     <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: 'hsl(var(--saffron))', marginTop: '0.45rem', flexShrink: 0 }} />
-                    <p style={{ fontSize: '0.9rem', color: '#3A241B', lineHeight: 1.55 }}>{f}</p>
+                    <p style={{ fontSize: '0.95rem', color: '#3A241B', lineHeight: 1.55 }}>{f}</p>
                   </div>
                 ))}
               </div>
 
               <div style={{ marginTop: '1.5rem', padding: '1.75rem 2rem', backgroundColor: 'var(--surface-dark)', borderRadius: '8px' }}>
-                <p style={{ fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'hsl(var(--saffron))', marginBottom: '0.6rem' }}>
+                <p style={{ fontSize: '0.875rem', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--c-gold-light)', marginBottom: '0.6rem' }}>
                   Visit
                 </p>
-                <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.75)', lineHeight: 1.55 }}>
+                <p style={{ fontSize: '0.95rem', color: 'rgba(255,255,255,0.75)', lineHeight: 1.55 }}>
                   {library.location}
                 </p>
-                <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.45)', marginTop: '0.4rem' }}>
+                <p style={{ fontSize: '0.875rem', color: 'rgba(255,249,239,0.78)', marginTop: '0.4rem' }}>
                   {library.contact}
                 </p>
               </div>

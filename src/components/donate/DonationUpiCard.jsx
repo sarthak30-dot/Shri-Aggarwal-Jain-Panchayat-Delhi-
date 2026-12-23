@@ -46,7 +46,7 @@ export default function DonationUpiCard({ account, highlighted = false }) {
         <span
           style={{
             display: 'block',
-            fontSize: '0.68rem',
+            fontSize: '0.78rem',
             fontWeight: 700,
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
@@ -68,7 +68,7 @@ export default function DonationUpiCard({ account, highlighted = false }) {
         >
           {account.title}
         </h3>
-        <p style={{ fontSize: '0.88rem', color: '#3A241B', marginBottom: '1.5rem' }}>{account.subtitle}</p>
+        <p style={{ fontSize: '0.95rem', color: '#3A241B', marginBottom: '1.5rem' }}>{account.subtitle}</p>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
           <span style={{ flex: 1, height: '1px', background: 'linear-gradient(to left, rgba(181, 139, 57,0.4), transparent)' }} />
@@ -79,7 +79,7 @@ export default function DonationUpiCard({ account, highlighted = false }) {
         <span
           style={{
             display: 'inline-block',
-            fontSize: '0.72rem',
+            fontSize: '0.875rem',
             fontWeight: 700,
             letterSpacing: '0.08em',
             textTransform: 'uppercase',
@@ -130,11 +130,11 @@ export default function DonationUpiCard({ account, highlighted = false }) {
           <span
             style={{
               display: 'block',
-              fontSize: '0.65rem',
+              fontSize: '0.78rem',
               fontWeight: 700,
               letterSpacing: '0.15em',
               textTransform: 'uppercase',
-              color: '#8a8a8a',
+              color: 'var(--c-muted)',
               marginBottom: '0.3rem',
             }}
           >
@@ -158,7 +158,7 @@ export default function DonationUpiCard({ account, highlighted = false }) {
             <span
               key={app}
               style={{
-                fontSize: '0.78rem',
+                fontSize: '0.875rem',
                 fontWeight: 700,
                 padding: '0.4rem 0.8rem',
                 borderRadius: '6px',
@@ -171,7 +171,7 @@ export default function DonationUpiCard({ account, highlighted = false }) {
           ))}
         </div>
 
-        <p style={{ fontSize: '0.78rem', color: '#8a8a8a' }}>
+        <p style={{ fontSize: '0.875rem', color: 'var(--c-muted)' }}>
           Verified RBL Bank UPI Merchant · {account.merchantName}
         </p>
       </div>

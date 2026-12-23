@@ -80,7 +80,7 @@ function TempleCard({ temple, onShowOnMap }) {
               color: '#fff',
               padding: '0.25rem 0.55rem',
               borderRadius: '4px',
-              fontSize: '0.65rem',
+              fontSize: '0.78rem',
               fontWeight: 600,
               display: 'flex',
               alignItems: 'center',
