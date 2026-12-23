@@ -188,3 +188,46 @@ original at any point:
 ```bash
 git checkout baseline-before-redesign
 ```
+
+---
+
+## Amendment — the homepage was reverted
+
+After reviewing the before/after comparison, the homepage was returned to its
+pre-redesign appearance on request. The redesign stands on the inner pages;
+`/` does not.
+
+**How the two coexist.** `src/pages/HomePage.jsx`, `Hero.jsx`, `AboutSection.jsx`
+and `HeroCanvas.jsx` are the baseline files, restored from the tag. The
+homepage subtree is wrapped in `.legacy-home`, which re-declares the baseline
+custom properties (orange `--saffron`, Cinzel/Outfit) and re-states the 20
+baseline rules the redesign had changed. Nothing leaks: `--saffron` resolves
+to the redesign value on every other route, verified route by route.
+
+`TempleCard` is shared with `/temples`, so the baseline version was copied to
+`TempleCardLegacy.jsx` for the homepage rather than reverted in place.
+
+**One deliberate deviation.** The masthead and footer are shared across every
+route, so they keep the redesign — including the official registered names,
+which Phase 9 requires. A homepage carrying the old "Heritage Connect"
+wordmark would have meant two different headers on one site.
+
+**English copy was rewritten** on the restored homepage to remove
+machine-written phrasing, using only facts already in the repository:
+
+| Was | Now |
+|---|---|
+| "12 Temples. One Sacred Faith. Eternal Heritage." | "Twelve Jain temples in the lanes of Old Delhi, the oldest built in 1656." |
+| "Preserving the spiritual legacy and architectural wonders of Old Delhi since 1656 CE. Guided by the values of Ahimsa and compassion." | "Kept by the Shri Digambar Jain Panchayat under the vow of Ahimsa, along with four dharamshalas, three schools, a manuscript library and the Charitable Birds Hospital." |
+| "A Living Legacy of Compassion & Heritage" | "Custodians of twelve temples" |
+| "Beyond the Temples" | "Dharamshalas and the Library" |
+| "the Panchayat ensures every devotee has a home away from home" | the four rest houses named |
+| "open to researchers and devotees seeking spiritual study" | "Open during Panchayat office hours" |
+| "Our mission is to preserve this spiritual inheritance for future generations…" | "The work is repair, schooling, the care of animals, and the daily rites that have gone on in these temples since 1656." |
+
+Counts are sourced: 12 temples in `temples.js`, 4 entries in `dharamshala.js`,
+3 in `schools.js`. No fact was invented to fill a gap. The Birds Hospital
+teaser was left alone — it was already concrete and specific.
+
+Religious content was preserved throughout: Ahimsa is still named in the hero,
+the five vows and the Jain Cosmology panel are untouched.

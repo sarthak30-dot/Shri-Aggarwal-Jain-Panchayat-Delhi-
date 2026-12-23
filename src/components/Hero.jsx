@@ -1,96 +1,221 @@
 import { Link } from 'react-router-dom';
-import { LAL_MANDIR, toDevanagariNumber } from '../lib/institution';
-
-// The previous hero used hero_lal_mandir_web.jpg — a dusk street shot in
-// which the shikharas are barely visible, scrimmed to 0.88 opacity black at
-// the base, with the lower half of the frame given over to road and
-// railings. This uses the temple's own hero photograph instead: daylight,
-// blue sky, all three red sandstone shikharas legible, the white Gauri
-// Shankar temple beside them.
-//
-// The floating-particle canvas and the full-height scrim are both gone. The
-// photo now sits beside the text rather than under it, so no scrim is
-// needed to make the type legible and the photograph is never darkened.
-const HERO_IMAGE = '/images/temples/hero/lal-mandir.webp';
+import HeroCanvas from './HeroCanvas';
+import heroTempleImage from '../assets/hero_lal_mandir_web.jpg';
 
 const Hero = () => {
-  const established = (LAL_MANDIR.established || '1656').replace(/\s*CE$/, '');
-  const metroMinutes = (LAL_MANDIR.walkingFromMetro || '').replace(/[^\d]/g, '');
-
   return (
-    <section className="hero">
-      <div className="container-heritage">
-        <div className="hero__grid">
-          <div className="hero__copy">
-            <p className="hero__eyebrow">
-              <span className="rule-gold hero__eyebrow-rule" aria-hidden="true" />
-              <span className="label-caps">
-                <span className="deva">स्थापित {established}</span>
-                {' · '}Est. {established}
-              </span>
-            </p>
+    <section
+      style={{
+        position: 'relative',
+        // Was 90px, to clear the baseline header, which was position:fixed
+        // and overlaid the hero. The header is sticky now and occupies its
+        // own space, so that padding double-counted and left a dark band
+        // between the nav and the photograph.
+        paddingTop: 0,
+        // The image's own aspect ratio can render shorter than the headline
+        // + subtitle + buttons need (especially once text wraps on narrow
+        // screens) — without this, the absolutely-positioned scroll
+        // indicator at the section's bottom edge lands on top of the
+        // overflowing text instead of below it.
+        minHeight: '100vh',
+        overflow: 'hidden',
+        backgroundColor: 'hsl(var(--charcoal))',
+      }}
+    >
+      {/* Full image — no cropping */}
+      <img
+        src={heroTempleImage}
+        alt="Shri Digambar Jain Lal Mandir, Chandni Chowk"
+        className="animate-ken-burns"
+        style={{
+          display: 'block',
+          width: '100%',
+          height: 'auto',
+          opacity: 0.85,
+          position: 'relative',
+          zIndex: 1,
+        }}
+      />
 
-            <h1 className="deva">दिल्ली का सबसे प्राचीन जैन मंदिर</h1>
-            <p className="hero__en">{LAL_MANDIR.nameEn}</p>
+      {/* Dark gradient overlay */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(to bottom, rgba(23,27,33,0.3) 0%, rgba(23,27,33,0.55) 55%, rgba(23,27,33,0.88) 100%)',
+          zIndex: 2,
+        }}
+      />
 
-            <p className="hero__lede deva">
-              लाल किले के सामने खड़ी लाल पत्थर की तीन शिखरें — शाहजहाँनाबाद की सबसे
-              पुरानी जैन साधना-स्थली, जहाँ साढ़े तीन सौ वर्षों से अखंड दीप जल रहा है।
-            </p>
+      {/* Warm radial tint */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'radial-gradient(circle at center, hsla(28,90%,15%,0.35) 0%, transparent 70%)',
+          mixBlendMode: 'multiply',
+          pointerEvents: 'none',
+          zIndex: 2,
+        }}
+      />
 
-            {/* The utility answer, given the weight it deserves. These same
-                timings were previously set at 9.6px inside a card placard. */}
-            {LAL_MANDIR.darshanTimings && (
-              <div className="darshan-card">
-                <p className="darshan-card__head">
-                  <span className="deva">आज के दर्शन</span>
-                  <span className="label-caps">Darshan today</span>
-                </p>
-                <p className="darshan-card__time">{LAL_MANDIR.darshanTimings}</p>
-                {LAL_MANDIR.nearestMetro && (
-                  <p className="darshan-card__meta">
-                    {metroMinutes && (
-                      <span className="deva">
-                        चांदनी चौक मेट्रो से {toDevanagariNumber(metroMinutes)} मिनट पैदल{' · '}
-                      </span>
-                    )}
-                    {LAL_MANDIR.nearestMetro}
-                    {LAL_MANDIR.walkingFromMetro ? `, ${LAL_MANDIR.walkingFromMetro}` : ''}
-                  </p>
-                )}
-              </div>
-            )}
+      <HeroCanvas />
 
-            <div className="hero__cta">
-              <Link to="/temples" className="btn-saffron">
-                <span className="deva">सभी १२ मंदिर देखें</span>
-              </Link>
-              {LAL_MANDIR.googleMapsUrl && (
-                <a
-                  href={LAL_MANDIR.googleMapsUrl}
-                  className="btn-outline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="deva">दिशा-निर्देश</span>
-                </a>
-              )}
-            </div>
+      {/* Text content — centered over the image */}
+      <div
+        style={{
+          position: 'absolute',
+          top: '90px',
+          left: 0,
+          right: 0,
+          bottom: 0,
+          zIndex: 3,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          textAlign: 'center',
+          color: 'hsl(var(--ivory))',
+          pointerEvents: 'none',
+        }}
+      >
+        <div className="container-heritage" style={{ pointerEvents: 'auto' }}>
+          <div
+            className="animate-fade-in"
+            style={{
+              display: 'inline-flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: '0.5rem',
+              marginBottom: '1.75rem',
+              textShadow: '0 2px 10px rgba(0,0,0,0.8)',
+            }}
+          >
+            <span
+              style={{
+                fontSize: '0.8rem',
+                fontWeight: 600,
+                letterSpacing: '0.45em',
+                textTransform: 'uppercase',
+                color: '#FFD27A',
+              }}
+            >
+              ✦ Shri Digambar Jain Panchayat ✦
+            </span>
+            <span
+              style={{
+                display: 'block',
+                width: '80px',
+                height: '1.5px',
+                background: 'linear-gradient(to right, transparent, #FFD27A, transparent)',
+                opacity: 0.95,
+              }}
+            />
           </div>
 
-          <figure className="hero__media">
-            <img
-              src={HERO_IMAGE}
-              width="1440"
-              height="1017"
-              alt="श्री दिगम्बर जैन लाल मंदिर की तीन लाल बलुआ पत्थर की शिखरें, चांदनी चौक"
-              fetchPriority="high"
-              decoding="async"
-            />
-            <span className="hero__frame" aria-hidden="true" />
-            <figcaption className="hero__cap deva">{LAL_MANDIR.nameHi}, चांदनी चौक</figcaption>
-          </figure>
+          <h1
+            className="animate-fade-in-up"
+            style={{
+              fontSize: 'clamp(2.75rem, 5.5vw, 6rem)',
+              lineHeight: 1.05,
+              marginBottom: '1.5rem',
+              textShadow: '0 4px 30px rgba(0,0,0,0.75), 0 2px 4px rgba(0,0,0,0.5)',
+              color: '#FFF7E6',
+            }}
+          >
+            Twelve Jain temples
+            <br />
+            <span className="text-gradient-gold" style={{ filter: 'drop-shadow(0 3px 10px rgba(0,0,0,0.6))' }}>
+              in the lanes of Old Delhi,
+            </span>
+            <br />
+            the oldest built in 1656.
+          </h1>
+
+          <p
+            className="animate-fade-in"
+            style={{
+              maxWidth: '680px',
+              margin: '0 auto 2.75rem auto',
+              fontSize: 'clamp(1rem, 1.25vw, 1.25rem)',
+              lineHeight: 1.6,
+              color: '#FBE9C7',
+              animationDelay: '300ms',
+              textShadow: '0 2px 10px rgba(0,0,0,0.85)',
+            }}
+          >
+            Kept by the Shri Digambar Jain Panchayat under the vow of Ahimsa, along with four dharamshalas, three schools, a manuscript library and the Charitable Birds Hospital.
+          </p>
+
+          <div
+            className="animate-fade-in"
+            style={{
+              display: 'flex',
+              flexDirection: 'row',
+              gap: '1.25rem',
+              justifyContent: 'center',
+              flexWrap: 'wrap',
+              animationDelay: '600ms',
+            }}
+          >
+            <Link to="/temples" className="btn-saffron">
+              Explore Temples
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                style={{ marginLeft: '0.5rem', transition: 'transform 0.3s' }}
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </Link>
+
+            <Link to="/donate" className="btn-outline">Donate Now</Link>
+          </div>
         </div>
+      </div>
+
+      {/* Scroll indicator */}
+      <div
+        className="animate-fade-in"
+        style={{
+          position: 'absolute',
+          bottom: '2.5rem',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          zIndex: 3,
+          color: 'rgba(255,255,255,0.55)',
+          fontSize: '0.75rem',
+          letterSpacing: '0.25em',
+          textTransform: 'uppercase',
+          animationDelay: '1000ms',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: '0.5rem',
+        }}
+      >
+        <span>Scroll to discover</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          style={{ animation: 'bounce 2s infinite' }}
+        >
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
       </div>
     </section>
   );

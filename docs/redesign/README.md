@@ -44,6 +44,11 @@ through before capture so lazily loaded images are present.
 
 ---
 
+> **Note:** the homepage was later reverted to its pre-redesign appearance on
+> request; the redesign stands on the inner pages. See the amendment at the end
+> of [09-summary-and-limitations.md](09-summary-and-limitations.md). Figures
+> below were measured before that revert.
+
 ## Headline numbers
 
 | | Before | After |
