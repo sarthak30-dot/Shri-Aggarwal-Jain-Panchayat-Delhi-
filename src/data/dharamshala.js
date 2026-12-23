@@ -55,7 +55,7 @@
 // Exported so the page's "Yatri Stay Guidelines" accordion can reuse this
 // verbatim instead of duplicating it — one Maryada text, not two to drift apart.
 export const COMMON_HOUSE_RULES = [
-  'Pure vegetarian premises — no meat, fish, or eggs anywhere on site',
+  'Pure vegetarian premises: no meat, fish, or eggs anywhere on site',
   'No alcohol, tobacco, or intoxicants',
   'Valid Government photo ID mandatory for every adult at check-in',
   'Modest dress and quiet conduct, especially near prayer areas',
@@ -87,7 +87,7 @@ export const dharamshalaPlaces = [
     ],
     bhojanshala: {
       available: true,
-      note: 'Pure vegetarian satvik kitchen. Pre-sunset Chauvihar meals can be arranged — mention it in your request so the kitchen can plan timing.',
+      note: 'Pure vegetarian satvik kitchen. Pre-sunset Chauvihar meals can be arranged; mention it in your request so the kitchen can plan timing.',
     },
     houseRules: [
       ...COMMON_HOUSE_RULES,
@@ -98,7 +98,7 @@ export const dharamshalaPlaces = [
     contactPhone: null,
     contactWhatsApp: null,
     tagline: 'Community home in the heart of the capital.',
-    desc: 'A Jain community hall and rest house located in the heart of Old Delhi. Jain Bhavan serves as a gathering point for pilgrims, community meetings, and religious events organised by the Shri Digambar Jain Panchayat. Accommodation is available for visiting Jain devotees at nominal cost.',
+    desc: 'A Jain community hall and rest house located in the heart of Old Delhi. Jain Bhavan is a gathering point for pilgrims, community meetings, and religious events organised by the Shri Digambar Jain Panchayat. Accommodation is available for visiting Jain devotees at nominal cost.',
     facilities: ['Pilgrim accommodation', 'Community hall', 'Prayer space', 'Jain kitchen (satvik meals)'],
     amenities: ['AC & Non-AC rooms', 'Satvik kitchen', 'Community hall', 'Central Old Delhi'],
     // No verified photo of this specific building — see the typedef note above.
@@ -119,14 +119,14 @@ export const dharamshalaPlaces = [
     ],
     bhojanshala: {
       available: false,
-      note: 'No dedicated bhojanshala on record for this bhavan — ask the Panchayat Office about current meal arrangements, particularly during pilgrimage season.',
+      note: 'No dedicated bhojanshala on record for this bhavan; ask the Panchayat Office about current meal arrangements, particularly during pilgrimage season.',
     },
     houseRules: COMMON_HOUSE_RULES,
     // TODO(Panchayat): confirm the Mahaveerji bhavan caretaker's number.
     contactPhone: null,
     contactWhatsApp: null,
     tagline: "A pilgrim's home near the sacred shrine.",
-    desc: 'Located near the revered Shri Mahaveerji temple complex in Rajasthan — one of the most important Digambara Jain pilgrimage destinations — this Jain Bhavan provides comfortable and affordable accommodation for pilgrims travelling from Delhi for darshan.',
+    desc: 'Located near the revered Shri Mahaveerji temple complex in Rajasthan, one of the most important Digambara Jain pilgrimage destinations, this Jain Bhavan provides comfortable and affordable accommodation for pilgrims travelling from Delhi for darshan.',
     facilities: ['Pilgrim rooms', 'Dharamshala-style lodging', 'Proximity to main temple', 'Paryushana special arrangements'],
     amenities: ['Non-AC & dormitory', 'Near Mahaveerji temple', 'Paryushana capacity'],
     // No verified photo — "Jain Bhavan" / "Mahaveerji" turns up a dozen
@@ -147,7 +147,7 @@ export const dharamshalaPlaces = [
     roomTypes: [],
     bhojanshala: {
       available: false,
-      note: 'The ashram follows its own monastic meal discipline — please ask before planning a visit around meal times.',
+      note: 'The ashram follows its own monastic meal discipline; please ask before planning a visit around meal times.',
     },
     houseRules: [
       ...COMMON_HOUSE_RULES,
@@ -156,8 +156,8 @@ export const dharamshalaPlaces = [
     // TODO(Panchayat): confirm the ashram's contact for visit inquiries.
     contactPhone: null,
     contactWhatsApp: null,
-    tagline: 'Detachment, discipline, and devotion.',
-    desc: 'The Udaseen Ashram is connected to the Udaseen monastic tradition — a sect known for its emphasis on complete renunciation and detachment from worldly affairs. The ashram provides a place of spiritual retreat, meditation, and religious discourse. It is open to devotees seeking guidance in the path of liberation.',
+    tagline: 'A monastic retreat for meditation and discourse.',
+    desc: 'The Udaseen Ashram is connected to the Udaseen monastic tradition, a sect known for its emphasis on complete renunciation and detachment from worldly affairs. The ashram provides a place of spiritual retreat, meditation, and religious discourse. It is open to devotees seeking guidance in the path of liberation.',
     facilities: ['Meditation space', 'Religious discourse', 'Monastic guidance', 'Spiritual retreat'],
     amenities: ['Peaceful premises', 'Visit by inquiry', 'Temple proximity'],
     // No verified photo — "Udaseen Ashram" is a generic name for an entire
@@ -179,7 +179,7 @@ export const dharamshalaPlaces = [
     ],
     bhojanshala: {
       available: true,
-      note: 'Satvik dining on the temple premises. Pre-sunset Chauvihar meals can be arranged — mention it in your request so the kitchen can plan timing.',
+      note: 'Satvik dining on the temple premises. Pre-sunset Chauvihar meals can be arranged; mention it in your request so the kitchen can plan timing.',
     },
     houseRules: [
       ...COMMON_HOUSE_RULES,
@@ -189,8 +189,8 @@ export const dharamshalaPlaces = [
     // TODO(Panchayat): confirm the dharamshala desk number at Naya Mandir.
     contactPhone: null,
     contactWhatsApp: null,
-    tagline: 'Rest, reflect, and return to practice.',
-    desc: "Part of the Naya Mandir complex — Delhi's first shikhara temple — the Dharamshala offers accommodation directly within the temple premises. Pilgrims visiting for major festivals such as Paryushana, Mahavir Jayanti, or Diwali can stay on-site, waking to the morning bells and the scent of incense from the sanctum.",
+    tagline: 'Lodging inside the Naya Mandir complex.',
+    desc: "Part of the Naya Mandir complex, Delhi's first shikhara temple, the Dharamshala offers accommodation directly within the temple premises. Pilgrims visiting for major festivals such as Paryushana, Mahavir Jayanti, or Diwali can stay on-site, waking to the morning bells and the scent of incense from the sanctum.",
     facilities: ['Temple-side accommodation', 'Festival season capacity', 'Satvik dining arrangements', 'Access to library and prayer hall'],
     amenities: ['Heritage complex', 'Temple access', 'Satvik dining', 'Near Chandni Chowk Metro'],
     // The real gateway of the Naya Mandir complex this dharamshala sits

@@ -56,7 +56,7 @@ export default function ChronologicalSpine() {
             marginBottom: '0.6rem',
           }}
         >
-          Sixteen Milestones, 1491 to the Present
+          1491 to the Present
         </h2>
         <p style={{ fontSize: '0.88rem', color: 'rgba(255,255,255,0.45)', marginBottom: '2.25rem' }}>
           Select any milestone to read the full archival record of the temple it belongs to.

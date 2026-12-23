@@ -34,7 +34,7 @@ export default function DonatePage() {
             Support Our Mission
           </h1>
           <p style={{ maxWidth: '560px', margin: '0 auto', fontSize: '1rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.7 }}>
-            Every donation — big or small — directly funds the preservation of 370 years of heritage and the welfare of thousands of living beings.
+            Every donation funds the preservation of 370 years of heritage and the welfare of thousands of living beings.
           </p>
         </div>
       </div>

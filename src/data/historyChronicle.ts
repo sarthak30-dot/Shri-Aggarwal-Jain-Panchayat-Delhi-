@@ -153,9 +153,9 @@ export const STORY_ACTS = [
     },
     templesLinked: ['lal-mandir', 'delhi-gate-mandir', 'mori-gate-mandir'],
     narrative: [
-      'The lineage begins not with a building but with three statues. The central idols of Lal Mandir were consecrated in 1491 CE (Vikram Samvat 1548), predating the temple walls that would one day house them by 165 years — a date independently corroborated by the British architectural historian Gordon Sanderson.',
+      'The central idols of Lal Mandir were consecrated in 1491 CE (Vikram Samvat 1548), predating by 165 years the temple walls that would one day house them. The British architectural historian Gordon Sanderson corroborated the date independently.',
       'When Shah Jahan raised Shahjahanabad, its gates became the anchors of Jain settlement. Delhi Gate, completed in 1648 CE, opened the southern threshold toward Feroz Shah Kotla; the shrine beside it is among the walled city’s earliest surviving Digambar Jain temples. At the northern wall, the Mori Gate shrine served the Jain trading households settled near the Ridge, Tis Hazari, and Sabzi Mandi, and is recorded by the Panchayat in Jhalak Ek Nazar Mein as Shri Digambar Jain Tirth, Ram Bazar.',
-      'In 1656 CE, Ramchand — a devout Jain soldier in the imperial Mughal army camp — discovered an idol of Bhagwan Parshvanatha, installed it in his camp quarters, and began daily worship. Fellow soldiers and citizens joined him, and the sanctuary became known as Lashkari Mandir, the Soldiers’ Temple, and from the adjacent military bazaar, Urdu Mandir.',
+      'In 1656 CE, Ramchand, a devout Jain soldier in the imperial Mughal army camp, discovered an idol of Bhagwan Parshvanatha, installed it in his camp quarters, and began daily worship. Fellow soldiers and citizens joined him, and the sanctuary became known as Lashkari Mandir, the Soldiers’ Temple, and from the adjacent military bazaar, Urdu Mandir.',
       'Two years later, in 1658 CE, Aurangzeb decreed that the ceremonial kettle-drum must fall silent during the evening Aarti. The drum is held to have kept beating on schedule without a human hand. The emperor came incognito, witnessed it, revoked his own ban, and granted imperial protection for unobstructed daily worship.',
     ],
   },
@@ -179,9 +179,9 @@ export const STORY_ACTS = [
     ],
     narrative: [
       'Lala Harsukh Rai, imperial treasurer to Mughal Emperor Akbar II, spent ₹8 lakh and years of petitioning the court for a single permission: to raise a shikhara. In 1807 CE he became the first in Delhi to erect a temple spire under Mughal rule. To keep the work free of personal pride, he invited ordinary devotees to add their own small coins and gold pieces to the fund. Its 48-fluted spire carries the verses of Acharya Manatunga’s Bhaktamar Stotra in gold ink, and its walls the floral and avian pietra-dura inlay that gives the temple its name in the archival record.',
-      'A dispute over precedence at that very temple produced the next. Lala Ishwari Prasad, arriving late for the morning Prakshal, was told by Raja Shagun Chand that the worship of God cannot be delayed for any person — and that if this offended him, he should build his own temple. He took it as a vow. Foundation work began in Kucha Seth in 1828, and after six years of labour Bada Mandir was consecrated in 1834 CE, its Mulnayak carved from rare Kasauti touchstone, one of only three such icons in India.',
-      'In 1845 CE, Lala Mehar Chand Jain built Meru Mandir in the Dharampura cluster. Rather than a ground-floor sanctum he raised the shrine to the first storey, ringed by a forest of fluted marble columns, each crowned with its own miniature carved spire, beneath ceiling paintings of Nandishvara Dvipa — the eighth island-continent of Jain cosmology.',
-      'The last of the four began in a dream. In 1840, Bhagwan Chandraprabhu appeared to Indraj, a jeweller’s employee, bound in ropes and imploring rescue; an Afghan merchant had been trying for two days to sell a confiscated ancient Jain idol in Dariba Kalan. Indraj liquidated his savings, mortgaged his family ornaments, and sold the lease of his shop to raise ₹500. He bought the statue and gave it — along with his own home as the building site — to the community. Chhota Mandir was dedicated in 1846 CE, directly opposite Bada Mandir.',
+      'A dispute over precedence at that very temple produced the next. Lala Ishwari Prasad, arriving late for the morning Prakshal, was told by Raja Shagun Chand that the worship of God cannot be delayed for any person, and that if this offended him, he should build his own temple. He took it as a vow. Foundation work began in Kucha Seth in 1828, and after six years of labour Bada Mandir was consecrated in 1834 CE, its Mulnayak carved from rare Kasauti touchstone, one of only three such icons in India.',
+      'In 1845 CE, Lala Mehar Chand Jain built Meru Mandir in the Dharampura cluster. Rather than a ground-floor sanctum he raised the shrine to the first storey, ringed by a forest of fluted marble columns, each crowned with its own miniature carved spire, beneath ceiling paintings of Nandishvara Dvipa, the eighth island-continent of Jain cosmology.',
+      'The last of the four began in a dream. In 1840, Bhagwan Chandraprabhu appeared to Indraj, a jeweller’s employee, bound in ropes and imploring rescue; an Afghan merchant had been trying for two days to sell a confiscated ancient Jain idol in Dariba Kalan. Indraj liquidated his savings, mortgaged his family ornaments, and sold the lease of his shop to raise ₹500. He bought the statue and gave it, along with his own home as the building site, to the community. Chhota Mandir was dedicated in 1846 CE, directly opposite Bada Mandir.',
     ],
   },
   {
@@ -200,7 +200,7 @@ export const STORY_ACTS = [
     narrative: [
       'Until the 18th century Lal Mandir remained modest, housing a single altar. In 1878 CE, Lala Parasdas funded an ₹8 lakh restoration that transformed the single-altar shrine into the monumental red sandstone complex that stands today opposite the Red Fort.',
       'In the lanes behind it, the community was still founding shrines. Lala Pannalal Jain Aggarwal’s pre-Independence survey Jain Institutions in Delhi (The Jain Mitra Mandal, 1947; Catalog AC 3574) records under Kucha Pati Ram, Gali Inderwali: a Jain temple established in 1892, alongside the Jain Prem Sabha and the Neminath Keertan Mandal. It is the one precisely dated founding among the four temples most recently brought into the archival record, and it marks Shree 1008 Neminath Digambar Jain Mandir in Sitaram Bazaar as both a daily place of worship and a hub of devotional keertan.',
-      'Then the imperial capital arrived. To build Connaught Place between 1929 and 1933, British planners evacuated the three historic villages of Madhoganj, Jaisinghpura, and Raja Ka Bazar, relocating their residents to Karol Bagh. As documented by Hindustan Times (2 June 2013), only three historic landmarks were spared and left untouched inside the new master plan: the ancient Hanuman Mandir, Jantar Mantar, and the Jain temple of Jaisinghpura — the Agrawal Digambar Jain Mandir recorded in 1947 as built by Lala Harsukh Rai, the same treasurer who had raised Naya Mandir in 1807.',
+      'Then the imperial capital arrived. To build Connaught Place between 1929 and 1933, British planners evacuated the three historic villages of Madhoganj, Jaisinghpura, and Raja Ka Bazar, relocating their residents to Karol Bagh. As documented by Hindustan Times (2 June 2013), only three historic landmarks were spared and left untouched inside the new master plan: the ancient Hanuman Mandir, Jantar Mantar, and the Jain temple of Jaisinghpura. That last one is the Agrawal Digambar Jain Mandir, recorded in 1947 as built by Lala Harsukh Rai, the same treasurer who had raised Naya Mandir in 1807.',
     ],
   },
   {
@@ -217,8 +217,8 @@ export const STORY_ACTS = [
     },
     templesLinked: ['sabzi-mandi-baraf-khana-mandir', 'panchayati-mandir'],
     narrative: [
-      'The 1940s archival survey Jain Institutions in Delhi (Catalog AC 3574, Section XXVIV) formally listed the Bagichi Babaji sanctum of Old Subzi Mandi alongside six companion Jain institutions of the capital, placing its documented history firmly in the pre-Independence era. Behind its red sandstone facade lies a Sheesh Mahal — a glass-mosaic prayer hall whose mirrored ceiling and hand-painted pilgrimage murals surround the Atishaykari black stone Mulnayak, Shri 1008 Parshvanath Bhagwan, seated beneath a carved seven-hooded serpent canopy.',
-      'In 1947, Partition turned a temple into a refuge. Panchayati Mandir in Dharampura became the principal sacred repository for ancient Tirthankara icons evacuated from Multan, preserving relics that would otherwise have been lost. The same sanctum holds the rare Navgrah Tirthankar Vedi — an altar of the Nine Planetary Tirthankaras with nine planetary idols for Grah Shanti — and a depiction of Goddess Padmavati seated on a swan, Hansvahini Ma Padmavati, found in very few temples anywhere in the country.',
+      'The 1940s archival survey Jain Institutions in Delhi (Catalog AC 3574, Section XXVIV) formally listed the Bagichi Babaji sanctum of Old Subzi Mandi alongside six companion Jain institutions of the capital, placing its documented history firmly in the pre-Independence era. Behind its red sandstone facade lies a Sheesh Mahal: a glass-mosaic prayer hall whose mirrored ceiling and hand-painted pilgrimage murals surround the Atishaykari black stone Mulnayak, Shri 1008 Parshvanath Bhagwan, seated beneath a carved seven-hooded serpent canopy.',
+      'In 1947, Partition turned a temple into a refuge. Panchayati Mandir in Dharampura became the principal sacred repository for ancient Tirthankara icons evacuated from Multan, preserving relics that would otherwise have been lost. The same sanctum holds the rare Navgrah Tirthankar Vedi (an altar of the Nine Planetary Tirthankaras with nine planetary idols for Grah Shanti) and a depiction of Goddess Padmavati seated on a swan, Hansvahini Ma Padmavati, found in very few temples anywhere in the country.',
     ],
   },
   {
@@ -236,8 +236,8 @@ export const STORY_ACTS = [
     templesLinked: ['patparganj-mandir', 'panchayati-mandir', 'lal-mandir'],
     narrative: [
       'Across the Yamuna, Pracheen Shree Digambar Jain Mandir had stood in Patparganj village for some 350 to 400 years, in a locality once known as Jain Nagar for the community gathered around it. The catastrophic Yamuna flood of 1924 submerged Patparganj for three to four days, collapsing homes and scattering most of its Jain families to Old Delhi, elsewhere in the city, and Uttar Pradesh. Through the decades when few households remained, the elders Lala Premchand Ji Jain and Brijmohan Das Ji Jain gave nearly sixty years between them to its daily worship and upkeep.',
-      'Having sunk five to six feet below the rising street over almost four centuries of road-raising, the sanctum was lifted back into the light. The local Jain samaj rebuilt it during the Jeernoddhar of 1992 to 1998 — raised above road level and adorned with carved sandstone pillars, a decorative torana archway, and marble steps.',
-      'Stewardship is the continuing chapter. Panchayati Mandir observes the grand Panchamrit bathing of Bhagwan Bahubali once every twelve years, mirroring the great Shravanabelagola ceremony in miniature. Lal Mandir keeps its daily rhythm opposite the Red Fort alongside the Charity Birds Hospital it shelters. Across all twelve shrines of the Panchayat — from Mori Gate in the north to Patparganj across the river — the worship begun in an imperial camp has never been interrupted.',
+      'Having sunk five to six feet below the rising street over almost four centuries of road-raising, the sanctum was rebuilt by the local Jain samaj during the Jeernoddhar of 1992 to 1998. They raised it above road level and added carved sandstone pillars, a decorative torana archway, and marble steps.',
+      'Panchayati Mandir observes the grand Panchamrit bathing of Bhagwan Bahubali once every twelve years, mirroring the great Shravanabelagola ceremony in miniature. Lal Mandir still opens daily opposite the Red Fort, alongside the Charity Birds Hospital it shelters. The twelve shrines of the Panchayat run from Mori Gate in the north to Patparganj across the river.',
     ],
   },
 ] as const satisfies readonly StoryAct[];
@@ -252,7 +252,7 @@ export const ARCHITECTURAL_EVOLUTION = [
     title: 'Haveli-Style Sanctums',
     toggleLabel: 'Pre-1807 Haveli Shrines',
     summary:
-      'Before a spire could legally be raised, the walled city’s Jain shrines were built inward — concealed behind the flat street fronts of Shahjahanabad’s merchant lanes, with their richness turned toward the courtyard rather than the road.',
+      'Before a spire could legally be raised, the walled city’s Jain shrines were built inward, concealed behind the flat street fronts of Shahjahanabad’s merchant lanes, with their richness turned toward the courtyard rather than the road.',
     photos: [
       {
         src: badaMandirHall,
@@ -283,7 +283,7 @@ export const ARCHITECTURAL_EVOLUTION = [
       {
         title: 'Elevated Upper-Floor Garbhagriha',
         detail:
-          'Meru Mandir places its main shrine on the first floor rather than at ground level, reached through a buff-coloured sandstone gateway — unusual among Old Delhi’s Jain temples.',
+          'Meru Mandir places its main shrine on the first floor rather than at ground level, reached through a buff-coloured sandstone gateway. That placement is unusual among Old Delhi’s Jain temples.',
         temples: ['meru-jain-mandir'],
       },
       {
@@ -314,7 +314,7 @@ export const ARCHITECTURAL_EVOLUTION = [
     title: 'Open Shikhara & Pietra-Dura Sanctums',
     toggleLabel: '1807+ Shikhara Shrines',
     summary:
-      'Once Lala Harsukh Rai won permission for a spire in 1807, the sanctum could finally announce itself on the skyline — and the craft that had been confined to courtyards moved onto marble, stone, and the pillar in the open forecourt.',
+      'Once Lala Harsukh Rai won permission for a spire in 1807, the sanctum became visible from the lane; the craft that had been confined to courtyards moved onto marble, stone, and the pillar in the open forecourt.',
     photos: [
       {
         src: nayaMandirAltar,
@@ -345,7 +345,7 @@ export const ARCHITECTURAL_EVOLUTION = [
       {
         title: 'The Manastambha Pillar',
         detail:
-          'The free-standing carved column of the open forecourt — the traditional Manastambha standing in the courtyard at Raja Bazaar, and the pillar-and-forecourt tradition carried on at Lal Mandir.',
+          'The free-standing carved column of the open forecourt: the traditional Manastambha standing in the courtyard at Raja Bazaar, and the pillar-and-forecourt tradition carried on at Lal Mandir.',
         temples: ['raja-bazaar-mandir', 'lal-mandir'],
       },
       {
@@ -357,7 +357,7 @@ export const ARCHITECTURAL_EVOLUTION = [
     ],
     comparison: {
       skyline:
-        'A 48-fluted Shikhara raised over the sanctum — the first formal temple spire in Delhi, 1807.',
+        'A 48-fluted Shikhara raised over the sanctum, the first formal temple spire in Delhi, 1807.',
       sanctumPlacement:
         'An open forecourt with a free-standing Manastambha standing before the shrine.',
       craftsmanship:
@@ -389,7 +389,7 @@ export const SANCTUM_CRAFTSMANSHIP = [
     id: 'nandishvara-ceiling',
     title: 'Nandishvara Dvipa Cosmic Ceiling',
     description:
-      'Ceiling and wall paintings depicting Nandishvara Dvipa, the eighth island-continent of Jain cosmology where the heavenly beings are held to gather — the imagery that gives Meru Mandir its name.',
+      'Ceiling and wall paintings depicting Nandishvara Dvipa, the eighth island-continent of Jain cosmology where the heavenly beings are held to gather. This imagery gives Meru Mandir its name.',
     photos: [
       {
         src: meruMandirShrine,
@@ -404,7 +404,7 @@ export const SANCTUM_CRAFTSMANSHIP = [
     id: 'gilded-triple-altars',
     title: 'Gilded Triple Altars',
     description:
-      'The three-altar sanctum arrangement of the walled city — gilded altars set side by side beneath painted vaulting, the central Mulnayak flanked by its companion Tirthankaras.',
+      'The three-altar sanctum arrangement of the walled city: gilded altars set side by side beneath painted vaulting, the central Mulnayak flanked by its companion Tirthankaras.',
     photos: [
       {
         src: chhotaMandirAltars,
@@ -446,7 +446,7 @@ export const CHRONOLOGICAL_TIMELINE = [
     eraGroup: 'imperial-camp',
     title: 'Central Idols Consecrated',
     description:
-      'The three statues of the central altar are consecrated in Vikram Samvat 1548 — predating the temple walls by 165 years, a date corroborated by Gordon Sanderson.',
+      'The three statues of the central altar are consecrated in Vikram Samvat 1548, predating the temple walls by 165 years, a date corroborated by Gordon Sanderson.',
     templeSlug: 'lal-mandir',
     templeName: 'Shree Digambar Jain Lal Mandir',
   },
@@ -464,7 +464,7 @@ export const CHRONOLOGICAL_TIMELINE = [
     eraGroup: 'imperial-camp',
     title: 'The Northern Gate Shrine',
     description:
-      'Just inside Mori Gate, in the northern wall of Shahjahanabad, a shrine anchors the Jain trading households settled near the Ridge, Tis Hazari, and Sabzi Mandi — recorded by the Panchayat as Shri Digambar Jain Tirth, Ram Bazar.',
+      'Just inside Mori Gate, in the northern wall of Shahjahanabad, a shrine anchors the Jain trading households settled near the Ridge, Tis Hazari, and Sabzi Mandi, recorded by the Panchayat as Shri Digambar Jain Tirth, Ram Bazar.',
     templeSlug: 'mori-gate-mandir',
     templeName: 'Shri Adinath Digambar Jain Mandir, Mori Gate',
   },
@@ -677,9 +677,9 @@ export const TEMPLE_MAP_POINTS = [
     coordinates: [28.66917, 77.20443],
     eraGroup: 'partition-sanctuary',
     address:
-      'Bagichi Babaji, Baraf Khana, 3711–3962 Roshanara Road, Arya Pura, Old Subzi Mandi, North Delhi — 110007',
+      'Bagichi Babaji, Baraf Khana, 3711–3962 Roshanara Road, Arya Pura, Old Subzi Mandi, North Delhi, 110007',
     mulnayak:
-      'Shri 1008 Parshvanath Bhagwan (23rd Tirthankara) — Atishaykari black stone idol beneath a seven-hooded serpent canopy',
+      'Shri 1008 Parshvanath Bhagwan (23rd Tirthankara), Atishaykari black stone idol beneath a seven-hooded serpent canopy',
     href: '/temples/sabzi-mandi-baraf-khana-mandir#history',
   },
   {
