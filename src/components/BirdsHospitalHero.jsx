@@ -25,7 +25,7 @@ const AUTO_ADVANCE_MS = 7000;
 // is: "Jain Charitable Birds Hospital" is how the hospital names itself on
 // its own signboard, which is the photograph behind this hero. The Hindi
 // line below describes it; it does not rename it.
-const EYEBROW_HI = 'स्थापना 1929 · चाँदनी चौक';
+const EYEBROW_HI = 'स्थापना 1929 · चांदनी चौक';
 const EYEBROW_EN = 'Est. 1929 · Chandni Chowk, Old Delhi';
 const MISSION_HI = 'विश्व का सबसे पुराना पक्षी चिकित्सालय — “जियो और जीने दो” के सिद्धांत पर।';
 const MISSION = 'The world’s oldest dedicated avian hospital — built on "Live and let live."';
