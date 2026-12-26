@@ -3157,3 +3157,7 @@ button:focus-visible {
   .legacy-home .container-heritage,
   .site-header .container-heritage { padding: 0 1.25rem; }
 }
+
+.hero-line { bottom: 2.5rem; }
+/* Clears the chat button, which sits in the bottom corner on phones. */
+@media (max-width: 767px) { .hero-line { bottom: 6.5rem; } }
