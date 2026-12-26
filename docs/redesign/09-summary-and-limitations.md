@@ -207,11 +207,6 @@ to the redesign value on every other route, verified route by route.
 `TempleCard` is shared with `/temples`, so the baseline version was copied to
 `TempleCardLegacy.jsx` for the homepage rather than reverted in place.
 
-**One deliberate deviation.** The masthead and footer are shared across every
-route, so they keep the redesign — including the official registered names,
-which Phase 9 requires. A homepage carrying the old "Heritage Connect"
-wordmark would have meant two different headers on one site.
-
 **English copy was rewritten** on the restored homepage to remove
 machine-written phrasing, using only facts already in the repository:
 
@@ -231,3 +226,24 @@ teaser was left alone — it was already concrete and specific.
 
 Religious content was preserved throughout: Ahimsa is still named in the hero,
 the five vows and the Jain Cosmology panel are untouched.
+
+---
+
+## Amendment 2 — the old header is back on every route
+
+`Navbar.jsx` is the baseline component again: "Heritage Connect / Panchayat ·
+Old Delhi", English links, orange Donate, fixed at 90px (70px scrolled). Its
+fonts and colours are re-declared under `.site-header`. Two invisible changes
+remain: `aria-current` on the active link, and the mobile-menu reset moved out
+of an effect. `<main>` now pads for the fixed header on every route except `/`.
+
+This gives up some of what the redesign claimed above:
+
+- The official registered names and today's darshan timing are no longer in the
+  masthead. The names remain in the footer.
+- Navigation is English only, against the Hindi-first choice on inner pages.
+- White on the orange Donate button is about 2.0–2.6:1, below the 4.5:1 AA
+  minimum.
+- The "Panchayat · Old Delhi" line is 10px (8px scrolled), below the 12px floor.
+
+The contrast and text-size figures in documents 06 and 07 predate this change.

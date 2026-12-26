@@ -100,28 +100,27 @@
      Ivory ground, ink text, Lal red reserved for the active indicator and
      the Donate action. Colour is never the sole signal — the active tab
      also carries an underline and aria-current. */
-  --nav-bg:        #FFFCF7;
-  --nav-border:    rgba(58, 36, 27, 0.12);
-  --nav-shadow:    none;
-  --nav-shadow-lg: 0 4px 18px -8px rgba(67, 17, 16, 0.18);
-  --nav-text:      #3A241B;
-  --nav-logo:      #5E1A17;
-  --nav-subtitle:  #6B5547;
-  --nav-accent:    #9A2D24;
+  --nav-bg:        #ffffff;
+  --nav-border:    rgba(17, 24, 39, 0.10);
+  --nav-shadow:    0 1px 2px rgba(17, 24, 39, 0.06);
+  --nav-shadow-lg: 0 4px 16px -6px rgba(17, 24, 39, 0.12);
+  --nav-text:      #27272a;
+  --nav-logo:      #18181b;
+  --nav-subtitle:  #3f3f46;
+  --nav-accent:    #d97706;
 }
 
-/* Dark mode: the maroon deepens rather than going neutral grey, so the
-   institution's colour survives the switch. */
+/* Dark mode, baseline values, restored with the rest of the header. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --nav-bg:        #2A1210;
-    --nav-border:    rgba(234, 219, 196, 0.14);
+    --nav-bg:        #18181b;
+    --nav-border:    rgba(255, 255, 255, 0.10);
     --nav-shadow:    none;
-    --nav-shadow-lg: 0 6px 22px -10px rgba(0, 0, 0, 0.7);
-    --nav-text:      #F6EEE2;
-    --nav-logo:      #EADBC4;
-    --nav-subtitle:  #D4B16A;
-    --nav-accent:    #D4B16A;
+    --nav-shadow-lg: 0 6px 20px -8px rgba(0, 0, 0, 0.6);
+    --nav-text:      #f9fafb;
+    --nav-logo:      #FFD27A;
+    --nav-subtitle:  #FFD27A;
+    --nav-accent:    #FFD27A;
   }
 }
 
@@ -130,9 +129,6 @@
    its height. Every page used to carry `paddingTop: '90px'` to clear a
    fixed header; those are all gone. */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
   background: var(--nav-bg);
   border-bottom: 1px solid var(--nav-border);
   box-shadow: var(--nav-shadow);
@@ -2773,17 +2769,17 @@ button:focus-visible {
    The chronicle is ~13,000px on desktop and ~20,000px on a phone. That length
    is genuine archival content, not padding, so the fix is navigation rather
    than cuts. This strip sticks beneath the masthead and marks the chapter in
-   view. --header-h is measured, not guessed: the masthead is a 30px utility
-   strip over a 73px nav bar at desktop, and the utility strip's org name is
-   hidden under 640px. */
-:root { --header-h: 104px; }
-@media (max-width: 639px) { :root { --header-h: 96px; } }
+   view. The header is position:fixed, so it takes no layout space; the
+   heights below follow it. */
+/* 90px at the top of the page, 70px once scrolled. Anything that sticks or
+   anchors beneath the header is only seen scrolled, so it uses the latter. */
+:root { --header-h: 90px; --header-h-scrolled: 70px; }
 
-.chapter-anchor { scroll-margin-top: calc(var(--header-h) + 52px); }
+.chapter-anchor { scroll-margin-top: calc(var(--header-h-scrolled) + 52px); }
 
 .chapter-nav {
   position: sticky;
-  top: var(--header-h);
+  top: var(--header-h-scrolled);
   z-index: 40;
   background: var(--c-ivory-pure);
   border-bottom: 1px solid rgba(181, 139, 57, 0.3);
@@ -2955,7 +2951,8 @@ button:focus-visible {
    dark ink on a dark photograph and was invisible.
    Rules the redesign left untouched are not repeated here.
    ────────────────────────────────────────────────────────────────── */
-.legacy-home .container-heritage {
+.legacy-home .container-heritage,
+.site-header .container-heritage {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
@@ -2966,7 +2963,8 @@ button:focus-visible {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.legacy-home .btn-saffron {
+.legacy-home .btn-saffron,
+.site-header .btn-saffron {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -2987,7 +2985,8 @@ button:focus-visible {
   overflow: hidden;
   text-decoration: none;
 }
-.legacy-home .btn-saffron::before {
+.legacy-home .btn-saffron::before,
+.site-header .btn-saffron::before {
   content: '';
   position: absolute;
   top: 0;
@@ -2998,11 +2997,13 @@ button:focus-visible {
   transform: skewX(-25deg);
   transition: 0.75s;
 }
-.legacy-home .btn-saffron:hover {
+.legacy-home .btn-saffron:hover,
+.site-header .btn-saffron:hover {
   transform: translateY(-2px);
   box-shadow: 0 15px 30px -5px hsla(var(--saffron) / 0.5);
 }
-.legacy-home .btn-saffron:hover::before {
+.legacy-home .btn-saffron:hover::before,
+.site-header .btn-saffron:hover::before {
   left: 150%;
 }
 .legacy-home .btn-outline {
@@ -3120,4 +3121,36 @@ button:focus-visible {
 .legacy-home .temple-card-show-on-map:hover {
   background: rgba(184, 134, 11, 0.16);
   border-color: rgba(184, 134, 11, 0.45);
+}
+
+/* The header was restored to its pre-redesign appearance on every route. It
+   reads the same tokens the rest of the site has since redefined, so the
+   baseline fonts and colours are re-declared for it. --nav-* are not repeated:
+   they are set on :root, dark mode included. */
+.site-header {
+  --saffron: 28 95% 53%;
+  --saffron-glow: 32 98% 62%;
+  --gold: 43 90% 55%;
+  --gold-glow: 43 98% 68%;
+  --cream: 35 25% 96%;
+  --cream-dark: 35 20% 92%;
+  --charcoal: 220 20% 11%;
+  --charcoal-light: 220 15% 16%;
+  --ivory: 40 25% 98%;
+  --border-gold: 43 50% 75% / 0.3;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'Outfit', sans-serif;
+  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: normal;
+}
+/* The redesigned buttons have a 48px floor; the old Donate was 33px, still
+   above the 24px WCAG 2.2 AA minimum. */
+.site-header .btn-saffron { min-height: 0; gap: 0; }
+/* The baseline's narrower phone gutter, which the two-class rules above outrank. */
+@media (max-width: 768px) {
+  .legacy-home .container-heritage,
+  .site-header .container-heritage { padding: 0 1.25rem; }
 }

@@ -7,11 +7,10 @@ const Hero = () => {
     <section
       style={{
         position: 'relative',
-        // Was 90px, to clear the baseline header, which was position:fixed
-        // and overlaid the hero. The header is sticky now and occupies its
-        // own space, so that padding double-counted and left a dark band
-        // between the nav and the photograph.
-        paddingTop: 0,
+        // Clears the fixed header, which takes no layout space. The section
+        // therefore starts at y=0 and this padding drops the photograph to
+        // exactly the header's lower edge.
+        paddingTop: '90px',
         // The image's own aspect ratio can render shorter than the headline
         // + subtitle + buttons need (especially once text wraps on narrow
         // screens) — without this, the absolutely-positioned scroll

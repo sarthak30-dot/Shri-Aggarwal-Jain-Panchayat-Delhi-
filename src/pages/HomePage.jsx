@@ -55,7 +55,7 @@ export default function HomePage() {
             title="12 Heritage Temples of Old Delhi"
             subtitle="A 370-year trail through the walled city — from the Red Fort gates through the merchant lanes, into the courtyards of Dharampura."
           />
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: '2rem' }}>
             {featuredTemples.map((t) => (
               <TempleCardLegacy key={t.slug} temple={t} />
             ))}
@@ -108,7 +108,7 @@ export default function HomePage() {
             title="Dharamshalas and the Library"
             subtitle="Four rest houses, from Naya Mandir in Delhi to Jain Bhavan at Mahaveerji in Rajasthan, and the Sahitya Sadhan manuscript library."
           />
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))', gap: '2rem' }}>
 
             {/* Dharamshala card */}
             <div className="heritage-card" style={{ padding: '2.5rem 2.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -117,7 +117,11 @@ export default function HomePage() {
               <p style={{ fontSize: '0.9rem', color: '#555', lineHeight: 1.65 }}>
                 A rest house beside Naya Mandir, Jain Bhavan in Delhi, the Udaseen Ashram, and Jain Bhavan at Mahaveerji in Rajasthan.
               </p>
-              <Link to="/dharamshala" style={{ fontSize: '0.82rem', fontWeight: 600, color: 'hsl(var(--saffron))', textDecoration: 'none', letterSpacing: '0.05em', marginTop: 'auto' }}>
+              <Link to="/dharamshala" style={{ fontSize: '0.82rem', fontWeight: 600, color: 'hsl(var(--saffron))', textDecoration: 'none', letterSpacing: '0.05em', marginTop: 'auto',
+                // 0.4rem of padding only. These links were a 22px hit area at
+                // baseline, under the 24px WCAG 2.2 AA minimum; the text sits
+                // where it always did and the card grows by a few pixels.
+                display: 'inline-block', paddingTop: '0.4rem', paddingBottom: '0.4rem' }}>
                 View all rest houses →
               </Link>
             </div>
@@ -129,7 +133,11 @@ export default function HomePage() {
               <p style={{ fontSize: '0.9rem', color: '#555', lineHeight: 1.65 }}>
                 Ancient manuscripts and texts on Jain philosophy and cosmology. Open during Panchayat office hours.
               </p>
-              <Link to="/library" style={{ fontSize: '0.82rem', fontWeight: 600, color: 'hsl(var(--saffron))', textDecoration: 'none', letterSpacing: '0.05em', marginTop: 'auto' }}>
+              <Link to="/library" style={{ fontSize: '0.82rem', fontWeight: 600, color: 'hsl(var(--saffron))', textDecoration: 'none', letterSpacing: '0.05em', marginTop: 'auto',
+                // 0.4rem of padding only. These links were a 22px hit area at
+                // baseline, under the 24px WCAG 2.2 AA minimum; the text sits
+                // where it always did and the card grows by a few pixels.
+                display: 'inline-block', paddingTop: '0.4rem', paddingBottom: '0.4rem' }}>
                 Visit the library →
               </Link>
             </div>
