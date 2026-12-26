@@ -39,6 +39,19 @@ function ScrollToTop() {
   return null;
 }
 
+// The restored header is position:fixed, so it occupies no layout space.
+// Every route needs that space back -- except the homepage, whose hero
+// section carries its own 90px top padding, the way it did at baseline.
+// Giving it a spacer as well would put a pale band above the dark hero.
+function Layout({ children }) {
+  const isHome = useLocation().pathname === '/';
+  return (
+    <main id="main" tabIndex={-1} style={{ paddingTop: isHome ? 0 : 'var(--header-h)' }}>
+      {children}
+    </main>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -48,7 +61,7 @@ export default function App() {
           whole masthead on every page. */}
       <a href="#main" className="skip-link">मुख्य सामग्री पर जाएँ · Skip to main content</a>
       <Navbar />
-      <main id="main" tabIndex={-1}>
+      <Layout>
         <Suspense fallback={<RouteFallback />}>
         <Routes>
           <Route path="/"                   element={<HomePage />} />
@@ -63,7 +76,7 @@ export default function App() {
           <Route path="*"                   element={<NotFoundPage />} />
         </Routes>
         </Suspense>
-      </main>
+      </Layout>
       {/* Fixed on desktop, in normal flow on phones (see the media query on
           .mandir-audio-bar), so it sits here rather than after the footer. */}
       <NamokarPlayer />
