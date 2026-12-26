@@ -242,8 +242,8 @@ This gives up some of what the redesign claimed above:
 - The official registered names and today's darshan timing are no longer in the
   masthead. The names remain in the footer.
 - Navigation is English only, against the Hindi-first choice on inner pages.
-- White on the orange Donate button is about 2.0–2.6:1, below the 4.5:1 AA
-  minimum.
+- The header's Donate button was then darkened (#C2410C to #A8370A), so its
+  white text meets AA. The homepage's orange buttons are unchanged.
 - The "Panchayat · Old Delhi" line is 10px (8px scrolled), below the 12px floor.
 
 The contrast and text-size figures in documents 06 and 07 predate this change.

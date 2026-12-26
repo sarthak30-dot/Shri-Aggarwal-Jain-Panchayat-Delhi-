@@ -3149,6 +3149,9 @@ button:focus-visible {
 /* The redesigned buttons have a 48px floor; the old Donate was 33px, still
    above the 24px WCAG 2.2 AA minimum. */
 .site-header .btn-saffron { min-height: 0; gap: 0; }
+/* Darker orange than the old button: white on it was about 2.0-2.6:1. These
+   two stops give 5.2:1 and 6.4:1. */
+.site-header .btn-saffron { background: linear-gradient(135deg, #C2410C 0%, #A8370A 100%); }
 /* The baseline's narrower phone gutter, which the two-class rules above outrank. */
 @media (max-width: 768px) {
   .legacy-home .container-heritage,
