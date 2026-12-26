@@ -52,7 +52,7 @@ const Hero = () => {
             color: '#FFF7E6',
           }}
         >
-          Twelve Jain Temples
+          Historical Temples of Delhi
         </h1>
       </div>
     </section>
